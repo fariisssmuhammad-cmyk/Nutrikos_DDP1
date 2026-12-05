@@ -1,31 +1,74 @@
-"""Antarmuka Streamlit NutriKos; perhitungan dan akses file berada di modul terpisah."""
+"""Antarmuka Streamlit NutriKos; perhitungan gizi, penyeimbang mingguan, dan maskot berada di modul terpisah."""
 
 import os
 from copy import deepcopy
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
 import streamlit as st
 
-from nutrikos.charts import grafik_makro, grafik_target
-from nutrikos.core import (buat_entri, energi_makro, evaluasi_kalori, evaluasi_protein,
-                           hitung_target_harian, total_asupan, ubah_porsi)
-from nutrikos.storage import (KesalahanData, ekspor_csv, ekspor_json, muat_katalog,
-                              muat_pengguna, simpan_pengguna)
-from nutrikos.validation import AKTIVITAS, TUJUAN
+from nutrikos.balance import (
+    analisis_mingguan,
+    buat_contoh_mingguan,
+    evaluasi_4s5s_harian,
+    peta_katalog,
+    rentang_mingguan,
+    sapaan_waktu_wib,
+    status_maskot_ceplok,
+)
+from nutrikos.charts import (
+    grafik_4s5s_mingguan,
+    grafik_makro,
+    grafik_serat_mingguan,
+    grafik_target,
+)
+from nutrikos.core import (
+    TARGET_SERAT_HARIAN,
+    buat_entri,
+    energi_makro,
+    evaluasi_kalori,
+    evaluasi_protein,
+    hitung_target_harian,
+    total_asupan,
+    ubah_porsi,
+)
+from nutrikos.mascot import tampilkan_maskot_ceplok
+from nutrikos.storage import (
+    KesalahanData,
+    ekspor_csv,
+    ekspor_json,
+    muat_katalog,
+    muat_pengguna,
+    simpan_pengguna,
+)
+from nutrikos.validation import AKTIVITAS, KOMPONEN_4S5S, TUJUAN
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("NUTRIKOS_DATA_DIR", str(ROOT / "data")))
 USER_FILE = DATA_DIR / "user_data.json"
 
+IKON_4S5S: dict[str, str] = {
+    "Makanan Pokok": ":material/rice_bowl:",
+    "Lauk Pauk": ":material/egg_alt:",
+    "Sayur-mayur": ":material/eco:",
+    "Buah-buahan": ":material/nutrition:",
+    "Susu": ":material/local_drink:",
+}
+
 
 def profil_contoh() -> dict[str, Any]:
     """Menyediakan profil fiktif tanpa membaca data pribadi pengguna."""
-    profil: dict[str, Any] = {"nama": "Mahasiswa Kos", "jenis_kelamin": "Pria", "usia": 19,
-                              "berat_kg": 62.0, "tinggi_cm": 170.0,
-                              "tingkat_aktivitas": "Aktivitas Ringan (1.375)", "tujuan": "Pertahankan BB"}
+    profil: dict[str, Any] = {
+        "nama": "Mahasiswa Kos",
+        "jenis_kelamin": "Pria",
+        "usia": 19,
+        "berat_kg": 62.0,
+        "tinggi_cm": 170.0,
+        "tingkat_aktivitas": "Aktivitas Ringan (1.375)",
+        "tujuan": "Pertahankan BB",
+    }
     profil["target_harian"] = hitung_target_harian(profil)
     return profil
 
@@ -35,53 +78,119 @@ def tandai_perubahan() -> None:
     st.session_state["dirty"] = True
 
 
-def ringkasan(entri: list[dict[str, Any]], target: dict[str, float]) -> None:
-    """Menampilkan angka tercatat dan status model tanpa menyimpulkan diagnosis."""
+def panel_status_4s5s(eval_4s5s: dict[str, Any]) -> None:
+    """Menampilkan kartu status kelengkapan lima pilar 4 Sehat 5 Sempurna dan serat harian."""
+    st.subheader("Keseimbangan 4 Sehat 5 Sempurna hari ini")
+    kolom = st.columns(5)
+    for indeks, komp in enumerate(KOMPONEN_4S5S):
+        terpenuhi = eval_4s5s["status_komponen"][komp]
+        porsi = eval_4s5s["porsi_komponen"][komp]
+        ikon = IKON_4S5S.get(komp, ":material/check_circle:")
+        with kolom[indeks].container(border=True):
+            st.markdown(f"**{ikon} {komp}**")
+            if terpenuhi:
+                st.badge(f"Terpenuhi ({porsi:g}x)", icon=":material/check_circle:", color="green")
+            else:
+                st.badge("Belum ada", icon=":material/schedule:", color="orange")
+
+    rasio_serat = min(eval_4s5s["total_serat_gram"] / TARGET_SERAT_HARIAN, 1.0)
+    st.progress(
+        rasio_serat,
+        text=(
+            f"Serat harian: {eval_4s5s['total_serat_gram']:.1f} g / {TARGET_SERAT_HARIAN:.0f} g "
+            f"({eval_4s5s['persen_serat']:.0f}%) · Kelengkapan 4S5S: {eval_4s5s['jumlah_terpenuhi']}/5 komponen"
+        ),
+    )
+
+
+def ringkasan(
+    entri: list[dict[str, Any]],
+    target: dict[str, float],
+    katalog: list[dict[str, Any]] | None = None,
+) -> None:
+    """Menampilkan angka tercatat, status kalori/protein, dan ringkasan serat harian."""
     total = total_asupan(entri)
-    a, b, c = st.columns(3)
-    a.metric("Kalori tercatat", f'{total["kalori_kkal"]:,.1f} kkal')
-    b.metric("Target model", f'{target["target_kalori"]:,.1f} kkal')
+    a, b, c, d = st.columns(4)
+    a.metric("Kalori tercatat", f'{total["kalori_kkal"]:,.1f} kkal', border=True)
+    b.metric("Target model", f'{target["target_kalori"]:,.1f} kkal', border=True)
     selisih = target["target_kalori"] - total["kalori_kkal"]
-    c.metric("Selisih dari target" if selisih >= 0 else "Di atas target", f"{abs(selisih):,.1f} kkal")
+    c.metric(
+        "Sisa kuota kalori" if selisih >= 0 else "Di atas target",
+        f"{abs(selisih):,.1f} kkal",
+        border=True,
+    )
+    eval_4s5s = evaluasi_4s5s_harian(entri, katalog)
+    d.metric(
+        "Skor 4S5S & serat",
+        f"{eval_4s5s['jumlah_terpenuhi']}/5 komponen",
+        f"{eval_4s5s['total_serat_gram']:.1f} g serat",
+        border=True,
+    )
     rasio = total["kalori_kkal"] / target["target_kalori"]
-    st.progress(min(rasio, 1.0), text=f"Tercatat {rasio * 100:.1f}% dari target model")
+    st.progress(min(rasio, 1.0), text=f"Kalori tercatat {rasio * 100:.1f}% dari target model")
     if not entri:
-        st.info("Belum ada makanan tercatat. Tambahkan makanan untuk melihat ringkasan.")
+        st.info("Belum ada makanan tercatat pada tanggal ini. Tambahkan menu di atas untuk melihat evaluasi gizi.")
         return
     hasil = evaluasi_kalori(total["kalori_kkal"], target["target_kalori"])
     pesan = f'Kategori aturan proyek: **{hasil["status"]}**. {hasil["pesan"]}'
     if hasil["warna"] == "success":
-        st.success(pesan)
+        st.success(pesan, icon=":material/check_circle:")
     elif hasil["warna"] == "warning":
-        st.warning(pesan)
+        st.warning(pesan, icon=":material/warning:")
     else:
-        st.info(pesan)
-    st.caption("Kategori ini hanya membandingkan catatan dengan target perkiraan. Catatan bisa belum lengkap; status bukan diagnosis atau penilaian kecukupan gizi.")
+        st.info(pesan, icon=":material/info:")
+    st.caption(
+        "Kategori ini hanya membandingkan catatan dengan target perkiraan model. "
+        "Catatan bisa belum lengkap; status bukan diagnosis medis."
+    )
     saran = evaluasi_protein(total["protein_gram"], target["target_protein_g"])
     if saran:
-        st.info("Protein tercatat belum mencapai 75% target model. " + saran)
+        st.info("Protein tercatat belum mencapai 75% target model. " + saran, icon=":material/egg_alt:")
+    if eval_4s5s["belum_terpenuhi"]:
+        st.warning(
+            "Komponen 4 Sehat 5 Sempurna yang masih kosong hari ini: **"
+            + ", ".join(eval_4s5s["belum_terpenuhi"])
+            + "**.",
+            icon=":material/eco:",
+        )
 
 
 def halaman_profil(data: dict[str, Any]) -> None:
-    """Mengumpulkan profil dan menyerahkan perhitungannya ke modul core."""
-    st.header("Profil & target model")
-    st.caption("Deskripsi aktivitas: sedentari = jarang olahraga; ringan = 1–3x/minggu; sedang = 3–5x/minggu; sangat aktif = 6–7x/minggu. Kategori ini penyederhanaan, bukan pengukuran aktivitas.")
+    """Mengumpulkan profil pengguna dan menampilkan hasil estimasi BMR, TDEE, makro, serta serat."""
+    st.header("Profil & kalkulator kebutuhan gizi")
+    st.caption(
+        "Deskripsi aktivitas: sedentari = jarang olahraga; ringan = 1–3x/minggu; "
+        "sedang = 3–5x/minggu; sangat aktif = 6–7x/minggu."
+    )
     profil = data["profil"] or profil_contoh()
     with st.form("profil_form"):
         nama = st.text_input("Nama panggilan", value=profil["nama"], max_chars=200)
         kiri, kanan = st.columns(2)
-        jenis = kiri.selectbox("Jenis kelamin untuk persamaan", ["Pria", "Wanita"],
-                               index=["Pria", "Wanita"].index(profil["jenis_kelamin"]))
+        jenis = kiri.selectbox(
+            "Jenis kelamin untuk persamaan",
+            ["Pria", "Wanita"],
+            index=["Pria", "Wanita"].index(profil["jenis_kelamin"]),
+        )
         usia = kanan.number_input("Usia (tahun)", 18, 100, int(profil["usia"]), step=1)
         berat = kiri.number_input("Berat badan (kg)", 20.0, 350.0, float(profil["berat_kg"]), step=0.5)
         tinggi = kanan.number_input("Tinggi badan (cm)", 100.0, 250.0, float(profil["tinggi_cm"]), step=0.5)
-        aktivitas = st.selectbox("Tingkat aktivitas", list(AKTIVITAS),
-                                index=list(AKTIVITAS).index(profil["tingkat_aktivitas"]))
+        aktivitas = st.selectbox(
+            "Tingkat aktivitas",
+            list(AKTIVITAS),
+            index=list(AKTIVITAS).index(profil["tingkat_aktivitas"]),
+        )
         tujuan = st.selectbox("Tujuan model", TUJUAN, index=TUJUAN.index(profil["tujuan"]))
         submit = st.form_submit_button("Hitung & gunakan profil", type="primary")
     if submit:
-        baru = {"nama": nama.strip(), "jenis_kelamin": jenis, "usia": usia, "berat_kg": berat,
-                "tinggi_cm": tinggi, "tingkat_aktivitas": aktivitas, "tujuan": tujuan}
+        baru = {
+            "nama": nama.strip(),
+            "jenis_kelamin": jenis,
+            "usia": usia,
+            "berat_kg": berat,
+            "tinggi_cm": tinggi,
+            "tingkat_aktivitas": aktivitas,
+            "tujuan": tujuan,
+        }
         try:
             baru["target_harian"] = hitung_target_harian(baru)
         except ValueError as exc:
@@ -91,44 +200,164 @@ def halaman_profil(data: dict[str, Any]) -> None:
             tandai_perubahan()
             st.rerun()
     if not data["profil"]:
-        st.info("Isi formulir lalu hitung profil, atau gunakan contoh dari sidebar.")
+        st.info("Isi formulir lalu klik 'Hitung & gunakan profil', atau tekan 'Coba profil contoh' di sidebar.")
         return
     target = data["profil"]["target_harian"]
     a, b, c = st.columns(3)
-    a.metric("Estimasi energi istirahat (BMR/REE)", f'{target["bmr"]:,.1f} kkal/hari')
-    b.metric("Estimasi TDEE", f'{target["tdee"]:,.1f} kkal/hari')
-    c.metric("Target model", f'{target["target_kalori"]:,.1f} kkal/hari')
-    st.write(f'Karbohidrat **{target["target_karbo_g"]:.1f} g** · Protein **{target["target_protein_g"]:.1f} g** · Lemak **{target["target_lemak_g"]:.1f} g**')
-    st.caption("Pembagian energi 50/20/30 adalah pengaturan model. Tujuan turun/naik memakai aturan ±300 kkal; pembatasan ke BMR bukan jaminan aman bagi setiap orang. Riwayat dibandingkan dengan target profil saat ini.")
+    a.metric("Estimasi energi istirahat (BMR)", f'{target["bmr"]:,.1f} kkal/hari', border=True)
+    b.metric("Estimasi energi harian (TDEE)", f'{target["tdee"]:,.1f} kkal/hari', border=True)
+    c.metric("Target kalori harian", f'{target["target_kalori"]:,.1f} kkal/hari', border=True)
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Target karbohidrat", f'{target["target_karbo_g"]:.1f} g', border=True)
+    m2.metric("Target protein", f'{target["target_protein_g"]:.1f} g', border=True)
+    m3.metric("Target lemak", f'{target["target_lemak_g"]:.1f} g', border=True)
+    m4.metric("Acuan serat harian", f"{TARGET_SERAT_HARIAN:.0f} g", border=True)
+    st.caption(
+        "Pembagian energi 50% karbohidrat, 20% protein, dan 30% lemak adalah aturan model proyek. "
+        "Tujuan turun/naik memakai penyesuaian ±300 kkal dengan batas bawah BMR."
+    )
+
+
+def galeri_menu_interaktif(
+    data: dict[str, Any],
+    katalog: list[dict[str, Any]],
+    tanggal: str,
+    mingguan: dict[str, Any],
+) -> None:
+    """Menampilkan kartu menu interaktif sekali klik beserta mode penyeimbang kaya serat."""
+    st.subheader("Pilih cepat menu anak kos")
+    kiri, kanan = st.columns([2, 1], vertical_alignment="bottom")
+    kategori_filter = kiri.segmented_control(
+        "Filter komponen menu",
+        options=["Rekomendasi Penyeimbang", "Semua", "Sayur-mayur", "Buah-buahan", "Lauk Pauk", "Makanan Pokok", "Susu"],
+        default="Rekomendasi Penyeimbang" if mingguan["mode_wajib_serat_besok"] else "Semua",
+        key="filter_menu_interaktif",
+    )
+    kunci_serat = kanan.toggle(
+        "Mode ketat kaya serat",
+        value=bool(mingguan["mode_wajib_serat_besok"]),
+        help="Jika aktif, hanya menu kaya serat/seimbang yang dapat dipilih cepat untuk menyeimbangkan gizi minggu ini.",
+        key="toggle_mode_ketat_serat",
+    )
+    if kunci_serat:
+        st.info(
+            "Mode Penyeimbang Serat aktif: menu tinggi minyak/gorengan, mie instan, dan minuman manis dikunci "
+            "sementara pada pilihan cepat agar asupan kembali seimbang sesuai 4 Sehat 5 Sempurna.",
+            icon=":material/eco:",
+        )
+
+    id_rekomendasi = {m["id_makanan"] for m in mingguan["menu_penyeimbang_besok"]}
+    id_dibatasi = set(mingguan["id_dibatasi_besok"])
+
+    daftar_tampil: list[dict[str, Any]] = []
+    for item in katalog:
+        komp = item.get("komponen_4s5s", [])
+        if kategori_filter == "Rekomendasi Penyeimbang":
+            if item["id_makanan"] not in id_rekomendasi:
+                continue
+        elif kategori_filter and kategori_filter != "Semua":
+            if kategori_filter not in komp:
+                continue
+        daftar_tampil.append(item)
+
+    if not daftar_tampil:
+        st.caption("Tidak ada menu pada filter ini. Coba pilih filter 'Semua'.")
+        return
+
+    with st.grid(3):
+        for item in daftar_tampil[:9]:
+            dibatasi = kunci_serat and item["id_makanan"] in id_dibatasi
+            direkomendasikan = item["id_makanan"] in id_rekomendasi
+            komp_teks = ", ".join(item.get("komponen_4s5s", [])) or "Minuman / Pelengkap"
+            serat = float(item.get("serat_gram", 0.0))
+            with st.container(border=True):
+                st.markdown(f"**{item['nama_makanan']}**")
+                if direkomendasikan:
+                    st.badge("Penyeimbang kaya serat", icon=":material/eco:", color="green")
+                elif item["id_makanan"] in id_dibatasi:
+                    st.badge("Kurangi bila berlebih", icon=":material/warning:", color="orange")
+                else:
+                    st.badge(komp_teks, color="blue")
+                st.caption(
+                    f"{item['kalori_kkal']:.0f} kkal · P {item['protein_gram']:.1f} g · "
+                    f"Serat {serat:.1f} g\n\nKomponen: {komp_teks}"
+                )
+                if st.button(
+                    "Dibatasi mode serat" if dibatasi else "+ Catat 1 porsi",
+                    key=f"cepat_{item['id_makanan']}",
+                    disabled=dibatasi,
+                    width="stretch",
+                ):
+                    data["riwayat_log"].setdefault(tanggal, []).append(buat_entri(item, 1.0))
+                    tandai_perubahan()
+                    st.rerun()
 
 
 def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: str) -> None:
-    """Menangani tambah, ubah porsi, dan hapus entri hanya ketika pengguna mengirim form."""
-    st.header("Catatan makanan")
+    """Menangani tambah, ubah porsi, hapus entri, dan pemantauan 4 Sehat 5 Sempurna harian."""
+    st.header("Catatan makanan & 4 Sehat 5 Sempurna")
     st.caption(f"Tanggal catatan: {tanggal} · 1 porsi mengacu pada keterangan contoh dalam katalog.")
+
+    target = data["profil"]["target_harian"]
+    mingguan = analisis_mingguan(data["riwayat_log"], tanggal, target, katalog)
+    entri = data["riwayat_log"].get(tanggal, [])
+    eval_4s5s = evaluasi_4s5s_harian(entri, katalog)
+
+    if mingguan["mode_wajib_serat_besok"]:
+        st.warning(
+            f"**Pengingat Penyeimbang Mingguan:** {mingguan['aturan_besok']}",
+            icon=":material/tips_and_updates:",
+        )
+
+    panel_status_4s5s(eval_4s5s)
+
     with st.form("tambah_katalog"):
-        pilihan = {f'{m["id_makanan"]} · {m["nama_makanan"]} — {m["kategori"]}': m for m in katalog}
-        label = st.selectbox("Pilih makanan", list(pilihan))
+        pilihan = {
+            (
+                f'{m["id_makanan"]} · {m["nama_makanan"]} — {m["kategori"]} '
+                f'({m.get("serat_gram", 0.0):.1f} g serat)'
+            ): m
+            for m in katalog
+        }
+        label = st.selectbox("Pilih makanan dari katalog", list(pilihan))
         porsi = st.number_input("Jumlah porsi", min_value=0.1, max_value=100.0, value=1.0, step=0.25)
         ditambah = st.form_submit_button("Tambahkan makanan", type="primary")
     if ditambah:
         data["riwayat_log"].setdefault(tanggal, []).append(buat_entri(pilihan[label], porsi))
         tandai_perubahan()
         st.rerun()
+
+    with st.expander("Pilih cepat dari kartu menu & mode penyeimbang"):
+        galeri_menu_interaktif(data, katalog, tanggal, mingguan)
+
     with st.expander("Makanan tidak ditemukan? Tambah manual"):
         st.caption("Masukkan gizi per SATU porsi yang kamu definisikan. Gunakan label produk atau sumber yang jelas.")
         with st.form("manual"):
             nama = st.text_input("Nama makanan dan ukuran porsi", max_chars=200)
-            kalori = st.number_input("Kalori per porsi (kkal)", 0.0, 10000.0, 0.0, step=1.0)
-            protein = st.number_input("Protein per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
-            karbo = st.number_input("Karbohidrat per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
-            lemak = st.number_input("Lemak per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
-            jumlah = st.number_input("Porsi makanan manual", 0.1, 100.0, 1.0, step=0.25)
+            k1, k2 = st.columns(2)
+            kalori = k1.number_input("Kalori per porsi (kkal)", 0.0, 10000.0, 0.0, step=1.0)
+            protein = k2.number_input("Protein per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
+            karbo = k1.number_input("Karbohidrat per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
+            lemak = k2.number_input("Lemak per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
+            serat = k1.number_input("Serat per porsi (g)", 0.0, 200.0, 0.0, step=0.5)
+            jumlah = k2.number_input("Porsi makanan manual", 0.1, 100.0, 1.0, step=0.25)
+            komponen_manual = st.multiselect(
+                "Termasuk komponen 4 Sehat 5 Sempurna (opsional)",
+                options=list(KOMPONEN_4S5S),
+            )
             manual_submit = st.form_submit_button("Tambahkan manual")
         if manual_submit:
-            makanan = {"id_makanan": "MANUAL-" + uuid4().hex[:12], "nama_makanan": nama.strip(),
-                       "kategori": "Manual", "kalori_kkal": kalori, "protein_gram": protein,
-                       "karbo_gram": karbo, "lemak_gram": lemak}
+            makanan: dict[str, Any] = {
+                "id_makanan": "MANUAL-" + uuid4().hex[:12],
+                "nama_makanan": nama.strip(),
+                "kategori": "Manual",
+                "kalori_kkal": kalori,
+                "protein_gram": protein,
+                "karbo_gram": karbo,
+                "lemak_gram": lemak,
+                "serat_gram": serat,
+                "komponen_4s5s": komponen_manual,
+            }
             try:
                 entri_baru = buat_entri(makanan, jumlah)
             except ValueError as exc:
@@ -137,16 +366,24 @@ def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: st
                 data["riwayat_log"].setdefault(tanggal, []).append(entri_baru)
                 tandai_perubahan()
                 st.rerun()
-    entri = data["riwayat_log"].get(tanggal, [])
+
     if entri:
-        st.dataframe(entri, hide_index=True, width="stretch")
+        st.subheader("Daftar konsumsi tercatat hari ini")
+        st.dataframe(entri, hide_index=True, width="stretch", alt="Tabel makanan tercatat hari ini")
         opsi = {f'{i + 1}. {m["nama_makanan"]} ({m["porsi"]:g} porsi)': i for i, m in enumerate(entri)}
         pilihan_edit = st.selectbox("Entri yang ingin diubah/dihapus", list(opsi))
         index = opsi[pilihan_edit]
         with st.form("edit_entri"):
-            baru = st.number_input("Porsi baru", 0.1, 100.0, min(100.0, max(0.1, float(entri[index]["porsi"]))), step=0.25)
-            edit = st.form_submit_button("Ubah porsi")
-            hapus = st.form_submit_button("Hapus entri terpilih")
+            baru = st.number_input(
+                "Porsi baru",
+                0.1,
+                100.0,
+                min(100.0, max(0.1, float(entri[index]["porsi"]))),
+                step=0.25,
+            )
+            b1, b2 = st.columns(2)
+            edit = b1.form_submit_button("Ubah porsi", width="stretch")
+            hapus = b2.form_submit_button("Hapus entri terpilih", width="stretch")
         if edit:
             entri[index] = ubah_porsi(entri[index], baru)
         if hapus:
@@ -154,45 +391,262 @@ def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: st
         if edit or hapus:
             tandai_perubahan()
             st.rerun()
-    ringkasan(entri, data["profil"]["target_harian"])
+    ringkasan(entri, target, katalog)
 
 
-def halaman_analisis(data: dict[str, Any], tanggal: str) -> None:
+def halaman_penyeimbang_mingguan(
+    data: dict[str, Any],
+    katalog: list[dict[str, Any]],
+    tanggal: str,
+) -> None:
+    """Menampilkan monitoring konsumsi seminggu terakhir, makanan yang perlu dikurangi, dan menu penyeimbang besok."""
+    st.header("Monitoring mingguan & penyeimbang gizi besok")
+    target = data["profil"]["target_harian"]
+    mingguan = analisis_mingguan(data["riwayat_log"], tanggal, target, katalog)
+    tanggal_besok = (date.fromisoformat(tanggal) + timedelta(days=1)).isoformat()
+
+    st.caption(
+        f"Rentang evaluasi 7 hari: **{mingguan['tanggal_mulai']}** s.d. **{mingguan['tanggal_akhir']}** · "
+        f"Rencana penyeimbang disiapkan untuk besok (**{tanggal_besok}**)."
+    )
+
+    # Panel ceklis cepat "Minggu ini sudah makan apa saja"
+    with st.container(border=True):
+        st.subheader("Ceklis cepat: minggu ini sudah makan apa saja?")
+        st.caption(
+            "Pilih makanan yang sering kamu makan selama seminggu terakhir (misalnya Ayam Geprek, Mie Instan, "
+            "atau Nasi Goreng) agar sistem otomatis mengevaluasi keseimbangan gizi dan menentukan menu besok."
+        )
+        kiri_aksi, kanan_aksi = st.columns([2, 1], vertical_alignment="bottom")
+        with kiri_aksi:
+            katalog_map = peta_katalog(katalog)
+            opsi_menu = {f'{m["nama_makanan"]} ({", ".join(m.get("komponen_4s5s", [])) or "Minuman"})': m["id_makanan"] for m in katalog}
+            pilihan_mingguan = st.multiselect(
+                "Pilih menu yang dikonsumsi minggu ini",
+                options=list(opsi_menu),
+                key="ceklis_menu_mingguan",
+            )
+        frekuensi_kali = kanan_aksi.number_input(
+            "Frekuensi per menu (hari)",
+            min_value=1,
+            max_value=7,
+            value=3,
+            step=1,
+            key="frek_ceklis_mingguan",
+        )
+        t1, t2 = st.columns(2)
+        if t1.button("Catat ke riwayat minggu ini", type="primary", width="stretch"):
+            if not pilihan_mingguan:
+                st.warning("Pilih minimal satu menu terlebih dahulu.")
+            else:
+                daftar_tgl = rentang_mingguan(tanggal, 7)
+                for label_menu in pilihan_mingguan:
+                    item_katalog = katalog_map[opsi_menu[label_menu]]
+                    for urutan in range(int(frekuensi_kali)):
+                        tgl_target = daftar_tgl[-(urutan + 1)]
+                        data["riwayat_log"].setdefault(tgl_target, []).append(buat_entri(item_katalog, 1.0))
+                tandai_perubahan()
+                st.rerun()
+        if t2.button("Muat contoh minggu anak kos (dominan ayam)", width="stretch"):
+            contoh = buat_contoh_mingguan(tanggal, katalog)
+            for tgl_contoh, daftar_entri in contoh.items():
+                data["riwayat_log"][tgl_contoh] = daftar_entri
+            tandai_perubahan()
+            st.rerun()
+
+    # Ringkasan KPI mingguan
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Skor keseimbangan 7 hari", f"{mingguan['skor_mingguan']:.0f} / 100", border=True)
+    m2.metric("Hari tercatat", f"{mingguan['hari_aktif']} / 7 hari", border=True)
+    m3.metric(
+        "Rata-rata serat harian",
+        f"{mingguan['rata_harian']['serat_gram']:.1f} g",
+        f"Acuan {TARGET_SERAT_HARIAN:.0f} g",
+        border=True,
+    )
+    m4.metric(
+        "Rata-rata kalori harian",
+        f"{mingguan['rata_harian']['kalori_kkal']:,.0f} kkal",
+        border=True,
+    )
+
+    if mingguan["hari_aktif"] == 0:
+        st.info(mingguan["aturan_besok"], icon=":material/info:")
+        return
+
+    if mingguan["mode_wajib_serat_besok"]:
+        st.warning(
+            f"**Fokus Besok: {mingguan['fokus_besok']}**\n\n{mingguan['aturan_besok']}",
+            icon=":material/eco:",
+        )
+    else:
+        st.success(
+            f"**Fokus Besok: {mingguan['fokus_besok']}**\n\n{mingguan['aturan_besok']}",
+            icon=":material/check_circle:",
+        )
+
+    g1, g2 = st.columns(2)
+    g1.plotly_chart(
+        grafik_4s5s_mingguan(mingguan["hari_4s5s"], mingguan["hari_aktif"]),
+        width="stretch",
+        alt="Grafik keterpenuhan 5 komponen 4 Sehat 5 Sempurna dalam 7 hari terakhir",
+    )
+    g2.plotly_chart(
+        grafik_serat_mingguan(data["riwayat_log"], mingguan["daftar_tanggal"], katalog),
+        width="stretch",
+        alt="Grafik asupan serat harian selama 7 hari terakhir",
+    )
+
+    kiri_rekap, kanan_kurangi = st.columns([3, 2])
+    with kiri_rekap:
+        st.subheader("Makanan yang sudah dikonsumsi minggu ini")
+        tabel_mingguan = [
+            {
+                "Menu makanan": item["nama_makanan"],
+                "Total porsi": round(item["total_porsi"], 2),
+                "Hari makan": f'{item["jumlah_hari"]} hari',
+                "Total kalori (kkal)": round(item["total_kalori"], 1),
+                "Total serat (g)": round(item["total_serat"], 1),
+                "4 Sehat 5 Sempurna": ", ".join(item["komponen_4s5s"]) or "Pelengkap",
+            }
+            for item in mingguan["frekuensi_makanan"]
+        ]
+        st.dataframe(
+            tabel_mingguan,
+            hide_index=True,
+            width="stretch",
+            alt="Tabel frekuensi makanan selama 7 hari terakhir",
+        )
+
+    with kanan_kurangi:
+        st.subheader("Makanan yang perlu dikurangi")
+        if not mingguan["makanan_perlu_dikurangi"]:
+            st.success(
+                "Belum ada kelompok makanan berlebih yang terdeteksi minggu ini. Pertahankan porsi seimbang!",
+                icon=":material/thumb_up:",
+            )
+        else:
+            for temuan in mingguan["makanan_perlu_dikurangi"]:
+                with st.container(border=True):
+                    st.badge(temuan["kategori_masalah"], icon=":material/warning:", color="orange")
+                    st.markdown(f"**Terdeteksi pada:** {temuan['contoh_menu']}")
+                    st.caption(f"{temuan['alasan']}\n\n**Saran:** {temuan['saran_pengganti']}")
+
+    st.subheader(f"Rekomendasi menu penyeimbang untuk besok ({tanggal_besok})")
+    st.caption(
+        "Klik tombol di bawah kartu untuk langsung menjadwalkan menu kaya serat/seimbang ke catatan besok."
+    )
+    with st.grid(3):
+        for rekom in mingguan["menu_penyeimbang_besok"][:6]:
+            komp_rekom = ", ".join(rekom.get("komponen_4s5s", []))
+            with st.container(border=True):
+                st.markdown(f"**{rekom['nama_makanan']}**")
+                st.badge(f"{rekom.get('serat_gram', 0.0):.1f} g serat · {komp_rekom}", icon=":material/eco:", color="green")
+                st.caption(
+                    f"{rekom['kalori_kkal']:.0f} kkal · Protein {rekom['protein_gram']:.1f} g · "
+                    f"Lemak {rekom['lemak_gram']:.1f} g"
+                )
+                if st.button(
+                    f"+ Jadwalkan besok ({tanggal_besok})",
+                    key=f"besok_{rekom['id_makanan']}",
+                    width="stretch",
+                ):
+                    data["riwayat_log"].setdefault(tanggal_besok, []).append(buat_entri(rekom, 1.0))
+                    tandai_perubahan()
+                    st.toast(f"{rekom['nama_makanan']} ditambahkan ke jadwal {tanggal_besok}!")
+                    st.rerun()
+
+
+def halaman_analisis(
+    data: dict[str, Any],
+    tanggal: str,
+    katalog: list[dict[str, Any]] | None = None,
+) -> None:
     """Menampilkan grafik dengan satuan konsisten dan rekap tanggal yang benar-benar dicatat."""
-    st.header("Analisis & riwayat")
+    st.header("Analisis visual & riwayat")
     entri = data["riwayat_log"].get(tanggal, [])
     target = data["profil"]["target_harian"]
     total = total_asupan(entri)
-    ringkasan(entri, target)
+    ringkasan(entri, target, katalog)
     if entri:
         a, b = st.columns(2)
         if sum(energi_makro(total).values()) > 0:
-            a.plotly_chart(grafik_makro(total), width="stretch")
+            a.plotly_chart(
+                grafik_makro(total),
+                width="stretch",
+                alt="Diagram donat proporsi energi makronutrisi hari ini",
+            )
         else:
             a.info("Energi makro masih nol; diagram proporsi belum dapat dibuat.")
-        b.plotly_chart(grafik_target(total, target), width="stretch")
-        st.caption("Diagram donat memakai perkiraan energi 4/4/9, bukan perbandingan gram. Angkanya dapat berbeda dari kalori pada katalog/label.")
+        b.plotly_chart(
+            grafik_target(total, target),
+            width="stretch",
+            alt="Grafik batang perbandingan gram makronutrisi terhadap target harian",
+        )
+        st.caption(
+            "Diagram donat memakai perkiraan energi 4/4/9, bukan perbandingan gram. "
+            "Angkanya dapat berbeda dari kalori pada katalog/label."
+        )
     rekap: list[dict[str, Any]] = []
     for hari in sorted(data["riwayat_log"], reverse=True):
         catatan = data["riwayat_log"][hari]
-        rekap.append({"Tanggal": hari, "Jumlah entri": len(catatan), **total_asupan(catatan)})
+        eval_hari = evaluasi_4s5s_harian(catatan, katalog)
+        rekap.append({
+            "Tanggal": hari,
+            "Jumlah entri": len(catatan),
+            "Komponen 4S5S": f"{eval_hari['jumlah_terpenuhi']}/5",
+            **total_asupan(catatan),
+        })
     if rekap:
-        st.subheader("Rekap catatan")
-        st.dataframe(rekap, hide_index=True, width="stretch")
+        st.subheader("Rekap seluruh catatan harian")
+        st.dataframe(rekap, hide_index=True, width="stretch", alt="Tabel rekap riwayat harian pengguna")
     else:
         st.info("Riwayat belum tersedia. Hari tanpa catatan tidak diasumsikan sebagai nol konsumsi.")
     st.download_button("Unduh rekap CSV", "\ufeff" + ekspor_csv(data), "nutrikos_rekap.csv", "text/csv")
 
 
+def info_maskot_awal(jam_wib: int) -> dict[str, Any]:
+    """Menyusun pesan sambutan maskot Si Ceplok ketika pengguna belum membuat profil."""
+    sapaan = sapaan_waktu_wib(jam_wib)
+    pesan = (
+        f"{sapaan}! Aku Si Ceplok, asisten gizi anak kosmu! "
+        "Yuk buat profil atau klik 'Coba profil contoh' di sidebar kiri supaya kita bisa mulai pantau 4 Sehat 5 Sempurna!"
+    )
+    return {
+        "state": "hungry",
+        "label_status": "Kenalan Dulu Yuk!",
+        "pesan_utama": pesan,
+        "daftar_tips": [
+            pesan,
+            "Klik 'Coba profil contoh' di sidebar kiri untuk langsung mencoba simulasi NutriKos!",
+            "NutriKos membantumu menyeimbangkan porsi kalori, protein, serat, dan 4 Sehat 5 Sempurna setiap minggu.",
+        ],
+    }
+
+
 def main() -> None:
-    """Menjalankan aplikasi lokal dengan satu profil, keadaan sesi, dan penyimpanan eksplisit."""
-    st.set_page_config(page_title="NutriKos", page_icon="🥗", layout="wide")
+    """Menjalankan aplikasi lokal dengan satu profil, pemantau mingguan, dan maskot Si Ceplok."""
+    st.set_page_config(page_title="NutriKos · Gizi Anak Kos", page_icon="🍳", layout="wide")
     st.title("NutriKos")
-    st.caption("Catat makananmu, pahami angka gizinya. Proyek pembelajaran DDP 1.")
-    st.warning("Katalog bawaan berisi DATA CONTOH ILUSTRATIF, belum terverifikasi. Ganti dengan data bersumber sebelum digunakan untuk pencatatan nyata.")
-    with st.expander("Cara kerja & batas model"):
-        st.write("Aplikasi edukasi untuk dewasa, bukan diagnosis atau resep diet. Estimasi tidak berlaku sebagai anjuran personal bagi anak, kehamilan/menyusui, atau kondisi medis tertentu. BMR bukan batas aman diet universal. Kategori status adalah aturan proyek dan tidak memastikan kecukupan gizi.")
-        st.write("Tidak ada kamera, akun, atau layanan luar. Satu file lokal dipakai bersama oleh sesi aplikasi ini; gunakan satu pengguna pada satu waktu. Tekan Simpan semua perubahan sebelum menutup atau memuat ulang tab.")
+    st.caption(
+        "Web interaktif perencana kalori, 4 Sehat 5 Sempurna, dan penyeimbang gizi mingguan anak kos "
+        "bersama asisten pixel **Si Ceplok** · Proyek Akhir DDP 1 Fasilkom UI."
+    )
+    st.warning(
+        "Katalog bawaan berisi DATA CONTOH ILUSTRATIF untuk simulasi perangkat lunak, belum terverifikasi klinis. "
+        "Gunakan acuan resmi/label kemasan untuk pencatatan gizi nyata."
+    )
+    with st.expander("Cara kerja, 4 Sehat 5 Sempurna & batas model"):
+        st.write(
+            "Aplikasi edukasi untuk mahasiswa dewasa: menghitung BMR/TDEE (Mifflin–St Jeor), memantau "
+            "lima komponen **4 Sehat 5 Sempurna** (Makanan Pokok, Lauk Pauk, Sayur-mayur, Buah-buahan, Susu) "
+            "serta serat harian (~25 g/hari), dan mengevaluasi pola makan 7 hari terakhir untuk memberi "
+            "rekomendasi penyeimbang besok."
+        )
+        st.write(
+            "Asisten maskot pixel **Si Ceplok** di pojok kanan bawah otomatis berubah ekspresi sesuai kecukupan "
+            "nutrisi harianmu. Klik Si Ceplok kapan saja untuk mendapatkan tips acak gizi anak kos!"
+        )
     try:
         katalog = muat_katalog(ROOT / "data" / "katalog_makanan.json")
         if "data" not in st.session_state:
@@ -204,17 +658,23 @@ def main() -> None:
         st.error(str(exc))
         st.info("File asli tidak diubah. Perbaiki file atau pulihkan salinan yang valid lalu muat ulang aplikasi.")
         st.stop()
+
     data = st.session_state["data"]
+    waktu_wib = datetime.now(timezone(timedelta(hours=7)))
+    hari_ini = waktu_wib.date()
+
     st.sidebar.title("Ruang NutriKos")
     st.sidebar.caption("Satu profil lokal · simpan secara eksplisit")
-    if not data["profil"] and st.sidebar.button("Coba profil contoh"):
+    if not data["profil"] and st.sidebar.button("Coba profil contoh", width="stretch"):
         data["profil"] = deepcopy(profil_contoh())
         tandai_perubahan()
         st.rerun()
-    halaman = st.sidebar.radio("Halaman", ["Profil", "Catatan Makanan", "Analisis & Riwayat"])
-    hari_ini = datetime.now(timezone(timedelta(hours=7))).date()
+    halaman = st.sidebar.radio(
+        "Halaman",
+        ["Profil", "Catatan Makanan", "Penyeimbang Mingguan & 4S5S", "Analisis & Riwayat"],
+    )
     tanggal = st.sidebar.date_input("Tanggal catatan (WIB)", value=hari_ini).isoformat()
-    if st.sidebar.button("Simpan semua perubahan", type="primary"):
+    if st.sidebar.button("Simpan semua perubahan", type="primary", width="stretch"):
         try:
             versi_baru = simpan_pengguna(data, USER_FILE, st.session_state["versi"])
         except (KesalahanData, ValueError) as exc:
@@ -223,16 +683,48 @@ def main() -> None:
             st.session_state["versi"] = versi_baru
             st.session_state["dirty"] = False
             st.sidebar.success("Data tersimpan.")
-    st.sidebar.caption("● Ada perubahan belum disimpan" if st.session_state["dirty"] else "Tidak ada perubahan belum disimpan")
-    st.sidebar.download_button("Cadangkan sesi ke JSON", ekspor_json(data), "nutrikos_cadangan.json", "application/json")
+    st.sidebar.caption(
+        "● Ada perubahan belum disimpan" if st.session_state["dirty"] else "Tidak ada perubahan belum disimpan"
+    )
+    st.sidebar.download_button(
+        "Cadangkan sesi ke JSON",
+        ekspor_json(data),
+        "nutrikos_cadangan.json",
+        "application/json",
+        width="stretch",
+    )
+
     if halaman == "Profil":
         halaman_profil(data)
     elif not data["profil"]:
-        st.info("Buat profil pada halaman Profil terlebih dahulu.")
+        st.info("Buat profil pada halaman Profil terlebih dahulu, atau klik 'Coba profil contoh' di sidebar.")
     elif halaman == "Catatan Makanan":
         halaman_log(data, katalog, tanggal)
+    elif halaman == "Penyeimbang Mingguan & 4S5S":
+        halaman_penyeimbang_mingguan(data, katalog, tanggal)
     else:
-        halaman_analisis(data, tanggal)
+        halaman_analisis(data, tanggal, katalog)
+
+    # Render maskot melayang Si Ceplok di pojok kanan bawah pada setiap halaman
+    if data["profil"]:
+        entri_hari_ini = data["riwayat_log"].get(tanggal, [])
+        eval_hari_ini = evaluasi_4s5s_harian(entri_hari_ini, katalog)
+        eval_mingguan = analisis_mingguan(
+            data["riwayat_log"],
+            tanggal,
+            data["profil"]["target_harian"],
+            katalog,
+        )
+        info_ceplok = status_maskot_ceplok(
+            entri_hari_ini,
+            data["profil"]["target_harian"],
+            eval_hari_ini,
+            eval_mingguan,
+            jam_wib=waktu_wib.hour,
+        )
+    else:
+        info_ceplok = info_maskot_awal(waktu_wib.hour)
+    tampilkan_maskot_ceplok(info_ceplok)
 
 
 if __name__ == "__main__":

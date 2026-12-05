@@ -1,18 +1,25 @@
 # Status katalog
 
-Semua 18 entri merupakan **angka ilustratif untuk pengujian perangkat lunak**,
-bukan hasil pengukuran menu kantin dan bukan dataset gizi terverifikasi.
-Ukuran pada kategori hanya asumsi contoh porsi. Jangan menyatakan angka ini
-sebagai kandungan pasti suatu merek, warung, atau makanan.
+Seluruh 28 entri dalam `katalog_makanan.json` merupakan **angka ilustratif untuk
+pengujian dan demonstrasi perangkat lunak**, bukan hasil pengukuran laboratorium
+menu kantin tertentu dan bukan dataset gizi terverifikasi klinis.
 
-Sebelum dipakai untuk pencatatan nyata, tim wajib mengganti nilainya dengan data
-bersumber, menyamakan berat/porsi dan kondisi matang/mentah, serta menyimpan
-referensi dan tanggal akses dalam dokumen pendamping ini. Untuk produk kemasan,
-gunakan angka dan takaran saji pada label produk yang bersangkutan.
+Setiap entri katalog memiliki atribut wajib:
+- `id_makanan`, `nama_makanan`, `kategori`
+- `kalori_kkal`, `protein_gram`, `karbo_gram`, `lemak_gram`
 
-Skema katalog tetap tepat tujuh atribut sesuai kontrak. Nilainya adalah gizi
-**per satu porsi contoh**; JSON log menyimpan total yang **sudah dikali porsi**.
-Total kalori dari sumber dapat berbeda dari pendekatan 4/4/9 pada diagram makro.
+Serta atribut opsional pendukung keseimbangan gizi:
+- `serat_gram`: perkiraan gram serat pangan per satu porsi contoh
+- `komponen_4s5s`: daftar pilar **4 Sehat 5 Sempurna** (`Makanan Pokok`,
+  `Lauk Pauk`, `Sayur-mayur`, `Buah-buahan`, `Susu`)
+- `tag_pola`: penanda pola makan (`kaya_serat`, `tinggi_protein`,
+  `gorengan_lemak`, `olahan_instan`, `minuman_manis`, `seimbang`)
 
-user_data.json awal kosong. Aplikasi hanya memiliki satu profil lokal tanpa
-autentikasi. Jangan commit riwayat pribadi ke repositori publik.
+Seluruh angka pada katalog adalah gizi **per satu porsi contoh**, sedangkan
+snapshot catatan pada `user_data.json` menyimpan total yang **sudah dikali porsi**.
+Sebelum digunakan untuk pencatatan gizi nyata, tim disarankan memverifikasi
+berat takaran saji terhadap Tabel Komposisi Pangan Indonesia (TKPI) atau label
+kemasan produk terkait.
+
+`user_data.json` awal kosong (`{"profil": {}, "riwayat_log": {}}`). Jangan
+mengunggah data pribadi ke repositori publik GitHub.

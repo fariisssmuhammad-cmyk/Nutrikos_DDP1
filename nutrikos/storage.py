@@ -128,11 +128,13 @@ def ekspor_csv(data: dict[str, Any]) -> str:
     validasi_data_pengguna(data)
     keluaran = io.StringIO(newline="")
     penulis = csv.writer(keluaran)
-    penulis.writerow(["tanggal", "nama", "jumlah_entri", "kalori_kkal", "protein_gram", "karbo_gram", "lemak_gram"])
+    penulis.writerow(["tanggal", "nama", "jumlah_entri", "kalori_kkal", "protein_gram",
+                      "karbo_gram", "lemak_gram", "serat_gram"])
     nama = sel_csv(data["profil"].get("nama", ""))
     for tanggal in sorted(data["riwayat_log"]):
         entri = data["riwayat_log"][tanggal]
         total = total_asupan(entri)
         penulis.writerow([tanggal, nama, len(entri), total["kalori_kkal"],
-                          total["protein_gram"], total["karbo_gram"], total["lemak_gram"]])
+                          total["protein_gram"], total["karbo_gram"],
+                          total["lemak_gram"], total["serat_gram"]])
     return keluaran.getvalue()

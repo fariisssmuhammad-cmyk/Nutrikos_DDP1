@@ -14,7 +14,7 @@ UI_TERSEDIA = importlib.util.find_spec("streamlit") is not None and importlib.ut
 
 @unittest.skipUnless(UI_TERSEDIA, "Pasang requirements.txt untuk menguji antarmuka.")
 class TestApp(unittest.TestCase):
-    """Memeriksa alur utama dari profil hingga penyimpanan dan grafik."""
+    """Memeriksa alur utama dari profil hingga penyimpanan, grafik, dan penyeimbang mingguan."""
 
     def setUp(self) -> None:
         """Mengisolasi file pengguna agar pengujian tidak menyentuh catatan nyata."""
@@ -90,6 +90,20 @@ class TestApp(unittest.TestCase):
         self.at.sidebar.radio[0].set_value("Analisis & Riwayat").run()
         self.assertEqual(len(self.at.exception), 0)
         self.assertEqual(len(self.at.get("plotly_chart")), 1)
+
+    def test_penyeimbang_mingguan_dan_jadwal_besok(self) -> None:
+        """Simulasi minggu anak kos mengisi riwayat 6 hari dan dapat menjadwalkan menu serat besok."""
+        self.contoh()
+        self.at.sidebar.radio[0].set_value("Penyeimbang Mingguan & 4S5S").run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.tombol("Muat contoh minggu anak kos (dominan ayam)").click().run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertEqual(len(self.at.session_state["data"]["riwayat_log"]), 6)
+        self.assertEqual(len(self.at.get("plotly_chart")), 2)
+        tombol_besok = next(b for b in self.at.button if b.label.startswith("+ Jadwalkan besok"))
+        tombol_besok.click().run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertEqual(len(self.at.session_state["data"]["riwayat_log"]), 7)
 
 
 if __name__ == "__main__":

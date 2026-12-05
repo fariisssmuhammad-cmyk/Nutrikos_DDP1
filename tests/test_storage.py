@@ -97,11 +97,15 @@ class TestStorage(unittest.TestCase):
         self.assertEqual(json.loads(ekspor_json(self.data)), self.data)
 
     def test_katalog_bawaan(self) -> None:
-        """Memeriksa jumlah, keunikan ID, dan angka nonnegatif dari seluruh katalog."""
+        """Memeriksa jumlah, keunikan ID, angka nonnegatif, dan cakupan 4S5S katalog."""
+        from nutrikos.validation import KOMPONEN_4S5S
+
         path = Path(__file__).resolve().parents[1] / "data" / "katalog_makanan.json"
         katalog = muat_katalog(path)
-        self.assertGreaterEqual(len(katalog), 15)
-        self.assertLessEqual(len(katalog), 20)
+        self.assertGreaterEqual(len(katalog), 20)
+        self.assertLessEqual(len(katalog), 35)
+        komponen_tersedia = {k for item in katalog for k in item.get("komponen_4s5s", [])}
+        self.assertEqual(komponen_tersedia, set(KOMPONEN_4S5S))
 
 
 if __name__ == "__main__":

@@ -4,6 +4,8 @@ from typing import Any
 
 from nutrikos.validation import AKTIVITAS, GIZI, TUJUAN, angka, validasi_makanan, validasi_profil
 
+TARGET_SERAT_HARIAN: float = 25.0
+
 
 def hitung_bmr(berat_kg: float, tinggi_cm: float, usia: int, jenis_kelamin: str) -> float:
     """Menghitung estimasi energi istirahat dengan persamaan Mifflin–St Jeor."""
@@ -103,6 +105,12 @@ def buat_entri(makanan: dict[str, Any], porsi: float) -> dict[str, Any]:
                              "nama_makanan": makanan["nama_makanan"], "porsi": jumlah}
     for kunci in GIZI:
         entri[kunci] = angka(float(makanan[kunci]) * jumlah, kunci)
+    if "serat_gram" in makanan:
+        entri["serat_gram"] = angka(float(makanan["serat_gram"]) * jumlah, "serat_gram")
+    if "komponen_4s5s" in makanan:
+        entri["komponen_4s5s"] = list(makanan["komponen_4s5s"])
+    if "tag_pola" in makanan:
+        entri["tag_pola"] = list(makanan["tag_pola"])
     return entri
 
 
@@ -113,19 +121,22 @@ def ubah_porsi(entri: dict[str, Any], porsi_baru: float) -> dict[str, Any]:
     hasil = dict(entri)
     for kunci in GIZI:
         hasil[kunci] = angka(entri[kunci] / entri["porsi"] * jumlah, kunci)
+    if "serat_gram" in entri:
+        hasil["serat_gram"] = angka(entri["serat_gram"] / entri["porsi"] * jumlah, "serat_gram")
     hasil["porsi"] = jumlah
     return hasil
 
 
 def total_asupan(entri: list[dict[str, Any]]) -> dict[str, float]:
     """Menjumlahkan snapshot yang sudah dikalikan porsi tanpa mengalikannya kembali."""
-    total = dict.fromkeys(GIZI, 0.0)
+    total: dict[str, float] = {**dict.fromkeys(GIZI, 0.0), "serat_gram": 0.0}
     for makanan in entri:
         validasi_makanan(makanan, log=True)
         for kunci in GIZI:
             total[kunci] += makanan[kunci]
-    for kunci in GIZI:
-        angka(total[kunci], kunci)
+        total["serat_gram"] += float(makanan.get("serat_gram", 0.0))
+    for kunci, nilai in total.items():
+        angka(nilai, kunci)
     return total
 
 

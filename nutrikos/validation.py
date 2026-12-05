@@ -12,6 +12,21 @@ AKTIVITAS: dict[str, float] = {
 }
 TUJUAN: tuple[str, ...] = ("Pertahankan BB", "Turun BB", "Naik BB")
 GIZI: tuple[str, ...] = ("kalori_kkal", "protein_gram", "karbo_gram", "lemak_gram")
+KOMPONEN_4S5S: tuple[str, ...] = (
+    "Makanan Pokok",
+    "Lauk Pauk",
+    "Sayur-mayur",
+    "Buah-buahan",
+    "Susu",
+)
+TAG_POLA: tuple[str, ...] = (
+    "kaya_serat",
+    "tinggi_protein",
+    "gorengan_lemak",
+    "minuman_manis",
+    "olahan_instan",
+    "seimbang",
+)
 TARGET: tuple[str, ...] = (
     "bmr", "tdee", "target_kalori", "target_karbo_g", "target_protein_g", "target_lemak_g",
 )
@@ -32,6 +47,19 @@ def teks(nilai: object, nama: str) -> str:
     if not isinstance(nilai, str) or not nilai.strip() or len(nilai) > 200:
         raise ValueError(f"{nama} harus berupa teks sepanjang 1–200 karakter.")
     return nilai.strip()
+
+
+def validasi_daftar_label(nilai: object, nama: str, diizinkan: tuple[str, ...]) -> None:
+    """Memastikan daftar label opsional berisi teks unik dari himpunan yang diizinkan."""
+    if not isinstance(nilai, list):
+        raise ValueError(f"{nama} harus berupa daftar.")
+    terlihat: set[str] = set()
+    for item in nilai:
+        if not isinstance(item, str) or item not in diizinkan:
+            raise ValueError(f"Nilai {nama} tidak dikenali: {item}.")
+        if item in terlihat:
+            raise ValueError(f"Nilai {nama} tidak boleh berulang: {item}.")
+        terlihat.add(item)
 
 
 def validasi_profil(profil: dict[str, Any]) -> None:
@@ -64,6 +92,12 @@ def validasi_makanan(makanan: dict[str, Any], log: bool = False) -> None:
         teks(makanan.get("kategori"), "Kategori")
     for kunci in GIZI:
         angka(makanan.get(kunci), kunci)
+    if "serat_gram" in makanan:
+        angka(makanan["serat_gram"], "serat_gram")
+    if "komponen_4s5s" in makanan:
+        validasi_daftar_label(makanan["komponen_4s5s"], "komponen_4s5s", KOMPONEN_4S5S)
+    if "tag_pola" in makanan:
+        validasi_daftar_label(makanan["tag_pola"], "tag_pola", TAG_POLA)
 
 
 def validasi_katalog(data: object) -> None:
