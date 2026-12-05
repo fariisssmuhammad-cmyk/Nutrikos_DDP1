@@ -2,7 +2,7 @@
 
 import os
 import base64
-from importlib import import_module
+from importlib import import_module, reload
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -11,11 +11,21 @@ from uuid import uuid4
 
 import streamlit as st
 
-from nutrikos import accounts, account_ui
+accounts = import_module("nutrikos.accounts")
+account_ui = import_module("nutrikos.account_ui")
+
+# Server yang sudah terbuka dapat menyimpan modul login sebelum perubahan nama.
+# Muat ulang satu kali saat revisinya lama, tanpa mereset sesi atau token pengguna.
+if getattr(accounts, "DEMO_IDENTITY_VERSION", None) != 1:
+    accounts = reload(accounts)
+if getattr(account_ui, "DEMO_IDENTITY_VERSION", None) != 1:
+    account_ui = reload(account_ui)
 
 # Streamlit dapat mengganti sys.modules saat hot reload sementara atribut paket
 # masih menunjuk modul lama. Ambil modul tema langsung dari cache modul aktif.
 sanctuary = import_module("nutrikos.sanctuary")
+if getattr(sanctuary, "JOURNAL_GUIDE_VERSION", None) != 2:
+    sanctuary = reload(sanctuary)
 
 from nutrikos.balance import (
     analisis_mingguan,
@@ -769,6 +779,9 @@ def main() -> None:
         st.stop()
 
     data = st.session_state["data"]
+    if account.get("demo") and "faris" in data["profil"].get("nama", "").casefold():
+        data["profil"]["nama"] = "NUTLOR"
+        tandai_perubahan()
     waktu_wib = datetime.now(timezone(timedelta(hours=7)))
     hari_ini = waktu_wib.date()
 

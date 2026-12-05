@@ -86,6 +86,51 @@ class TestApp(unittest.TestCase):
         self.assertEqual(len(fresh.sidebar.radio), 0)
         self.assertTrue(any(b.label == "Masuk" for b in fresh.button))
 
+    def test_panduan_popover_dan_metrik_tanggal(self) -> None:
+        """Panduan popover terpisah dari jurnal; metrik mengikuti tanggal aktif."""
+        from copy import deepcopy
+        # Akun tanpa profil tetap dapat membuka panduan tanpa pembagian nol.
+        self.at.session_state["guide_detail_calories"] = True
+        self.at.run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertTrue(any("Mifflin" in h.value for h in self.at.get("html")))
+        self.at.session_state["guide_detail_calories"] = False
+        self.at.session_state["guide_detail_pillars"] = True
+        self.at.run()
+        self.assertFalse(any("Mifflin" in h.value for h in self.at.get("html")))
+        self.assertTrue(any("25 g/hari" in h.value for h in self.at.get("html")))
+        self.at.session_state["guide_detail_pillars"] = False
+        self.at.run()
+        self.contoh()
+        self.at.sidebar.radio[0].set_value("Catatan Makanan").run()
+        self.tombol("Tambahkan makanan").click().run()
+        self.at.sidebar.radio[0].set_value("Beranda").run()
+        before = deepcopy(self.at.session_state["data"])
+        self.assertTrue(any("520 /" in h.value for h in self.at.get("html")))
+        self.assertTrue(any("1 hari tercatat" in h.value for h in self.at.get("html")))
+        self.at.session_state["guide_detail_weekly"] = True
+        self.at.run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertTrue(any("tujuh hari terakhir" in h.value for h in self.at.get("html")))
+        self.assertEqual(self.at.session_state["data"], before)
+        self.at.sidebar.date_input[0].set_value(date(2020, 1, 1)).run()
+        self.assertTrue(any("0 /" in h.value for h in self.at.get("html")))
+        self.assertTrue(any("0 hari tercatat" in h.value for h in self.at.get("html")))
+
+    def test_login_cached_sebelum_perubahan_nutlor(self) -> None:
+        """Proses lama harus mengganti gate lama, bukan hanya lolos pada proses baru."""
+        from streamlit.testing.v1 import AppTest
+        from nutrikos import accounts, account_ui
+        old_lock = accounts._LOCK
+        with patch.object(accounts, "DEMO_IDENTITY_VERSION", 0):
+            with patch.object(account_ui, "DEMO_IDENTITY_VERSION", 0):
+                with patch.object(account_ui, "gate", side_effect=AssertionError("Gate login lama masih dipakai")):
+                    fresh = AppTest.from_file(str(self.app_path), default_timeout=30).run()
+                    self.assertEqual(len(fresh.exception), 0)
+                    self.assertTrue(any(b.label == "⚡ Masuk Cepat (Akun Demo: NUTLOR)" for b in fresh.button))
+                    self.assertTrue(any("ASISTEN GIZI ANAK KOS" in h.value for h in fresh.get("html")))
+                    self.assertIs(accounts._LOCK, old_lock)
+
     def contoh(self) -> None:
         """Mengaktifkan profil contoh melalui interaksi pengguna."""
         self.tombol("Coba profil contoh").click().run()
@@ -170,9 +215,18 @@ class TestApp(unittest.TestCase):
         self.tombol("Keluar / Ganti Akun").click().run()
         self.assertEqual(len(self.at.exception), 0)
         self.assertEqual(len(self.at.sidebar.radio), 0)
-        self.tombol("⚡ Masuk Cepat (Akun Demo: Faris Muhammad)").click().run()
+        self.tombol("⚡ Masuk Cepat (Akun Demo: NUTLOR)").click().run()
         self.assertEqual(len(self.at.exception), 0)
-        self.assertEqual(self.at.session_state["account"]["name"], "Faris Muhammad")
+        self.assertEqual(self.at.session_state["account"]["name"], "NUTLOR")
+        self.assertEqual(self.at.session_state["data"]["profil"]["nama"], "NUTLOR")
+        # Sesi demo yang masih terbuka juga memperbarui nama profil lama.
+        token = self.at.session_state["session_token"]
+        self.at.session_state["account"]["name"] = "Faris Muhammad"
+        self.at.session_state["data"]["profil"]["nama"] = "Faris Muhammad"
+        self.at.run()
+        self.assertEqual(self.at.session_state["account"]["name"], "NUTLOR")
+        self.assertEqual(self.at.session_state["data"]["profil"]["nama"], "NUTLOR")
+        self.assertEqual(self.at.session_state["session_token"], token)
         self.assertIn("session", self.at.query_params)
         self.assertEqual(len(self.at.session_state["data"]["riwayat_log"]), 6)
         self.tombol("Keluar / Ganti Akun").click().run()

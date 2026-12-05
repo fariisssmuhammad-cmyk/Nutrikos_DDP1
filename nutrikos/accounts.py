@@ -17,8 +17,10 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from nutrikos.storage import KesalahanData, baca_json
 
-_LOCK = RLock()
+# Pertahankan lock jika modul lama dimuat ulang oleh entrypoint Streamlit.
+_LOCK = globals().get("_LOCK") or RLock()
 _ITERATIONS = 600_000
+DEMO_IDENTITY_VERSION = 1
 
 
 def atomic_json(path: Path, data) -> None:
@@ -38,11 +40,19 @@ def atomic_json(path: Path, data) -> None:
 
 
 def users(root: Path) -> dict:
-    path = root / "users.json"
-    data = baca_json(path) if path.exists() else {}
-    if not isinstance(data, dict) or any(not isinstance(v, dict) for v in data.values()):
-        raise KesalahanData("Format daftar akun tidak valid; file tidak ditimpa.")
-    return data
+    with _LOCK:
+        path = root / "users.json"
+        data = baca_json(path) if path.exists() else {}
+        if not isinstance(data, dict) or any(not isinstance(v, dict) for v in data.values()):
+            raise KesalahanData("Format daftar akun tidak valid; file tidak ditimpa.")
+        changed = False
+        for account in data.values():
+            if account.get("demo") is True and "faris" in str(account.get("name", "")).casefold():
+                account["name"] = "NUTLOR"
+                changed = True
+        if changed:
+            atomic_json(path, data)
+        return data
 
 
 def account_dir(root: Path, account: dict) -> Path:
@@ -111,7 +121,7 @@ def revoke_session_token(root: Path, token: str) -> None:
 def register(root: Path, name: str, username: str, password: str, avatar: bytes | None = None) -> dict:
     username = username.strip().lower()
     if not re.fullmatch(r"[a-z0-9_]{3,32}", username) or username == "demo_faris":
-        raise ValueError("Username: 3–32 huruf, angka, atau garis bawah; demo_faris dicadangkan.")
+        raise ValueError("Username harus tersedia dan berisi 3–32 huruf, angka, atau garis bawah.")
     if not 1 <= len(name.strip()) <= 80:
         raise ValueError("Nama lengkap harus berisi 1–80 karakter.")
     if not 8 <= len(password) <= 256:
@@ -156,7 +166,8 @@ def demo_account(root: Path) -> dict:
     with _LOCK:
         records = users(root)
         if "demo_faris" not in records:
-            records["demo_faris"] = {"id": uuid4().hex, "name": "Faris Muhammad",
+            # Username internal dipertahankan agar token dan direktori lama tetap berlaku.
+            records["demo_faris"] = {"id": uuid4().hex, "name": "NUTLOR",
                                      "username": "demo_faris", "avatar": "", "demo": True}
             atomic_json(root / "users.json", records)
         return _public(records["demo_faris"])

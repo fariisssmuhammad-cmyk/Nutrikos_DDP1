@@ -92,6 +92,24 @@ class TestAccounts(unittest.TestCase):
             accounts.create_session_token(self.root, self.b)
         self.assertEqual(path.read_text(), "[]")
 
+    def test_demo_name_migration_preserves_identity_and_sessions(self):
+        import json
+        demo = accounts.demo_account(self.root)
+        self.assertEqual(demo["name"], "NUTLOR")
+        token = accounts.create_session_token(self.root, demo)
+        records = accounts.users(self.root)
+        records[demo["username"]]["name"] = "fArIs Muhammad"
+        records["alya"]["name"] = "Faris Pribadi"
+        accounts.atomic_json(self.root / "users.json", records)
+        sessions_before = (self.root / "active_sessions.json").read_bytes()
+        restored = accounts.resolve_session_token(self.root, token)
+        self.assertEqual(restored, demo)
+        saved = json.loads((self.root / "users.json").read_text())
+        self.assertEqual(saved[demo["username"]]["name"], "NUTLOR")
+        self.assertEqual(saved["alya"]["name"], "Faris Pribadi")
+        self.assertEqual((self.root / "active_sessions.json").read_bytes(), sessions_before)
+        self.assertEqual(accounts.demo_account(self.root), demo)
+
 
 if __name__ == "__main__":
     unittest.main()

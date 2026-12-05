@@ -30,7 +30,7 @@ NutriKos dibangun menggunakan ekosistem **Python** (`Streamlit`, `Plotly`, serta
 
 ### Akun dan tampilan Sanctuary
 
-- Daftar melalui **Buat Akun Baru**, atau gunakan **⚡ Masuk Cepat** untuk akun demo Faris Muhammad dengan enam hari catatan fiktif. Akun demo bersifat bersama pada instalasi lokal tersebut.
+- Daftar melalui **Buat Akun Baru**, atau gunakan **⚡ Masuk Cepat** untuk akun demo NUTLOR dengan enam hari catatan fiktif. Akun demo bersifat bersama pada instalasi lokal tersebut.
 - Beranda memakai tiga kartu Bento: kalender bulanan, Si Ceplok dan progres harian, serta foto terbaru. Empat folder di bawahnya membuka fitur utama. Klik tanggal kalender untuk mengganti tanggal aktif; panah bulan dapat dipakai untuk menelusuri riwayat.
 - **Jurnal Foto & Cerita Makan** di Catatan Makanan menerima JPG, JPEG, PNG, dan WebP maksimal 8 MB / 20 megapiksel. Nama makanan dapat dipilih dari catatan tanggal aktif atau diketik. Foto disimpan segera dan tampil pada galeri Analisis & Riwayat; ini tidak menambah entri gizi secara otomatis.
 - Password disimpan sebagai hash PBKDF2 dengan salt acak. `data/users.json` menyimpan identitas akun; `data/accounts/<id>/nutrition.json` menyimpan profil dan riwayat gizi, sedangkan `journal.json` menyimpan metadata foto per akun. Media berada di `data/avatars/<id>/` dan `data/meal_photos/<id>/`. Seluruh data pribadi ini diabaikan Git.

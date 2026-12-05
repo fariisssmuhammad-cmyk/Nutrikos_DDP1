@@ -2,12 +2,16 @@
 
 from datetime import datetime, timedelta, timezone
 from html import escape
+from importlib import import_module
 
 import streamlit as st
 
-from nutrikos import accounts, sanctuary
+accounts = import_module("nutrikos.accounts")
+sanctuary = import_module("nutrikos.sanctuary")
 from nutrikos.balance import buat_contoh_mingguan, evaluasi_4s5s_harian
 from nutrikos.storage import simpan_pengguna
+
+DEMO_IDENTITY_VERSION = 1
 
 
 def enter(root, account):
@@ -25,10 +29,13 @@ def enter(root, account):
 
 def gate(root, catalog, sample_profile):
     if "account" in st.session_state:
+        current = st.session_state["account"]
+        if current.get("demo") and "faris" in current["name"].casefold():
+            st.session_state["account"] = accounts.demo_account(root)
         return st.session_state["account"]
     _, middle, _ = st.columns([1, 2, 1])
     with middle.container(key="auth_card"):
-        st.html('<div class="eyebrow">JURNAL NUTRISI & 4 SEHAT 5 SEMPURNA</div><h1>🍳 NutriKos</h1><p class="muted">Ruang tenang untuk mencatat menu dan cerita makanmu.</p>')
+        st.html('<div class="eyebrow">ASISTEN GIZI ANAK KOS</div><h1>🍳 NutriKos</h1><p class="muted">Ruang tenang untuk mencatat menu dan cerita makanmu.</p>')
         login, signup = st.tabs(["Masuk (Login)", "Buat Akun Baru"])
         with login:
             with st.form("login_form"):
@@ -61,13 +68,13 @@ def gate(root, catalog, sample_profile):
                 else:
                     enter(root, account)
         st.caption("Ingin menjelajah dulu? Akun demo berisi profil dan catatan contoh fiktif.")
-        if st.button("⚡ Masuk Cepat (Akun Demo: Faris Muhammad)", key="demo_login", type="primary", width="stretch"):
+        if st.button("⚡ Masuk Cepat (Akun Demo: NUTLOR)", key="demo_login", type="primary", width="stretch"):
             try:
                 account = accounts.demo_account(root)
                 path = accounts.account_dir(root, account) / "nutrition.json"
                 if not path.exists():
                     profile = sample_profile()
-                    profile["nama"] = "Faris Muhammad"
+                    profile["nama"] = "NUTLOR"
                     today = datetime.now(timezone(timedelta(hours=7))).date().isoformat()
                     data = {"profil": profile, "riwayat_log": buat_contoh_mingguan(today, catalog)}
                     simpan_pengguna(data, path, "")
