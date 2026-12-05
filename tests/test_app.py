@@ -28,10 +28,63 @@ class TestApp(unittest.TestCase):
         self.app_path = Path(__file__).resolve().parents[1] / "app.py"
         self.at = AppTest.from_file(str(self.app_path), default_timeout=30).run()
         self.assertEqual(len(self.at.exception), 0)
+        # Dashboard kini memerlukan akun; seluruh pemeriksaan fitur lama tetap berlaku.
+        self.at.text_input(key="signup_name").set_value("Penguji NutriKos")
+        self.at.text_input(key="signup_username").set_value("penguji")
+        self.at.text_input(key="signup_password").set_value("password-pengujian")
+        self.tombol("Buat akun").click().run()
+        self.assertEqual(len(self.at.exception), 0)
 
     def tombol(self, label: str) -> Any:
         """Mencari tombol berdasarkan label supaya tes tidak bergantung urutan tampilan."""
         return next(tombol for tombol in self.at.button if tombol.label == label)
+
+    def test_tema_setelah_hot_reload_modul(self) -> None:
+        """Modul lama di sys.modules maupun paket tidak boleh memutus tema baru."""
+        import nutrikos
+        import sys
+        from types import ModuleType
+        stale = ModuleType("nutrikos.sanctuary")
+        stale.__dict__.update(sys.modules["nutrikos.sanctuary"].__dict__)
+        stale.__dict__.pop("kitchen_theme_css", None)
+        stale.CSS = "<style>.stApp {background:white;}</style>"
+        with patch.object(nutrikos, "sanctuary", stale):
+            with patch.dict(sys.modules, {"nutrikos.sanctuary": stale}):
+                self.at.run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertTrue(any("data:image/" in h.value and ";base64," in h.value
+                            for h in self.at.get("html")))
+
+    def test_refresh_session_dan_logout(self) -> None:
+        """Sesi browser baru memulihkan akun dari URL; URL lama gagal setelah logout."""
+        from streamlit.testing.v1 import AppTest
+        from nutrikos import accounts
+        token = self.at.session_state["session_token"]
+        self.assertIn(self.at.query_params["session"], (token, [token]))
+        self.assertEqual(accounts.resolve_session_token(Path(self.tmp.name), token)["username"], "penguji")
+        refreshed = AppTest.from_file(str(self.app_path), default_timeout=30)
+        refreshed.query_params["session"] = token
+        refreshed.run()
+        self.assertEqual(len(refreshed.exception), 0)
+        self.assertEqual(refreshed.session_state["account"]["username"], "penguji")
+        next(b for b in refreshed.button if b.label == "Keluar / Ganti Akun").click().run()
+        self.assertEqual(len(refreshed.exception), 0)
+        self.assertNotIn("session", refreshed.query_params)
+        self.assertIsNone(accounts.resolve_session_token(Path(self.tmp.name), token))
+        expired = AppTest.from_file(str(self.app_path), default_timeout=30)
+        expired.query_params["session"] = token
+        expired.run()
+        self.assertEqual(len(expired.exception), 0)
+        self.assertEqual(len(expired.sidebar.radio), 0)
+        self.assertNotIn("session", expired.query_params)
+        self.assertTrue(any(b.label == "Masuk" for b in expired.button))
+
+    def test_tanpa_token_tetap_login(self) -> None:
+        from streamlit.testing.v1 import AppTest
+        fresh = AppTest.from_file(str(self.app_path), default_timeout=30).run()
+        self.assertEqual(len(fresh.exception), 0)
+        self.assertEqual(len(fresh.sidebar.radio), 0)
+        self.assertTrue(any(b.label == "Masuk" for b in fresh.button))
 
     def contoh(self) -> None:
         """Mengaktifkan profil contoh melalui interaksi pengguna."""
@@ -75,6 +128,10 @@ class TestApp(unittest.TestCase):
         self.assertEqual(len(self.at.exception), 0)
         baru = AppTest.from_file(str(self.app_path), default_timeout=30).run()
         self.assertEqual(len(baru.exception), 0)
+        baru.text_input(key="login_username").set_value("penguji")
+        baru.text_input(key="login_password").set_value("password-pengujian")
+        next(b for b in baru.button if b.label == "Masuk").click().run()
+        self.assertEqual(len(baru.exception), 0)
         self.assertEqual(len(baru.session_state["data"]["riwayat_log"]), 2)
         self.assertEqual(baru.session_state["data"]["profil"]["nama"], "Mahasiswa Kos")
 
@@ -104,6 +161,55 @@ class TestApp(unittest.TestCase):
         tombol_besok.click().run()
         self.assertEqual(len(self.at.exception), 0)
         self.assertEqual(len(self.at.session_state["data"]["riwayat_log"]), 7)
+
+    def test_keluar_demo_dan_isolasi_akun(self) -> None:
+        """Keluar menyimpan perubahan; demo tidak mewarisi catatan akun pribadi."""
+        self.contoh()
+        self.at.sidebar.radio[0].set_value("Catatan Makanan").run()
+        self.tombol("Tambahkan makanan").click().run()
+        self.tombol("Keluar / Ganti Akun").click().run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertEqual(len(self.at.sidebar.radio), 0)
+        self.tombol("⚡ Masuk Cepat (Akun Demo: Faris Muhammad)").click().run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertEqual(self.at.session_state["account"]["name"], "Faris Muhammad")
+        self.assertIn("session", self.at.query_params)
+        self.assertEqual(len(self.at.session_state["data"]["riwayat_log"]), 6)
+        self.tombol("Keluar / Ganti Akun").click().run()
+        self.at.text_input(key="login_username").set_value("penguji")
+        self.at.text_input(key="login_password").set_value("wrong")
+        self.tombol("Masuk").click().run()
+        self.assertGreater(len(self.at.error), 0)
+        self.assertEqual(len(self.at.sidebar.radio), 0)
+        self.at.text_input(key="login_password").set_value("password-pengujian")
+        self.tombol("Masuk").click().run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertEqual(self.at.session_state["account"]["username"], "penguji")
+        self.assertIn("session", self.at.query_params)
+        self.assertEqual(len(self.at.session_state["data"]["riwayat_log"]), 1)
+
+    def test_calendar_callback_and_journal_gallery(self) -> None:
+        """Tanggal kalender tersinkron dan jurnal akun tampil di Beranda serta galeri."""
+        import io
+        from PIL import Image
+        from nutrikos import accounts
+        self.contoh()
+        image = io.BytesIO()
+        Image.new("RGB", (8, 8), "green").save(image, "PNG")
+        accounts.add_photo(Path(self.tmp.name), self.at.session_state["account"],
+                           image.getvalue(), "Cerita uji <script>", "Nasi uji", "2026-12-01")
+        self.at.run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertTrue(any("Nasi uji" in h.value for h in self.at.get("html")))
+        # Callback komponen membaca tanggal sebelum date_input sidebar dirender.
+        from nutrikos.sanctuary import select_calendar_day
+        state = {"health_calendar": {"selected": "2026-12-01"}}
+        with patch("nutrikos.sanctuary.st.session_state", state):
+            select_calendar_day()
+        self.assertEqual(state["active_date"], date(2026, 12, 1))
+        self.at.sidebar.radio[0].set_value("Analisis & Riwayat").run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertTrue(any("Galeri cerita makan" in h.value for h in self.at.subheader))
 
 
 if __name__ == "__main__":

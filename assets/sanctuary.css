@@ -1,0 +1,82 @@
+.stApp {
+ isolation:isolate;
+ background-color:#EFE5CF;
+ background-image:linear-gradient(125deg,rgba(233,196,106,0.14) 0%,rgba(38,70,83,0.12) 100%),
+ __KITCHEN_BACKGROUND__;
+ background-size:cover;
+ background-position:center center;
+ background-attachment:fixed;
+ background-repeat:no-repeat;
+}
+/* Dua bidang partikel dekoratif di atas gambar, di belakang seluruh konten.
+   Tidak menambah elemen layout dan tidak menangkap klik atau fokus. */
+.stApp::before,.stApp::after {
+ content:"";position:fixed;inset:-35px;z-index:-1;pointer-events:none;
+ background-repeat:no-repeat;
+ animation:sunDustDrift 24s ease-in-out infinite alternate;
+}
+.stApp::before {
+ background-image:
+  radial-gradient(circle at 12% 22%,rgba(255,232,163,.85) 0 1px,rgba(233,196,106,.24) 2px,transparent 5px),
+  radial-gradient(circle at 32% 68%,rgba(255,232,163,.8) 0 1.5px,transparent 5px),
+  radial-gradient(circle at 58% 15%,rgba(255,239,193,.8) 0 1px,transparent 4px),
+  radial-gradient(circle at 78% 52%,rgba(233,196,106,.75) 0 2px,transparent 6px),
+  radial-gradient(circle at 91% 83%,rgba(255,239,193,.8) 0 1px,transparent 4px);
+}
+.stApp::after {
+ background-image:
+  radial-gradient(circle at 21% 81%,rgba(255,232,163,.7) 0 1px,transparent 4px),
+  radial-gradient(circle at 46% 43%,rgba(255,239,193,.8) 0 1.5px,transparent 5px),
+  radial-gradient(circle at 71% 26%,rgba(233,196,106,.75) 0 1px,transparent 4px),
+  radial-gradient(circle at 86% 70%,rgba(255,239,193,.7) 0 1.5px,transparent 5px);
+ animation-duration:32s;animation-delay:-11s;animation-direction:alternate-reverse;
+}
+@keyframes sunDustDrift {
+ from {transform:translate3d(-8px,16px,0);opacity:.35;}
+ to {transform:translate3d(12px,-24px,0);opacity:.8;}
+}
+[data-testid="stSidebar"] {background:linear-gradient(160deg,#264653,#287271);color:#FCFBF7;}
+.st-key-top_header {margin-bottom:1rem;padding:18px 20px;border-radius:22px;}
+.greeting {font-size:clamp(20px,2.1vw,30px);font-weight:750;line-height:1.25;color:#264653;margin:0 0 6px;}
+.eyebrow {font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#287271;font-weight:700;}
+.muted {color:#64748B;font-size:13px;}
+.status-pill {display:inline-block;border:1px solid #DCE4DE;background:#FCFBF7;border-radius:30px;padding:6px 10px;font-size:12px;margin:3px;color:#264653;}
+.account-badge {display:flex;align-items:center;justify-content:flex-end;gap:10px;color:#264653;font-size:14px;font-weight:700;}
+.avatar {width:40px;height:40px;border-radius:50%;border:2px solid #2A9D8F;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:#2A9D8F;color:#fff;flex-shrink:0;}
+[class*="st-key-bento_"],.st-key-auth_card {background:#FCFBF7;border:1px solid #DCE4DE;border-radius:22px;padding:20px;box-shadow:0 8px 28px #26465309;}
+.card-title {font-size:16px;font-weight:700;color:#264653;margin-bottom:6px;}
+.st-key-demo_login button {background:#E76F51;color:white;border:0;}
+.st-key-demo_login button:hover {background:#E97C61;color:white;}
+.photo-empty {height:225px;border:1px dashed #8AB17D;border-radius:16px;background:linear-gradient(135deg,#E8EFEA,#FAF1DA);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#287271;padding:20px;}
+.photo-empty span {font-size:42px;margin-bottom:12px;}
+.journal-photo {width:100%;height:225px;object-fit:cover;border-radius:14px;display:block;}
+.journal-caption {color:#264653;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;}
+.progress-label {display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#264653;margin:8px 0 5px;}
+.progress-track {height:7px;border-radius:8px;background:#E8EFEA;overflow:hidden;}
+.progress-fill {height:100%;border-radius:8px;transition:width .4s ease;}
+.legend {display:flex;flex-wrap:wrap;gap:7px 12px;font-size:10px;color:#52666A;margin-top:12px;}
+.legend i {display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;}
+[class*="st-key-kartu_folder_"] {position:relative;margin-top:17px;background:#FCFBF7;border:1px solid #DCE4DE;border-radius:0 16px 16px 16px;padding:20px 16px 14px;box-shadow:0 6px 18px #26465308;transition:transform .22s ease,box-shadow .22s ease;}
+[class*="st-key-kartu_folder_"]::before {content:"";position:absolute;top:-14px;left:-1px;width:42%;height:15px;border-radius:9px 9px 0 0;background:var(--folder-accent);}
+[class*="st-key-kartu_folder_"]:hover {transform:translateY(-4px);box-shadow:0 12px 25px #26465312;}
+.st-key-kartu_folder_1 {--folder-accent:#2A9D8F;}.st-key-kartu_folder_2 {--folder-accent:#E76F51;}
+.st-key-kartu_folder_3 {--folder-accent:#8AB17D;}.st-key-kartu_folder_4 {--folder-accent:#F4A261;}
+.folder-number {color:#287271;font-size:11px;letter-spacing:.12em;}.folder-title {font-weight:700;font-size:15px;color:#264653;}
+.active-folder-ear {display:inline-block;background:#E8EFEA;padding:12px 20px;border-radius:16px 16px 0 0;color:#264653;font-weight:700;}
+[class*="st-key-isi_folder_"] {background:#FCFBF7;border:1px solid #DCE4DE;padding:22px;border-radius:0 18px 18px 18px;}
+/* Flouter hanya latar kartu; teks, ikon, kalender dan tombol tetap tajam. */
+[class*="st-key-bento_"],.st-key-top_header,[class*="st-key-kartu_folder_"],
+.st-key-auth_card,[class*="st-key-isi_folder_"] {
+ background:rgba(252,251,247,0.86);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ border:1px solid rgba(255,255,255,0.65);
+ box-shadow:0 8px 28px rgba(38,70,83,.12);
+}
+@keyframes folderSwitch {from {opacity:0;transform:translateY(12px);}to {opacity:1;transform:translateY(0);}}
+[class*="st-key-bungkus_folder_"] {animation:folderSwitch .42s ease both;}
+.sidebar-brand-title {font-size:28px;font-weight:750;color:#FCFBF7;}.sidebar-brand-sub {font-size:12px;color:#E8EFEA;margin-bottom:20px;}
+.sidebar-progress-card {padding:14px;background:#ffffff12;border-radius:14px;font-size:12px;}.sidebar-progress-top {display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;}
+.sidebar-progress-track {margin-top:10px;height:6px;background:#ffffff25;border-radius:10px;overflow:hidden;}.sidebar-progress-fill {height:100%;background:#E9C46A;}
+@media(max-width:900px) {.account-badge {justify-content:flex-start;}[class*="st-key-bento_"] {padding:14px;}.folder-title {font-size:13px;}}
+@media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation:none!important;transition:none!important;}}

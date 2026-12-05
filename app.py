@@ -1,6 +1,8 @@
-"""Antarmuka Streamlit NutriKos; perhitungan gizi, penyeimbang mingguan, dan maskot berada di modul terpisah."""
+"""Antarmuka NutriKos — Asisten Gizi Anak Kos; logika gizi dan penyimpanan terpisah."""
 
 import os
+import base64
+from importlib import import_module
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -8,6 +10,12 @@ from typing import Any
 from uuid import uuid4
 
 import streamlit as st
+
+from nutrikos import accounts, account_ui
+
+# Streamlit dapat mengganti sys.modules saat hot reload sementara atribut paket
+# masih menunjuk modul lama. Ambil modul tema langsung dari cache modul aktif.
+sanctuary = import_module("nutrikos.sanctuary")
 
 from nutrikos.balance import (
     analisis_mingguan,
@@ -47,7 +55,29 @@ from nutrikos.validation import AKTIVITAS, KOMPONEN_4S5S, TUJUAN
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("NUTRIKOS_DATA_DIR", str(ROOT / "data")))
-USER_FILE = DATA_DIR / "user_data.json"
+
+DAFTAR_HALAMAN: tuple[str, ...] = (
+    "Beranda",
+    "Profil",
+    "Catatan Makanan",
+    "Penyeimbang Mingguan & 4S5S",
+    "Analisis & Riwayat",
+)
+
+LABEL_NAVIGASI: dict[str, str] = {
+    "Beranda": "🏠  Beranda Dapur",
+    "Profil": "👤  Profil & Target Gizi",
+    "Catatan Makanan": "🍱  Catatan Makanan",
+    "Penyeimbang Mingguan & 4S5S": "🥗  Penyeimbang 4S5S",
+    "Analisis & Riwayat": "📊  Analisis & Riwayat",
+}
+
+SLUG_FOLDER: dict[str, tuple[str, str]] = {
+    "Profil": ("profil", "📁 Folder 01 · Profil & Kalkulator Gizi"),
+    "Catatan Makanan": ("catatan", "📁 Folder 02 · Catatan Makanan & 4S5S"),
+    "Penyeimbang Mingguan & 4S5S": ("mingguan", "📁 Folder 03 · Penyeimbang Mingguan & 4S5S"),
+    "Analisis & Riwayat": ("analisis", "📁 Folder 04 · Analisis Visual & Riwayat"),
+}
 
 IKON_4S5S: dict[str, str] = {
     "Makanan Pokok": ":material/rice_bowl:",
@@ -56,6 +86,31 @@ IKON_4S5S: dict[str, str] = {
     "Buah-buahan": ":material/nutrition:",
     "Susu": ":material/local_drink:",
 }
+
+def pasang_tema_cozy_kitchen() -> None:
+    """Baca aset tema setiap rerun, tanpa bergantung cache modul komponen UI."""
+    css = (ROOT / "assets" / "sanctuary.css").read_text(encoding="utf-8")
+    background = "linear-gradient(155deg,#F3E5C5 0%,#F5EFE2 48%,#DEC8AB 100%)"
+    formats = ((".png", "image/png"), (".jpg", "image/jpeg"),
+               (".jpeg", "image/jpeg"), (".webp", "image/webp"))
+    candidates = []
+    for priority, (extension, mime) in enumerate(formats):
+        path = ROOT / "assets" / f"cozy_kitchen_bg{extension}"
+        try:
+            candidates.append((path.stat().st_mtime_ns, -priority, path, mime))
+        except OSError:
+            continue
+    # Pilih gambar terbaru; jika waktunya sama, ikuti urutan PNG/JPG/JPEG/WebP.
+    for _, _, path, mime in sorted(candidates, reverse=True):
+        try:
+            image = path.read_bytes()
+        except OSError:
+            continue
+        if image:
+            encoded = base64.b64encode(image).decode("ascii")
+            background = f'url("data:{mime};base64,{encoded}")'
+            break
+    st.html("<style>" + css.replace("__KITCHEN_BACKGROUND__", background) + "</style>")
 
 
 def profil_contoh() -> dict[str, Any]:
@@ -76,6 +131,34 @@ def profil_contoh() -> dict[str, Any]:
 def tandai_perubahan() -> None:
     """Menandai data sesi agar pengguna mengetahui perlunya menyimpan ke JSON."""
     st.session_state["dirty"] = True
+
+
+def pindah_halaman(tujuan: str) -> None:
+    """Mengubah halaman aktif pada state navigasi sidebar sebelum rerun berikutnya."""
+    if tujuan in DAFTAR_HALAMAN:
+        st.session_state["nav_halaman"] = tujuan
+
+
+def aktifkan_contoh_dan_catat() -> None:
+    """Mengisi profil contoh bila kosong lalu membuka folder Catatan Makanan."""
+    data = st.session_state.get("data")
+    if isinstance(data, dict) and not data.get("profil"):
+        data["profil"] = deepcopy(profil_contoh())
+        st.session_state["dirty"] = True
+    st.session_state["nav_halaman"] = "Catatan Makanan"
+
+
+def halaman_beranda(
+    data: dict[str, Any],
+    katalog: list[dict[str, Any]],
+    tanggal: str,
+    info_ceplok: dict[str, Any],
+    transisi_maskot: str,
+    urutan_transisi: int,
+) -> None:
+    """Merender tiga kartu Bento dan empat folder navigasi."""
+    sanctuary.home(data, katalog, tanggal, info_ceplok, transisi_maskot, urutan_transisi,
+                   DATA_DIR, st.session_state["account"], pindah_halaman)
 
 
 def panel_status_4s5s(eval_4s5s: dict[str, Any]) -> None:
@@ -410,7 +493,6 @@ def halaman_penyeimbang_mingguan(
         f"Rencana penyeimbang disiapkan untuk besok (**{tanggal_besok}**)."
     )
 
-    # Panel ceklis cepat "Minggu ini sudah makan apa saja"
     with st.container(border=True):
         st.subheader("Ceklis cepat: minggu ini sudah makan apa saja?")
         st.caption(
@@ -420,7 +502,10 @@ def halaman_penyeimbang_mingguan(
         kiri_aksi, kanan_aksi = st.columns([2, 1], vertical_alignment="bottom")
         with kiri_aksi:
             katalog_map = peta_katalog(katalog)
-            opsi_menu = {f'{m["nama_makanan"]} ({", ".join(m.get("komponen_4s5s", [])) or "Minuman"})': m["id_makanan"] for m in katalog}
+            opsi_menu = {
+                f'{m["nama_makanan"]} ({", ".join(m.get("komponen_4s5s", [])) or "Minuman"})': m["id_makanan"]
+                for m in katalog
+            }
             pilihan_mingguan = st.multiselect(
                 "Pilih menu yang dikonsumsi minggu ini",
                 options=list(opsi_menu),
@@ -454,7 +539,6 @@ def halaman_penyeimbang_mingguan(
             tandai_perubahan()
             st.rerun()
 
-    # Ringkasan KPI mingguan
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Skor keseimbangan 7 hari", f"{mingguan['skor_mingguan']:.0f} / 100", border=True)
     m2.metric("Hari tercatat", f"{mingguan['hari_aktif']} / 7 hari", border=True)
@@ -541,7 +625,11 @@ def halaman_penyeimbang_mingguan(
             komp_rekom = ", ".join(rekom.get("komponen_4s5s", []))
             with st.container(border=True):
                 st.markdown(f"**{rekom['nama_makanan']}**")
-                st.badge(f"{rekom.get('serat_gram', 0.0):.1f} g serat · {komp_rekom}", icon=":material/eco:", color="green")
+                st.badge(
+                    f"{rekom.get('serat_gram', 0.0):.1f} g serat · {komp_rekom}",
+                    icon=":material/eco:",
+                    color="green",
+                )
                 st.caption(
                     f"{rekom['kalori_kkal']:.0f} kkal · Protein {rekom['protein_gram']:.1f} g · "
                     f"Lemak {rekom['lemak_gram']:.1f} g"
@@ -609,48 +697,69 @@ def info_maskot_awal(jam_wib: int) -> dict[str, Any]:
     """Menyusun pesan sambutan maskot Si Ceplok ketika pengguna belum membuat profil."""
     sapaan = sapaan_waktu_wib(jam_wib)
     pesan = (
-        f"{sapaan}! Aku Si Ceplok, asisten gizi anak kosmu! "
-        "Yuk buat profil atau klik 'Coba profil contoh' di sidebar kiri supaya kita bisa mulai pantau 4 Sehat 5 Sempurna!"
+        f"{sapaan}! Selamat datang di dapur hangat NutriKos! "
+        "Klik 'Coba profil contoh' di sidebar atau buka Folder Profil untuk mulai memantau gizimu ya!"
     )
     return {
-        "state": "hungry",
-        "label_status": "Kenalan Dulu Yuk!",
+        "state": "idle",
+        "label_status": "Siap Memasak Gizi!",
         "pesan_utama": pesan,
         "daftar_tips": [
             pesan,
             "Klik 'Coba profil contoh' di sidebar kiri untuk langsung mencoba simulasi NutriKos!",
-            "NutriKos membantumu menyeimbangkan porsi kalori, protein, serat, dan 4 Sehat 5 Sempurna setiap minggu.",
+            "Buka salah satu Folder di bawah untuk mencatat makan harian dan cek 4 Sehat 5 Sempurna!",
+            "NutriKos membantumu menyeimbangkan porsi kalori, protein, serat, dan menu mingguan anak kos.",
         ],
     }
 
 
+def render_sidebar_progres(data: dict[str, Any], tanggal: str) -> None:
+    """Menampilkan kartu progres kalori harian yang rapi di bagian bawah sidebar."""
+    entri = data["riwayat_log"].get(tanggal, [])
+    total = total_asupan(entri)
+    if data["profil"]:
+        target_kal = data["profil"]["target_harian"]["target_kalori"]
+        persen = min(total["kalori_kkal"] / target_kal * 100.0, 100.0)
+        label_kanan = f"{total['kalori_kkal']:,.0f} / {target_kal:,.0f} kkal"
+    else:
+        persen = 0.0
+        label_kanan = "Profil belum aktif"
+    st.sidebar.html(
+        '<div class="sidebar-progress-card">'
+        '<div class="sidebar-progress-top">'
+        "<span>🔥 Progres Hari Ini</span>"
+        f"<span>{label_kanan}</span>"
+        "</div>"
+        '<div class="sidebar-progress-track">'
+        f'<div class="sidebar-progress-fill" style="width: {persen:.1f}%;"></div>'
+        "</div>"
+        "</div>"
+    )
+
+
 def main() -> None:
-    """Menjalankan aplikasi lokal dengan satu profil, pemantau mingguan, dan maskot Si Ceplok."""
-    st.set_page_config(page_title="NutriKos · Gizi Anak Kos", page_icon="🍳", layout="wide")
-    st.title("NutriKos")
-    st.caption(
-        "Web interaktif perencana kalori, 4 Sehat 5 Sempurna, dan penyeimbang gizi mingguan anak kos "
-        "bersama asisten pixel **Si Ceplok** · Proyek Akhir DDP 1 Fasilkom UI."
-    )
-    st.warning(
-        "Katalog bawaan berisi DATA CONTOH ILUSTRATIF untuk simulasi perangkat lunak, belum terverifikasi klinis. "
-        "Gunakan acuan resmi/label kemasan untuk pencatatan gizi nyata."
-    )
-    with st.expander("Cara kerja, 4 Sehat 5 Sempurna & batas model"):
-        st.write(
-            "Aplikasi edukasi untuk mahasiswa dewasa: menghitung BMR/TDEE (Mifflin–St Jeor), memantau "
-            "lima komponen **4 Sehat 5 Sempurna** (Makanan Pokok, Lauk Pauk, Sayur-mayur, Buah-buahan, Susu) "
-            "serta serat harian (~25 g/hari), dan mengevaluasi pola makan 7 hari terakhir untuk memberi "
-            "rekomendasi penyeimbang besok."
-        )
-        st.write(
-            "Asisten maskot pixel **Si Ceplok** di pojok kanan bawah otomatis berubah ekspresi sesuai kecukupan "
-            "nutrisi harianmu. Klik Si Ceplok kapan saja untuk mendapatkan tips acak gizi anak kos!"
-        )
+    """Menjalankan NutriKos dengan transisi folder dan maskot Si Ceplok."""
+    st.set_page_config(page_title="NutriKos — Asisten Gizi Anak Kos", page_icon="🍳", layout="wide")
+    pasang_tema_cozy_kitchen()
+
     try:
         katalog = muat_katalog(ROOT / "data" / "katalog_makanan.json")
+        if "account" not in st.session_state:
+            token = st.query_params.get("session")
+            if token:
+                restored_account = accounts.resolve_session_token(DATA_DIR, token)
+                if restored_account:
+                    st.session_state["account"] = restored_account
+                    st.session_state["session_token"] = token
+                else:
+                    del st.query_params["session"]
+        account = account_ui.gate(DATA_DIR, katalog, profil_contoh)
+        token = st.session_state.get("session_token")
+        if token and st.query_params.get("session") != token:
+            st.query_params["session"] = token
+        user_file = accounts.account_dir(DATA_DIR, account) / "nutrition.json"
         if "data" not in st.session_state:
-            data_awal, versi = muat_pengguna(USER_FILE)
+            data_awal, versi = muat_pengguna(user_file)
             st.session_state["data"] = data_awal
             st.session_state["versi"] = versi
             st.session_state["dirty"] = False
@@ -663,28 +772,40 @@ def main() -> None:
     waktu_wib = datetime.now(timezone(timedelta(hours=7)))
     hari_ini = waktu_wib.date()
 
-    st.sidebar.title("Ruang NutriKos")
-    st.sidebar.caption("Satu profil lokal · simpan secara eksplisit")
-    if not data["profil"] and st.sidebar.button("Coba profil contoh", width="stretch"):
+    # Panel Navigasi Sidebar Modern
+    st.sidebar.html(
+        '<div class="sidebar-brand-box">'
+        '<div class="sidebar-brand-title"><span>🍳</span><span>NutriKos</span></div>'
+        '<div class="sidebar-brand-sub">Asisten Gizi Anak Kos · DDP 1</div>'
+        "</div>"
+    )
+    if not data["profil"] and st.sidebar.button("Coba profil contoh", type="primary", width="stretch"):
         data["profil"] = deepcopy(profil_contoh())
         tandai_perubahan()
         st.rerun()
-    halaman = st.sidebar.radio(
-        "Halaman",
-        ["Profil", "Catatan Makanan", "Penyeimbang Mingguan & 4S5S", "Analisis & Riwayat"],
-    )
-    tanggal = st.sidebar.date_input("Tanggal catatan (WIB)", value=hari_ini).isoformat()
+
     if st.sidebar.button("Simpan semua perubahan", type="primary", width="stretch"):
         try:
-            versi_baru = simpan_pengguna(data, USER_FILE, st.session_state["versi"])
+            versi_baru = simpan_pengguna(data, user_file, st.session_state["versi"])
         except (KesalahanData, ValueError) as exc:
             st.sidebar.error(str(exc))
         else:
             st.session_state["versi"] = versi_baru
             st.session_state["dirty"] = False
             st.sidebar.success("Data tersimpan.")
+
+    halaman = st.sidebar.radio(
+        "Halaman",
+        list(DAFTAR_HALAMAN),
+        format_func=lambda nama: LABEL_NAVIGASI.get(nama, nama),
+        key="nav_halaman",
+    )
+    tanggal = st.sidebar.date_input("Tanggal catatan (WIB)", value=hari_ini, key="active_date").isoformat()
+
+    account_ui.header(DATA_DIR, account, data, tanggal, katalog, pindah_halaman)
+    render_sidebar_progres(data, tanggal)
     st.sidebar.caption(
-        "● Ada perubahan belum disimpan" if st.session_state["dirty"] else "Tidak ada perubahan belum disimpan"
+        "● Ada perubahan belum disimpan" if st.session_state["dirty"] else "✓ Seluruh perubahan tersimpan"
     )
     st.sidebar.download_button(
         "Cadangkan sesi ke JSON",
@@ -694,18 +815,29 @@ def main() -> None:
         width="stretch",
     )
 
-    if halaman == "Profil":
-        halaman_profil(data)
-    elif not data["profil"]:
-        st.info("Buat profil pada halaman Profil terlebih dahulu, atau klik 'Coba profil contoh' di sidebar.")
-    elif halaman == "Catatan Makanan":
-        halaman_log(data, katalog, tanggal)
-    elif halaman == "Penyeimbang Mingguan & 4S5S":
-        halaman_penyeimbang_mingguan(data, katalog, tanggal)
+    # Lacak riwayat perpindahan halaman untuk animasi meluncur Si Ceplok
+    if "current_page" not in st.session_state:
+        st.session_state["current_page"] = halaman
+        st.session_state["prev_page"] = halaman
+        st.session_state["mascot_transition_seq"] = 0
+        transisi_maskot = "none"
+    elif st.session_state["current_page"] != halaman:
+        sebelumnya = st.session_state["current_page"]
+        st.session_state["prev_page"] = sebelumnya
+        st.session_state["current_page"] = halaman
+        st.session_state["mascot_transition_seq"] = int(st.session_state.get("mascot_transition_seq", 0)) + 1
+        if halaman == "Beranda" and sebelumnya != "Beranda":
+            transisi_maskot = "to_center"
+        elif halaman != "Beranda" and sebelumnya == "Beranda":
+            transisi_maskot = "to_corner"
+        else:
+            transisi_maskot = "none"
     else:
-        halaman_analisis(data, tanggal, katalog)
+        transisi_maskot = "none"
 
-    # Render maskot melayang Si Ceplok di pojok kanan bawah pada setiap halaman
+    urutan_transisi = int(st.session_state.get("mascot_transition_seq", 0))
+
+    # Hitung status ekspresi dan pesan Si Ceplok
     if data["profil"]:
         entri_hari_ini = data["riwayat_log"].get(tanggal, [])
         eval_hari_ini = evaluasi_4s5s_harian(entri_hari_ini, katalog)
@@ -724,7 +856,52 @@ def main() -> None:
         )
     else:
         info_ceplok = info_maskot_awal(waktu_wib.hour)
-    tampilkan_maskot_ceplok(info_ceplok)
+
+    if halaman == "Beranda":
+        halaman_beranda(data, katalog, tanggal, info_ceplok, transisi_maskot, urutan_transisi)
+        with st.expander("Catatan edukasi & batas model NutriKos"):
+            st.caption(
+                "Katalog bawaan berisi data contoh ilustratif untuk simulasi pembelajaran DDP 1 Fasilkom UI, "
+                "belum terverifikasi klinis. Tekan 'Simpan semua perubahan' di sidebar sebelum menutup tab."
+            )
+    else:
+        slug, label_tab_folder = SLUG_FOLDER[halaman]
+        with st.container(key=f"bungkus_folder_{slug}"):
+            bar_kiri, bar_kanan = st.columns([4, 1], vertical_alignment="bottom")
+            bar_kiri.html(f'<div class="active-folder-ear">{label_tab_folder}</div>')
+            bar_kanan.button(
+                "← Ke Beranda",
+                key=f"kembali_beranda_{slug}",
+                width="stretch",
+                on_click=pindah_halaman,
+                args=("Beranda",),
+            )
+            with st.container(key=f"isi_folder_{slug}"):
+                if halaman == "Profil":
+                    halaman_profil(data)
+                elif not data["profil"]:
+                    st.info(
+                        "Buat profil terlebih dahulu di Folder Profil, atau tekan 'Coba profil contoh' di sidebar kiri.",
+                        icon=":material/person_add:",
+                    )
+                elif halaman == "Catatan Makanan":
+                    halaman_log(data, katalog, tanggal)
+                elif halaman == "Penyeimbang Mingguan & 4S5S":
+                    halaman_penyeimbang_mingguan(data, katalog, tanggal)
+                else:
+                    halaman_analisis(data, tanggal, katalog)
+                if halaman == "Catatan Makanan":
+                    sanctuary.photo_form(DATA_DIR, account, data, tanggal)
+                elif halaman == "Analisis & Riwayat":
+                    sanctuary.gallery(DATA_DIR, account)
+
+        # Pada halaman folder, Si Ceplok melayang di pojok kanan bawah (76px)
+        tampilkan_maskot_ceplok(
+            info_ceplok,
+            mode="corner",
+            transisi=transisi_maskot,
+            urutan_transisi=urutan_transisi,
+        )
 
 
 if __name__ == "__main__":

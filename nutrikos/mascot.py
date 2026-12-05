@@ -1,4 +1,4 @@
-"""Komponen maskot interaktif pixel art 32x32 'Telur Ceplok' menggunakan Streamlit CCv2."""
+"""Komponen maskot interaktif pixel art 32x32 'Telur Ceplok' dengan mode Hero & Corner Glide."""
 
 from typing import Any
 
@@ -239,7 +239,7 @@ def validasi_sprite_ceplok() -> None:
                     raise ValueError(f"Kode warna {karakter} pada sprite {nama} tidak dikenali.")
 
 
-def render_svg_ceplok(nama_sprite: str = "idle", ukuran_px: int = 88) -> str:
+def render_svg_ceplok(nama_sprite: str = "idle", ukuran_px: int = 128) -> str:
     """Mengubah matriks 32x32 menjadi Inline SVG tajam dengan shape-rendering='crispEdges'."""
     if nama_sprite not in SPRITE_CEPLOK:
         raise ValueError(f"Sprite maskot tidak ditemukan: {nama_sprite}.")
@@ -267,53 +267,97 @@ def render_svg_ceplok(nama_sprite: str = "idle", ukuran_px: int = 88) -> str:
     )
 
 
-def semua_svg_ceplok(ukuran_px: int = 88) -> dict[str, str]:
+def semua_svg_ceplok(ukuran_px: int = 128) -> dict[str, str]:
     """Menghasilkan kamus seluruh frame SVG maskot untuk disuplai ke komponen interaktif."""
     return {nama: render_svg_ceplok(nama, ukuran_px=ukuran_px) for nama in SPRITE_CEPLOK}
 
 
 _HTML_MASKOT = """
-<div id="ceplok-floating" class="ceplok-floating" data-state="idle">
-  <div id="ceplok-panel" class="ceplok-panel">
-    <div class="ceplok-bubble" id="ceplok-bubble">
-      <div class="ceplok-bubble-header">
-        <span class="ceplok-badge" id="ceplok-badge">Si Ceplok</span>
-        <button type="button" class="ceplok-min-btn" id="ceplok-min-btn" title="Sembunyikan sementara">_</button>
+<div id="ceplok-host" class="ceplok-host mode-corner" data-state="idle">
+  <div id="ceplok-mover" class="ceplok-mover">
+    <div id="ceplok-panel" class="ceplok-panel">
+      <div class="ceplok-bubble" id="ceplok-bubble">
+        <div class="ceplok-bubble-header">
+          <span class="ceplok-badge" id="ceplok-badge">Si Ceplok</span>
+          <button type="button" class="ceplok-min-btn" id="ceplok-min-btn" title="Sembunyikan sementara">−</button>
+        </div>
+        <div class="ceplok-msg" id="ceplok-msg">Memuat pengingat nutrisi...</div>
+        <div class="ceplok-hint" id="ceplok-hint">Klik Si Ceplok untuk tips acak anak kos!</div>
       </div>
-      <div class="ceplok-msg" id="ceplok-msg">Memuat pengingat nutrisi...</div>
-      <div class="ceplok-hint">Klik Si Ceplok untuk tips acak!</div>
+
+      <div class="ceplok-stage-area">
+        <div class="ceplok-steam" aria-hidden="true">
+          <span class="steam-wisp w1"></span>
+          <span class="steam-wisp w2"></span>
+          <span class="steam-wisp w3"></span>
+        </div>
+        <button type="button" class="ceplok-avatar-btn" id="ceplok-avatar-btn" title="Klik Si Ceplok untuk lompat & ganti tips nutrisi!">
+          <div class="ceplok-sprite-wrap" id="ceplok-sprite-wrap"></div>
+        </button>
+        <div class="ceplok-skillet-stage" id="ceplok-skillet-stage" aria-hidden="true">
+          <svg viewBox="0 0 280 74" width="268" height="70" xmlns="http://www.w3.org/2000/svg">
+            <!-- Gagang kayu wajan -->
+            <rect x="200" y="16" width="70" height="13" rx="6.5" fill="#B4692E" stroke="#264653" stroke-width="2.5"/>
+            <rect x="206" y="19" width="52" height="4" rx="2" fill="#DF9F5B" opacity="0.7"/>
+            <circle cx="260" cy="22.5" r="2.5" fill="#264653"/>
+            <!-- Badan wajan besi hangat -->
+            <ellipse cx="122" cy="18" rx="84" ry="13" fill="#5D4037" stroke="#264653" stroke-width="2.8"/>
+            <ellipse cx="122" cy="19" rx="74" ry="9" fill="#432C25"/>
+            <path d="M40 18 Q45 44 75 46 L169 46 Q199 44 204 18 Z" fill="#4E342E" stroke="#264653" stroke-width="2.8"/>
+            <!-- Api hangat lembut & kompor kos mini -->
+            <ellipse cx="122" cy="49" rx="46" ry="5" fill="#FFB300" opacity="0.65"/>
+            <rect x="64" y="48" width="116" height="20" rx="8" fill="#F5EBE0" stroke="#264653" stroke-width="2.6"/>
+            <rect x="74" y="53" width="66" height="10" rx="4" fill="#EFE5D1" stroke="#C8B69E" stroke-width="1.5"/>
+            <circle cx="162" cy="58" r="6" fill="#E76F51" stroke="#264653" stroke-width="2"/>
+            <line x1="162" y1="54" x2="162" y2="58" stroke="#FCFBF7" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
     </div>
-    <button type="button" class="ceplok-avatar-btn" id="ceplok-avatar-btn" title="Klik Si Ceplok untuk ganti tips nutrisi!">
-      <div class="ceplok-sprite-wrap" id="ceplok-sprite-wrap"></div>
+
+    <button type="button" class="ceplok-restore-btn" id="ceplok-restore-btn" hidden title="Buka kembali asisten Si Ceplok">
+      <span class="ceplok-mini-icon" id="ceplok-mini-icon"></span>
+      <span class="ceplok-restore-text" id="ceplok-restore-text">Si Ceplok</span>
     </button>
   </div>
-  <button type="button" class="ceplok-restore-btn" id="ceplok-restore-btn" hidden title="Buka asisten Si Ceplok">
-    <span class="ceplok-mini-icon" id="ceplok-mini-icon"></span>
-    <span class="ceplok-restore-text" id="ceplok-restore-text">Si Ceplok</span>
-  </button>
 </div>
 """
 
 _CSS_MASKOT = """
 :host {
   display: block;
-  height: 0;
   overflow: visible;
   margin: 0;
   padding: 0;
 }
 
-.ceplok-floating {
-  position: fixed;
-  right: 20px;
-  bottom: 18px;
-  z-index: 999990;
-  font-family: "Courier New", Consolas, monospace;
-  user-select: none;
-  pointer-events: none;
+.ceplok-host,
+.ceplok-host * {
+  box-sizing: border-box;
 }
 
-.ceplok-panel {
+.ceplok-host {
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  overflow: visible;
+}
+
+/* Mode B: Widget Melayang Pojok Kanan Bawah (76px) */
+.ceplok-host.mode-corner {
+  height: 0;
+  overflow: visible;
+}
+
+.ceplok-host.mode-corner .ceplok-mover {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  pointer-events: none;
+  transform-origin: bottom right;
+}
+
+.ceplok-host.mode-corner .ceplok-panel {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -321,116 +365,256 @@ _CSS_MASKOT = """
   pointer-events: auto;
 }
 
+.ceplok-host.mode-corner .ceplok-skillet-stage,
+.ceplok-host.mode-corner .ceplok-steam {
+  display: none !important;
+}
+
+.ceplok-host.mode-corner .ceplok-bubble {
+  width: min(286px, calc(100vw - 48px));
+  border-radius: 16px 16px 4px 16px;
+}
+
+.ceplok-host.mode-corner .ceplok-bubble::after {
+  right: 28px;
+}
+
+/* Mode A: Hero Stage di Kolom Kiri Beranda (168px, pas di dalam kolom) */
+:host {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ceplok-host.mode-hero {
+  width: 100%;
+  max-width: 100%;
+  min-height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 8px 8px;
+  overflow: hidden;
+}
+
+.ceplok-host.mode-hero .ceplok-mover {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  z-index: 25;
+  pointer-events: auto;
+  transform-origin: center bottom;
+}
+
+.ceplok-host.mode-hero .ceplok-panel {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ceplok-host.mode-hero .ceplok-min-btn {
+  display: none !important;
+}
+
+.ceplok-host.mode-hero .ceplok-bubble {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 16px;
+  text-align: center;
+  padding: 10px 13px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.ceplok-host.mode-hero .ceplok-msg {
+  font-size: 12.4px;
+  line-height: 1.44;
+}
+
+.ceplok-host.mode-hero .ceplok-sprite-wrap svg {
+  width: 112px;
+  height: 112px;
+}
+
+.ceplok-host.mode-hero .ceplok-skillet-stage {
+  margin-top: -34px;
+  max-width: 100%;
+}
+
+.ceplok-host.mode-hero .ceplok-skillet-stage svg {
+  width: 248px;
+  height: 64px;
+  max-width: 100%;
+}
+
+.ceplok-host.mode-hero .ceplok-bubble-header {
+  justify-content: center;
+}
+
+.ceplok-host.mode-hero .ceplok-bubble::after {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%) rotate(45deg);
+}
+
 .ceplok-panel[hidden],
 .ceplok-restore-btn[hidden] {
   display: none !important;
 }
 
+/* Speech Bubble Cozy Pixel-Sanctuary */
 .ceplok-bubble {
   position: relative;
-  width: min(300px, calc(100vw - 44px));
-  background: #FFFDF7;
-  color: #3E2723;
-  border: 3px solid #3E2723;
-  box-shadow: 4px 4px 0 #3E2723;
-  padding: 10px 12px;
-  transition: transform 0.12s steps(2, end);
+  background: rgba(255, 253, 247, 0.97);
+  color: #264653;
+  border: 2.5px solid #264653;
+  box-shadow: 0 10px 24px rgba(62, 39, 35, 0.14), 3px 3px 0 #264653;
+  padding: 10px 13px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .ceplok-bubble::after {
   content: "";
   position: absolute;
-  bottom: -10px;
-  right: 34px;
+  bottom: -8px;
   width: 12px;
-  height: 10px;
-  background: #FFFDF7;
-  border-right: 3px solid #3E2723;
-  border-bottom: 3px solid #3E2723;
+  height: 12px;
+  background: #FCFBF7;
+  border-right: 2.5px solid #264653;
+  border-bottom: 2.5px solid #264653;
   transform: rotate(45deg);
 }
 
 .ceplok-bubble.pop {
-  transform: translateY(-3px);
+  transform: translateY(-4px) scale(1.015);
 }
 
 .ceplok-bubble-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 6px;
-  padding-bottom: 4px;
-  border-bottom: 2px dashed #EFE6D5;
+  gap: 8px;
+  margin-bottom: 5px;
 }
 
 .ceplok-badge {
   font-size: 11px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border: 2px solid #3E2723;
-  background: #FFE57F;
-  color: #3E2723;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 2px solid #264653;
+  background: #FDE68A;
+  color: #264653;
   letter-spacing: 0.2px;
 }
 
-.ceplok-floating[data-state="happy"] .ceplok-badge {
-  background: #B9F6CA;
+.ceplok-host[data-state="happy"] .ceplok-badge {
+  background: #BBF7D0;
 }
 
-.ceplok-floating[data-state="warning"] .ceplok-badge {
-  background: #FFCC80;
+.ceplok-host[data-state="warning"] .ceplok-badge {
+  background: #FED7AA;
 }
 
-.ceplok-floating[data-state="hungry"] .ceplok-badge {
-  background: #FFAB91;
+.ceplok-host[data-state="hungry"] .ceplok-badge {
+  background: #FECACA;
 }
 
 .ceplok-min-btn {
-  width: 22px;
-  height: 22px;
-  line-height: 14px;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 13px;
-  background: #EFE6D5;
-  color: #3E2723;
-  border: 2px solid #3E2723;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  line-height: 18px;
+  font-weight: 800;
+  font-size: 14px;
+  background: #EFE5D1;
+  color: #264653;
+  border: 2px solid #264653;
   cursor: pointer;
   padding: 0;
+  transition: all 0.2s ease;
 }
 
 .ceplok-min-btn:hover {
-  background: #FFB300;
+  background: #E76F51;
+  color: #FCFBF7;
+  transform: scale(1.08);
 }
 
 .ceplok-msg {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 12.5px;
-  line-height: 1.42;
-  color: #3E2723;
-  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.46;
+  color: #264653;
+  font-weight: 600;
 }
 
 .ceplok-hint {
-  margin-top: 6px;
-  font-size: 10.5px;
-  color: #795548;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #8D6E63;
   font-weight: 700;
 }
 
+.ceplok-stage-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .ceplok-avatar-btn {
+  position: relative;
+  z-index: 3;
   background: transparent;
   border: none;
   padding: 2px;
-  margin-right: 6px;
   cursor: pointer;
   pointer-events: auto;
-  filter: drop-shadow(3px 3px 0 rgba(62, 39, 35, 0.28));
+  filter: drop-shadow(0 6px 10px rgba(62, 39, 35, 0.22));
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.ceplok-avatar-btn:focus-visible {
-  outline: 2px dashed #3E2723;
+.ceplok-avatar-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.ceplok-skillet-stage {
+  margin-top: -26px;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(62, 39, 35, 0.2));
+}
+
+/* Uap hangat lembut di atas wajan pada Beranda */
+.ceplok-steam {
+  position: absolute;
+  top: -10px;
+  display: flex;
+  gap: 18px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.steam-wisp {
+  width: 8px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.72);
+  filter: blur(2px);
+  animation: steamRise 2.6s ease-in-out infinite;
+}
+
+.steam-wisp.w2 { animation-delay: 0.8s; height: 26px; }
+.steam-wisp.w3 { animation-delay: 1.6s; }
+
+@keyframes steamRise {
+  0% { transform: translateY(8px) scale(0.8); opacity: 0; }
+  50% { opacity: 0.75; }
+  100% { transform: translateY(-18px) scale(1.25); opacity: 0; }
 }
 
 .ceplok-sprite-wrap {
@@ -438,25 +622,56 @@ _CSS_MASKOT = """
   transform-origin: center bottom;
 }
 
-/* Animasi 4 state ekspresi sesuai spesifikasi */
-.ceplok-floating[data-state="idle"] .ceplok-sprite-wrap {
+/* Animasi Perpindahan Kolom Kiri Hero <-> Pojok Kanan Bawah */
+@keyframes glideToCorner {
+  0% {
+    transform: translate(calc(-56vw + 90px), calc(-30vh + 40px)) scale(1.68);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glideToCenter {
+  0% {
+    transform: translate(44vw, 22vh) scale(0.6);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+.ceplok-mover.glide-to-corner {
+  animation: glideToCorner 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ceplok-mover.glide-to-center {
+  animation: glideToCenter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Animasi 4 state ekspresi */
+.ceplok-host[data-state="idle"] .ceplok-sprite-wrap {
   animation: ceplokBreathing 2.2s steps(2, end) infinite;
 }
 
-.ceplok-floating[data-state="happy"] .ceplok-sprite-wrap {
+.ceplok-host[data-state="happy"] .ceplok-sprite-wrap {
   animation: ceplokHappyBounce 0.75s steps(3, end) infinite alternate;
 }
 
-.ceplok-floating[data-state="hungry"] .ceplok-sprite-wrap {
+.ceplok-host[data-state="hungry"] .ceplok-sprite-wrap {
   animation: ceplokHungryDroop 1.8s ease-in-out infinite;
 }
 
-.ceplok-floating[data-state="warning"] .ceplok-sprite-wrap {
+.ceplok-host[data-state="warning"] .ceplok-sprite-wrap {
   animation: ceplokWarningWobble 0.55s steps(2, end) infinite;
 }
 
 .ceplok-sprite-wrap.jumping {
-  animation: ceplokClickJump 0.36s cubic-bezier(0.22, 1, 0.36, 1) 1 !important;
+  animation: ceplokClickJump 0.38s cubic-bezier(0.22, 1, 0.36, 1) 1 !important;
 }
 
 @keyframes ceplokBreathing {
@@ -492,25 +707,37 @@ _CSS_MASKOT = """
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #FFFDF7;
-  color: #3E2723;
-  border: 3px solid #3E2723;
-  box-shadow: 3px 3px 0 #3E2723;
-  padding: 5px 10px;
+  background: #FCFBF7;
+  color: #264653;
+  border: 2.5px solid #264653;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(62, 39, 35, 0.16), 2px 2px 0 #264653;
+  padding: 6px 14px;
   cursor: pointer;
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 800;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .ceplok-restore-btn:hover {
-  background: #FFE57F;
+  background: #FDE68A;
+  transform: translateY(-2px);
 }
 
 .ceplok-mini-icon svg {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   display: block;
+}
+"""
+
+_CSS_MASKOT += """
+.ceplok-bubble {border-color:#E9C46A;box-shadow:0 5px 16px #26465310;}
+.ceplok-host.mode-hero .ceplok-skillet-stage,
+.ceplok-host.mode-hero .ceplok-steam {display:none;}
+@media(prefers-reduced-motion:reduce) {
+ .ceplok-host *, .ceplok-host *::before {animation:none!important;transition:none!important;}
 }
 """
 
@@ -519,7 +746,8 @@ const instanceMap = new WeakMap();
 
 export default function(component) {
   const { data, parentElement, setStateValue } = component;
-  const root = parentElement.querySelector("#ceplok-floating");
+  const host = parentElement.querySelector("#ceplok-host");
+  const mover = parentElement.querySelector("#ceplok-mover");
   const panel = parentElement.querySelector("#ceplok-panel");
   const bubble = parentElement.querySelector("#ceplok-bubble");
   const badge = parentElement.querySelector("#ceplok-badge");
@@ -531,7 +759,7 @@ export default function(component) {
   const miniIcon = parentElement.querySelector("#ceplok-mini-icon");
   const restoreText = parentElement.querySelector("#ceplok-restore-text");
 
-  if (!root || !panel || !spriteWrap || !avatarBtn) {
+  if (!host || !mover || !panel || !spriteWrap || !avatarBtn) {
     return () => {};
   }
 
@@ -541,33 +769,44 @@ export default function(component) {
       minimized: false,
       tipIndex: 0,
       lastSignature: "",
+      lastTransitionSeq: -1,
       blinkTimer: null,
       blinkResetTimer: null,
       waveTimer: null,
       waveToggle: false,
       jumpTimer: null,
+      glideTimer: null,
     };
     instanceMap.set(parentElement, ctx);
   }
 
+  const mode = (data && data.mode) === "hero" ? "hero" : "corner";
+  const transition = (data && data.transition) || "none";
+  const transitionSeq = Number((data && data.transition_seq) || 0);
   const state = (data && data.state) || "idle";
   const labelStatus = (data && data.label_status) || "Si Ceplok";
   const pesanUtama = (data && data.pesan_utama) || "Jangan lupa makan bergizi seimbang hari ini ya!";
   const tips = Array.isArray(data && data.daftar_tips) && data.daftar_tips.length > 0
     ? data.daftar_tips
     : [pesanUtama];
-  const sprites = (data && data.sprites) || {};
+  const sprites = mode === "hero"
+    ? ((data && data.hero_sprites) || {})
+    : ((data && data.corner_sprites) || {});
   const miniSprites = (data && data.mini_sprites) || {};
 
   if (typeof (data && data.minimized) === "boolean" && ctx.lastSignature === "") {
     ctx.minimized = data.minimized;
   }
 
-  root.setAttribute("data-state", state);
+  host.className = "ceplok-host mode-" + mode;
+  host.setAttribute("data-state", state);
   badge.textContent = "Si Ceplok · " + labelStatus;
   restoreText.textContent = labelStatus;
 
-  const signature = state + "::" + pesanUtama;
+  const shouldGlide = ctx.lastTransitionSeq !== transitionSeq && transition !== "none";
+  ctx.lastTransitionSeq = transitionSeq;
+
+  const signature = mode + "::" + state + "::" + pesanUtama;
   if (ctx.lastSignature !== signature) {
     ctx.lastSignature = signature;
     ctx.tipIndex = 0;
@@ -575,10 +814,11 @@ export default function(component) {
   }
 
   const renderSpriteFrame = (frameName) => {
+    const cacheTag = mode + ":" + frameName;
     const svgMarkup = sprites[frameName] || sprites[state] || sprites["idle"] || "";
-    if (spriteWrap.dataset.frame !== frameName) {
+    if (spriteWrap.dataset.frame !== cacheTag) {
       spriteWrap.innerHTML = svgMarkup;
-      spriteWrap.dataset.frame = frameName;
+      spriteWrap.dataset.frame = cacheTag;
     }
     const miniMarkup = miniSprites[state] || miniSprites["idle"] || "";
     if (miniIcon.dataset.frame !== state) {
@@ -597,7 +837,7 @@ export default function(component) {
     ctx.blinkTimer = setInterval(() => {
       renderSpriteFrame("idle_blink");
       ctx.blinkResetTimer = setTimeout(() => {
-        if (root.getAttribute("data-state") === "idle") {
+        if (host.getAttribute("data-state") === "idle") {
           renderSpriteFrame("idle");
         }
       }, 180);
@@ -610,10 +850,36 @@ export default function(component) {
   }
 
   const syncVisibility = () => {
-    panel.hidden = ctx.minimized;
-    restoreBtn.hidden = !ctx.minimized;
+    const hiddenNow = mode === "corner" && ctx.minimized;
+    panel.hidden = hiddenNow;
+    restoreBtn.hidden = !hiddenNow;
   };
   syncVisibility();
+
+  // Posisi aktual tetap tersedia ketika komponen berpindah container Streamlit.
+  // Hanya koordinat visual yang disimpan, tanpa data akun atau makanan.
+  let motion = null;
+  const rememberPosition = () => {
+    if (!avatarBtn.isConnected || panel.hidden || (motion && motion.playState === "running")) return;
+    const rect = avatarBtn.getBoundingClientRect();
+    window.__nutrikosCeplokPosition = {x:rect.x+rect.width/2, y:rect.y+rect.height/2, width:rect.width};
+  };
+  const layoutFrame = requestAnimationFrame(() => {
+    const previous = window.__nutrikosCeplokPosition;
+    const rect = avatarBtn.getBoundingClientRect();
+    const bounds = mover.getBoundingClientRect();
+    rememberPosition();
+    if (shouldGlide && previous && !panel.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      mover.style.transformOrigin = `${rect.x+rect.width/2-bounds.x}px ${rect.y+rect.height/2-bounds.y}px`;
+      motion = mover.animate([
+        {transform:`translate(${previous.x-rect.x-rect.width/2}px, ${previous.y-rect.y-rect.height/2}px) scale(${previous.width/rect.width})`},
+        {transform:'translate(0,0) scale(1)'}
+      ], {duration:650,easing:'cubic-bezier(0.22,1,0.36,1)'});
+      motion.onfinish = rememberPosition;
+    }
+  });
+  window.addEventListener('resize', rememberPosition);
+  window.addEventListener('scroll', rememberPosition, true);
 
   minBtn.onclick = () => {
     ctx.minimized = true;
@@ -634,7 +900,7 @@ export default function(component) {
     if (ctx.jumpTimer) clearTimeout(ctx.jumpTimer);
     ctx.jumpTimer = setTimeout(() => {
       spriteWrap.classList.remove("jumping");
-    }, 380);
+    }, 400);
 
     if (tips.length > 1) {
       let kandidat = Math.floor(Math.random() * tips.length);
@@ -648,21 +914,27 @@ export default function(component) {
     }
 
     bubble.classList.add("pop");
-    setTimeout(() => bubble.classList.remove("pop"), 150);
+    setTimeout(() => bubble.classList.remove("pop"), 180);
   };
 
   return () => {
+    cancelAnimationFrame(layoutFrame);
+    window.removeEventListener('resize', rememberPosition);
+    window.removeEventListener('scroll', rememberPosition, true);
+    if (motion) motion.cancel();
     if (ctx.blinkTimer) clearInterval(ctx.blinkTimer);
     if (ctx.blinkResetTimer) clearTimeout(ctx.blinkResetTimer);
     if (ctx.waveTimer) clearInterval(ctx.waveTimer);
     if (ctx.jumpTimer) clearTimeout(ctx.jumpTimer);
+    if (ctx.glideTimer) clearTimeout(ctx.glideTimer);
   };
 }
 """
 
 validasi_sprite_ceplok()
-_SPRITE_CACHE = semua_svg_ceplok(ukuran_px=88)
-_MINI_SPRITE_CACHE = semua_svg_ceplok(ukuran_px=32)
+_HERO_SPRITE_CACHE = semua_svg_ceplok(ukuran_px=168)
+_CORNER_SPRITE_CACHE = semua_svg_ceplok(ukuran_px=76)
+_MINI_SPRITE_CACHE = semua_svg_ceplok(ukuran_px=30)
 
 _KOMPONEN_CEPLOK = st.components.v2.component(
     "nutrikos_maskot_telur_ceplok",
@@ -676,19 +948,26 @@ _KOMPONEN_CEPLOK = st.components.v2.component(
 def tampilkan_maskot_ceplok(
     info_maskot: dict[str, Any],
     *,
+    mode: str = "corner",
+    transisi: str = "none",
+    urutan_transisi: int = 0,
     key: str = "maskot_telur_ceplok",
 ) -> None:
-    """Merender maskot melayang Telur Ceplok beserta speech bubble pengingat nutrisi."""
+    """Merender Si Ceplok pada panggung wajan Beranda (128px) atau asisten pojok kanan bawah (76px)."""
     state_tersimpan = st.session_state.get(key, {})
     minimized = bool(state_tersimpan.get("minimized", False)) if isinstance(state_tersimpan, dict) else False
     _KOMPONEN_CEPLOK(
         key=key,
         data={
+            "mode": mode,
+            "transition": transisi,
+            "transition_seq": urutan_transisi,
             "state": info_maskot["state"],
             "label_status": info_maskot["label_status"],
             "pesan_utama": info_maskot["pesan_utama"],
             "daftar_tips": info_maskot["daftar_tips"],
-            "sprites": _SPRITE_CACHE,
+            "hero_sprites": _HERO_SPRITE_CACHE,
+            "corner_sprites": _CORNER_SPRITE_CACHE,
             "mini_sprites": _MINI_SPRITE_CACHE,
             "minimized": minimized,
         },

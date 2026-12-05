@@ -5,3 +5,9 @@ __pycache__/
 .streamlit/secrets.toml
 data/user_data.json
 data/*.tmp
+
+data/users.json
+data/active_sessions.json
+data/accounts/
+data/meal_photos/
+data/avatars/

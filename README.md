@@ -28,6 +28,19 @@ NutriKos dibangun menggunakan ekosistem **Python** (`Streamlit`, `Plotly`, serta
 
 ## Menjalankan aplikasi
 
+### Akun dan tampilan Sanctuary
+
+- Daftar melalui **Buat Akun Baru**, atau gunakan **⚡ Masuk Cepat** untuk akun demo Faris Muhammad dengan enam hari catatan fiktif. Akun demo bersifat bersama pada instalasi lokal tersebut.
+- Beranda memakai tiga kartu Bento: kalender bulanan, Si Ceplok dan progres harian, serta foto terbaru. Empat folder di bawahnya membuka fitur utama. Klik tanggal kalender untuk mengganti tanggal aktif; panah bulan dapat dipakai untuk menelusuri riwayat.
+- **Jurnal Foto & Cerita Makan** di Catatan Makanan menerima JPG, JPEG, PNG, dan WebP maksimal 8 MB / 20 megapiksel. Nama makanan dapat dipilih dari catatan tanggal aktif atau diketik. Foto disimpan segera dan tampil pada galeri Analisis & Riwayat; ini tidak menambah entri gizi secara otomatis.
+- Password disimpan sebagai hash PBKDF2 dengan salt acak. `data/users.json` menyimpan identitas akun; `data/accounts/<id>/nutrition.json` menyimpan profil dan riwayat gizi, sedangkan `journal.json` menyimpan metadata foto per akun. Media berada di `data/avatars/<id>/` dan `data/meal_photos/<id>/`. Seluruh data pribadi ini diabaikan Git.
+- Tombol **Simpan semua perubahan** menyimpan catatan gizi. **Keluar / Ganti Akun** juga menyimpannya sebelum membersihkan sesi; jika terjadi konflik penyimpanan, sesi tetap terbuka agar cadangan dapat diekspor. Login dipulihkan saat refresh melalui token URL `session` yang tersimpan di `data/active_sessions.json`. Logout mencabut token dan membersihkan parameter URL. Buka URL tanpa token untuk menampilkan layar login. Jangan membagikan URL bertoken karena pemegangnya dapat membuka akun tersebut. Pemulihan login tidak menyimpan perubahan catatan yang belum disimpan.
+- Berkas lama `data/user_data.json` tetap tersedia dan tidak otomatis dipindahkan ke akun mana pun. Ekspor JSON/CSV tetap menggunakan kontrak data gizi lama; foto tidak disertakan. Untuk mencadangkan foto dan akun, salin folder `data/` secara lokal.
+
+Indikator kalender memprioritaskan merah (kalori <70% atau >115% target, atau maksimal dua komponen), kemudian kuning (tag manis/gorengan/instan mencakup lebih dari separuh total porsi, atau serat belum terpenuhi saat kalori minimal 80%). Toska memerlukan minimal empat komponen dan kalori 80–115%; catatan lain berwarna kuning, dan tanggal tanpa entri berwarna abu-abu. Warna adalah ringkasan edukatif dari data tercatat, bukan diagnosis.
+
+Penyimpanan JSON dan akun ini ditujukan untuk demonstrasi lokal dalam satu proses Streamlit. Logika BMR/TDEE, validasi, grafik, dan penyimpanan gizi tetap menggunakan modul sebelumnya.
+
 Disarankan Python 3.11 atau lebih baru. Buka terminal di folder proyek ini:
 
 ```powershell
