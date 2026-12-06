@@ -165,10 +165,12 @@ def halaman_beranda(
     info_ceplok: dict[str, Any],
     transisi_maskot: str,
     urutan_transisi: int,
+    catatan_gabungan=None, jurnal_builder=None, jurnal_tersedia=True,
 ) -> None:
     """Merender tiga kartu Bento dan empat folder navigasi."""
     sanctuary.home(data, katalog, tanggal, info_ceplok, transisi_maskot, urutan_transisi,
-                   DATA_DIR, st.session_state["account"], pindah_halaman)
+                   DATA_DIR, st.session_state["account"], pindah_halaman,
+                   catatan_gabungan, jurnal_builder, jurnal_tersedia)
 
 
 def panel_status_4s5s(eval_4s5s: dict[str, Any]) -> None:
@@ -841,8 +843,23 @@ def main() -> None:
     st.sidebar.divider()
     tanggal = st.sidebar.date_input("Tanggal catatan (WIB)", value=hari_ini, key="active_date").isoformat()
 
+    from nutrikos.meal_builder_storage import baca_jurnal
+    from nutrikos.meal_builder_integration import gabungkan, baris_riwayat
+    try:
+        jurnal_builder = baca_jurnal(DATA_DIR, account)
+        catatan_gabungan = gabungkan(data["riwayat_log"], katalog, jurnal_builder)
+        jurnal_tersedia = True
+    except (ValueError, OSError, KeyError) as exc:
+        st.warning(f"Jurnal Meal Builder belum dapat dibaca: {exc}")
+        jurnal_builder = []
+        catatan_gabungan = gabungkan(data["riwayat_log"], katalog, [])
+        jurnal_tersedia = False
+
     account_ui.header(DATA_DIR, account, data, tanggal, katalog, pindah_halaman)
-    render_sidebar_progres(data, tanggal)
+    if jurnal_builder or not jurnal_tersedia:
+        st.sidebar.caption("Ringkasan model lama belum mencakup Meal Builder.")
+    else:
+        render_sidebar_progres(data, tanggal)
     st.sidebar.caption(
         "● Ada perubahan belum disimpan" if st.session_state["dirty"] else "✓ Seluruh perubahan tersimpan"
     )
@@ -853,6 +870,14 @@ def main() -> None:
         "application/json",
         width="stretch",
     )
+
+    if jurnal_tersedia:
+        import json
+        st.sidebar.download_button(
+            "Unduh cadangan gabungan (JSON)",
+            json.dumps({"nutrition": data, "meal_builder_journal": jurnal_builder}, ensure_ascii=False, indent=2, allow_nan=False),
+            "nutrikos_cadangan_gabungan.json", "application/json", key="mb_backup_all",
+        )
 
     # Lacak riwayat perpindahan halaman untuk animasi meluncur Si Ceplok
     if "current_page" not in st.session_state:
@@ -897,7 +922,8 @@ def main() -> None:
         info_ceplok = info_maskot_awal(waktu_wib.hour)
 
     if halaman == "Beranda":
-        halaman_beranda(data, katalog, tanggal, info_ceplok, transisi_maskot, urutan_transisi)
+        halaman_beranda(data, katalog, tanggal, info_ceplok, transisi_maskot, urutan_transisi,
+                         catatan_gabungan, jurnal_builder, jurnal_tersedia)
         with st.expander("Catatan edukasi & batas model NutriKos"):
             st.caption(
                 "Katalog bawaan berisi data contoh ilustratif untuk simulasi pembelajaran DDP 1 Fasilkom UI, "
@@ -928,8 +954,25 @@ def main() -> None:
                 elif halaman == "Catatan Makanan":
                     halaman_log(data, katalog, tanggal)
                 elif halaman == "Penyeimbang Mingguan & 4S5S":
+                    with st.container(border=True):
+                        st.subheader("Jurnal pangan 7 hari · gabungan")
+                        st.caption("Menu lama dan Meal Builder. Daftar ini bukan penilaian kecukupan gizi.")
+                        baris = baris_riwayat(catatan_gabungan, tanggal)
+                        if baris:
+                            st.dataframe(baris, hide_index=True, width="stretch")
+                        else:
+                            st.caption("Belum ada catatan dalam rentang ini.")
+                        st.caption("Evaluasi model lama di bawah hanya membaca katalog/menu manual; tidak mencakup seluruh catatan.")
                     halaman_penyeimbang_mingguan(data, katalog, tanggal)
                 else:
+                    with st.container(border=True):
+                        st.subheader("Riwayat pangan · gabungan")
+                        st.caption("Termasuk Meal Builder. Grafik model lama di bawah belum mencakup jurnal ini.")
+                        baris = baris_riwayat(catatan_gabungan)
+                        if baris:
+                            st.dataframe(baris, hide_index=True, width="stretch")
+                        else:
+                            st.caption("Belum ada catatan pangan.")
                     halaman_analisis(data, tanggal, katalog)
                 if halaman == "Catatan Makanan":
                     sanctuary.photo_form(DATA_DIR, account, data, tanggal)

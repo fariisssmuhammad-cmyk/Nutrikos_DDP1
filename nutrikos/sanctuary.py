@@ -145,7 +145,7 @@ def select_calendar_day():
         st.session_state["active_date"] = date.fromisoformat(selected)
 
 
-def render_calendar(data, catalog, selected):
+def render_calendar(data, catalog, selected, catatan_gabungan=None):
     active = date.fromisoformat(selected)
     month = st.session_state.setdefault("calendar_month", active.replace(day=1))
     left, center, right = st.columns([1, 4, 1], gap="small")
@@ -158,21 +158,25 @@ def render_calendar(data, catalog, selected):
     center.markdown(f"**{MONTHS[month.month]} {month.year}**", text_alignment="center")
     right.button("›", key="month_next", help="Bulan berikutnya", on_click=shift, args=(1,))
     days = []
-    target = data["profil"].get("target_harian")
+    if catatan_gabungan is None:
+        from nutrikos.meal_builder_integration import gabungkan
+        catatan_gabungan = gabungkan(data["riwayat_log"], catalog, [])
+    warna = {"tercatat": "#A8C5D5", "kosong": "#DCE2E0"}
+    label = {"tercatat": "Ada catatan", "kosong": "Belum tercatat"}
     for week in calendar.Calendar(firstweekday=0).monthdayscalendar(month.year, month.month):
         for number in week:
             if not number:
                 days.append({"date": None})
                 continue
             iso = date(month.year, month.month, number).isoformat()
-            state = day_status(data["riwayat_log"].get(iso, []), target, catalog)
+            state = "tercatat" if iso in catatan_gabungan else "kosong"
             days.append({"date": iso, "number": number, "status": state,
-                         "color": COLORS[state], "label": LABELS[state]})
+                         "color": warna[state], "label": label[state]})
     _CALENDAR(data={"days": days, "selected": selected}, key="health_calendar",
               on_selected_change=select_calendar_day)
     st.html('<div class="legend">' + ''.join(
-        f'<span><i style="background:{COLORS[k]}"></i>{v}</span>' for k, v in LABELS.items()) + '</div>')
-    st.caption("Klik tanggal untuk memilih catatan. Indikator adalah ringkasan data, bukan diagnosis.")
+        f'<span><i style="background:{warna[k]}"></i>{v}</span>' for k, v in label.items()) + '</div>')
+    st.caption("Warna menunjukkan ada atau belum adanya catatan, bukan kualitas makanan.")
 
 
 def badge(root: Path, account: dict):
@@ -464,28 +468,24 @@ def month_consistency(data, catalog, month):
     return streak, healthy
 
 
-def calendar_preview(data, catalog, day, total, evaluation, navigate):
-    entries = data["riwayat_log"].get(day, [])
+def calendar_preview(data, catalog, day, total, evaluation, navigate, catatan_gabungan=None):
+    if catatan_gabungan is None:
+        from nutrikos.meal_builder_integration import gabungkan
+        catatan_gabungan = gabungkan(data["riwayat_log"], catalog, [])
     with st.container(key="calendar_preview", gap="small"):
         st.html('<div class="mini-title">Intip Catatan Tanggal Terpilih</div>')
         st.caption(day)
-        st.html(f'<div class="preview-totals">{total["kalori_kkal"]:,.0f} kkal'
-                f'<span>{evaluation["jumlah_terpenuhi"]}/5 pilar</span></div>')
-        if entries:
-            names = list(dict.fromkeys(item["nama_makanan"] for item in entries))
+        baris = catatan_gabungan.get(day, {})
+        names = baris.get("nama", [])
+        if names:
             st.html('<ul class="preview-menu">' + ''.join(f'<li>{escape(name)}</li>' for name in names[:3]) + '</ul>')
             if len(names) > 3:
-                st.caption(f"+{len(names) - 3} menu lainnya")
+                st.caption(f"+{len(names) - 3} makanan / minuman lainnya")
+            st.caption("Menu lama dan Meal Builder")
         else:
-            st.caption("Belum ada makanan tercatat pada tanggal ini.")
-            st.button("+ Catat di Tanggal Ini", key="preview_add_meal", width="stretch",
-                      on_click=navigate, args=("Catatan Makanan",))
-    month = st.session_state["calendar_month"]
-    streak, healthy = month_consistency(data, catalog, month)
-    left, right = st.columns(2, gap="small")
-    left.html(f'<div class="consistency-box"><span>🔥 Streak Catat</span><strong>{streak} hari</strong></div>')
-    right.html(f'<div class="consistency-box"><span>🌿 Hari Sehat</span><strong>{healthy} hari</strong></div>')
-    st.caption("Streak dihitung hingga catatan terakhir pada bulan yang tampil.")
+            st.caption("Belum ada catatan pada tanggal ini.")
+        st.button("Buka Catatan Makanan", key="preview_add_meal", width="stretch",
+                  on_click=navigate, args=("Catatan Makanan",))
 
 
 def update_hydration(day, reset=False):
@@ -608,15 +608,20 @@ def swap_gallery(root, account):
 
 
 
-def home(data, catalog, day, info, transition, sequence, root, account, navigate):
+def home(data, catalog, day, info, transition, sequence, root, account, navigate,
+         catatan_gabungan=None, jurnal_builder=None, jurnal_tersedia=True):
     evaluation = evaluasi_4s5s_harian(data["riwayat_log"].get(day, []), catalog)
     total = total_asupan(data["riwayat_log"].get(day, []))
+    if jurnal_builder or not jurnal_tersedia:
+        st.info("Catatan gabungan tersedia di kalender dan preview. Panel gizi lama belum mencakup Meal Builder.")
     columns = st.columns(3, gap="medium")
     left_stack = columns[0].container(key="home_left_stack", height="stretch", gap="medium")
     right_stack = columns[2].container(key="home_right_stack", height="stretch", gap="medium")
     with left_stack.container(key="bento_calendar"):
         st.html('<div class="eyebrow">01 · Catatan harian</div><div class="card-title">Kalender kesehatan</div>')
-        render_calendar(data, catalog, day)
+        render_calendar(data, catalog, day, catatan_gabungan)
+        if not jurnal_tersedia:
+            st.caption("Kalender hanya menampilkan catatan lama karena jurnal belum dapat dibaca.")
     # Isi slot lokasi setelah galeri menentukan foto aktif, tanpa membaca jurnal dua kali.
     location_slot = left_stack.container(key="bento_location", height="stretch")
     with columns[1].container(key="bento_assistant", height="stretch"):
@@ -641,9 +646,11 @@ def home(data, catalog, day, info, transition, sequence, root, account, navigate
         selected_photo = swap_gallery(root, account)
         st.button("+ Simpan cerita makan", key="journal_cta", on_click=navigate, args=("Catatan Makanan",), width="stretch")
     with right_stack.container(key="bento_calendar_preview", height="stretch"):
-        calendar_preview(data, catalog, day, total, evaluation, navigate)
+        calendar_preview(data, catalog, day, total, evaluation, navigate, catatan_gabungan)
     with location_slot:
         location_card(selected_photo, root, account, navigate)
+    if jurnal_builder:
+        st.caption("Panel gizi model lama hanya mencakup menu katalog/manual, bukan seluruh jurnal gabungan.")
     nutrition_guide(data, catalog, day, total, evaluation)
     folders = [("Profil", "Profil & Target Gizi", "Kenali kebutuhan harianmu."),
                ("Catatan Makanan", "Catatan Makanan", "Menu, porsi, dan cerita makan."),
