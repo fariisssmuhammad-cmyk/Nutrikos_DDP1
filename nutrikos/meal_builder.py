@@ -16,22 +16,16 @@ def muat_katalog_bahan():
 
 
 def cari_bahan(query):
-    """Mencari bahan pangan berdasarkan nama dan alias."""
-    katalog = muat_katalog_bahan()
-    query = query.strip().lower()
+    """Cari awalan kata dalam nama/alias, bukan potongan di tengah kata."""
+    import re
 
+    kata_query = re.findall(r"\w+", query.casefold())
+    if not kata_query:
+        return []
     hasil = []
-
-    if not query:
-        return hasil
-
-    for bahan in katalog:
-        nama = bahan["nama"].lower()
-        alias = bahan.get("alias", [])
-
-        if query in nama or any(
-            query in kata.lower() for kata in alias
-        ):
+    for bahan in muat_katalog_bahan():
+        teks = [bahan["nama"], *bahan.get("alias", [])]
+        kata_bahan = [kata for t in teks for kata in re.findall(r"\w+", t.casefold())]
+        if all(any(kata.startswith(q) for kata in kata_bahan) for q in kata_query):
             hasil.append(bahan)
-
     return hasil

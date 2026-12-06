@@ -3,42 +3,639 @@
         "id": "BHN-001",
         "nama": "Nasi putih",
         "kategori": "Makanan pokok",
-        "alias": ["nasi", "rice"]
+        "alias": [
+            "nasi",
+            "rice"
+        ],
+        "satuan": [
+            "centong",
+            "mangkuk"
+        ],
+        "status_sumber": "entri prototipe; belum dicocokkan dengan entri spesifik"
     },
     {
         "id": "BHN-002",
         "nama": "Dada ayam",
         "kategori": "Lauk hewani",
-        "alias": ["ayam", "chicken breast"]
+        "alias": [
+            "ayam",
+            "chicken breast"
+        ],
+        "satuan": [
+            "potong"
+        ],
+        "status_sumber": "entri prototipe; belum dicocokkan dengan entri spesifik"
     },
     {
         "id": "BHN-003",
         "nama": "Tempe",
         "kategori": "Lauk nabati",
-        "alias": ["tempeh"]
+        "alias": [
+            "tempeh"
+        ],
+        "satuan": [
+            "potong"
+        ],
+        "status_sumber": "entri prototipe; belum dicocokkan dengan entri spesifik"
     },
     {
         "id": "BHN-004",
         "nama": "Pisang",
         "kategori": "Buah-buahan",
-        "alias": ["banana", "pisng"]
+        "alias": [
+            "banana",
+            "pisng"
+        ],
+        "satuan": [
+            "buah"
+        ],
+        "status_sumber": "entri prototipe; belum dicocokkan dengan entri spesifik"
     },
     {
         "id": "BHN-005",
         "nama": "Tahu",
         "kategori": "Lauk nabati",
-        "alias": ["tofu", "tau"]
+        "alias": [
+            "tofu",
+            "tau"
+        ],
+        "satuan": [
+            "potong"
+        ],
+        "status_sumber": "entri prototipe; belum dicocokkan dengan entri spesifik"
     },
     {
         "id": "BHN-006",
-        "nama": "Alpukat",
+        "nama": "Alpukat segar",
         "kategori": "Buah-buahan",
-        "alias": ["avocado", "Pukat"]
+        "alias": [
+            "avocado",
+            "Pukat"
+        ],
+        "satuan": [
+            "buah"
+        ],
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan",
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER001",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI"
     },
     {
         "id": "BHN-007",
         "nama": "Susu almond",
         "kategori": "Minuman",
-        "alias": ["almond milk", "Almond"]
+        "alias": [
+            "almond milk",
+            "Almond"
+        ],
+        "satuan": [
+            "gelas",
+            "cangkir"
+        ],
+        "status_sumber": "entri prototipe; belum dicocokkan dengan entri spesifik"
+    },
+    {
+        "id": "BHN-008",
+        "nama": "Tahu goreng",
+        "kategori": "Lauk nabati",
+        "alias": [
+            "fried tofu"
+        ],
+        "satuan": [
+            "potong"
+        ],
+        "sumber": "TKPI (salinan publik)",
+        "kode_sumber": "CP062",
+        "url_sumber": "https://anyflip.com/zqibf/qvvn/basic",
+        "status_sumber": "nama dan kode dicocokkan dengan daftar sumber; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-009",
+        "nama": "Tempe kedelai goreng",
+        "kategori": "Lauk nabati",
+        "alias": [
+            "tempe goreng",
+            "fried tempeh"
+        ],
+        "satuan": [
+            "potong"
+        ],
+        "sumber": "TKPI (salinan publik)",
+        "kode_sumber": "CP076",
+        "url_sumber": "https://anyflip.com/zqibf/qvvn/basic",
+        "status_sumber": "nama dan kode dicocokkan dengan daftar sumber; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-010",
+        "nama": "Susu kedelai",
+        "kategori": "Minuman",
+        "alias": [
+            "soy milk",
+            "sari kedelai"
+        ],
+        "satuan": [
+            "gelas",
+            "cangkir"
+        ],
+        "sumber": "TKPI (salinan publik)",
+        "kode_sumber": "CP060",
+        "url_sumber": "https://anyflip.com/zqibf/qvvn/basic",
+        "status_sumber": "nama dan kode dicocokkan dengan daftar sumber; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-011",
+        "nama": "Air kelapa muda",
+        "kategori": "Minuman",
+        "alias": [
+            "coconut water",
+            "air kelapa"
+        ],
+        "satuan": [
+            "gelas"
+        ],
+        "sumber": "TKPI (salinan publik)",
+        "kode_sumber": "QR001",
+        "url_sumber": "https://anyflip.com/zqibf/qvvn/basic/51-100",
+        "status_sumber": "nama dan kode dicocokkan dengan daftar sumber; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-012",
+        "nama": "Apel Granny Smith",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "apel hijau",
+            "apple"
+        ],
+        "satuan": [
+            "buah"
+        ],
+        "sumber": "USDA Foundation Foods (nomor NDB)",
+        "kode_sumber": "9502",
+        "url_sumber": "https://fdc.nal.usda.gov/food-search/",
+        "status_sumber": "nama dan kode dicocokkan dengan daftar sumber; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-013",
+        "nama": "Apel Honeycrisp",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "apple",
+            "apel"
+        ],
+        "satuan": [
+            "buah"
+        ],
+        "sumber": "USDA Foundation Foods (nomor NDB)",
+        "kode_sumber": "9501",
+        "url_sumber": "https://fdc.nal.usda.gov/food-search/",
+        "status_sumber": "nama dan kode dicocokkan dengan daftar sumber; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-014",
+        "nama": "Apel Red Delicious",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "apel merah",
+            "apple"
+        ],
+        "satuan": [
+            "buah"
+        ],
+        "sumber": "USDA Foundation Foods (nomor NDB)",
+        "kode_sumber": "9500",
+        "url_sumber": "https://fdc.nal.usda.gov/food-search/",
+        "status_sumber": "nama dan kode dicocokkan dengan daftar sumber; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-015",
+        "nama": "Asparagus hijau",
+        "kategori": "Sayuran",
+        "alias": [
+            "asparagus"
+        ],
+        "satuan": [
+            "batang"
+        ],
+        "sumber": "USDA Foundation Foods (nomor NDB)",
+        "kode_sumber": "100347",
+        "url_sumber": "https://fdc.nal.usda.gov/food-search/",
+        "status_sumber": "nama dan kode dicocokkan dengan daftar sumber; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-016",
+        "nama": "Pisang matang",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "banana",
+            "pisang"
+        ],
+        "satuan": [
+            "buah"
+        ],
+        "sumber": "USDA Foundation Foods (nomor NDB)",
+        "kode_sumber": "9040",
+        "url_sumber": "https://fdc.nal.usda.gov/food-search/",
+        "status_sumber": "nama dan kode dicocokkan dengan daftar sumber; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-017",
+        "nama": "Bayam rebus",
+        "kategori": "Sayuran",
+        "alias": [
+            "bayam",
+            "spinach"
+        ],
+        "satuan": [
+            "sendok sayur",
+            "mangkuk"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DP002",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-018",
+        "nama": "Kangkung rebus",
+        "kategori": "Sayuran",
+        "alias": [
+            "kangkung",
+            "water spinach"
+        ],
+        "satuan": [
+            "sendok sayur",
+            "mangkuk"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DP014",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-019",
+        "nama": "Buncis rebus",
+        "kategori": "Sayuran",
+        "alias": [
+            "buncis",
+            "green beans"
+        ],
+        "satuan": [
+            "sendok sayur",
+            "mangkuk"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DP003",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-020",
+        "nama": "Wortel rebus",
+        "kategori": "Sayuran",
+        "alias": [
+            "wortel",
+            "carrot"
+        ],
+        "satuan": [
+            "potong",
+            "sendok sayur"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DP020",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-021",
+        "nama": "Wortel kukus",
+        "kategori": "Sayuran",
+        "alias": [
+            "wortel",
+            "carrot"
+        ],
+        "satuan": [
+            "potong",
+            "sendok sayur"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DP021",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-022",
+        "nama": "Kacang panjang rebus",
+        "kategori": "Sayuran",
+        "alias": [
+            "kacang panjang",
+            "long bean"
+        ],
+        "satuan": [
+            "sendok sayur",
+            "mangkuk"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DP012",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-023",
+        "nama": "Daun singkong rebus",
+        "kategori": "Sayuran",
+        "alias": [
+            "daun singkong",
+            "cassava leaves"
+        ],
+        "satuan": [
+            "sendok sayur",
+            "mangkuk"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DP008",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-024",
+        "nama": "Bayam kukus",
+        "kategori": "Sayuran",
+        "alias": [
+            "bayam",
+            "spinach"
+        ],
+        "satuan": [
+            "sendok sayur",
+            "mangkuk"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DP001",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-025",
+        "nama": "Kangkung kukus",
+        "kategori": "Sayuran",
+        "alias": [
+            "kangkung",
+            "water spinach"
+        ],
+        "satuan": [
+            "sendok sayur",
+            "mangkuk"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DP013",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-026",
+        "nama": "Mentimun segar",
+        "kategori": "Sayuran",
+        "alias": [
+            "ketimun",
+            "timun",
+            "cucumber"
+        ],
+        "satuan": [
+            "potong",
+            "buah"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DR109",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-027",
+        "nama": "Tomat merah segar",
+        "kategori": "Sayuran",
+        "alias": [
+            "tomat",
+            "tomato"
+        ],
+        "satuan": [
+            "buah",
+            "potong"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DR161",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-028",
+        "nama": "Selada segar",
+        "kategori": "Sayuran",
+        "alias": [
+            "selada",
+            "lettuce"
+        ],
+        "satuan": [
+            "lembar",
+            "mangkuk"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "DR145",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-029",
+        "nama": "Pepaya segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "pepaya",
+            "papaya"
+        ],
+        "satuan": [
+            "potong",
+            "buah"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER073",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-030",
+        "nama": "Mangga segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "mangga",
+            "mango"
+        ],
+        "satuan": [
+            "buah",
+            "potong"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER054",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-031",
+        "nama": "Semangka segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "semangka",
+            "watermelon"
+        ],
+        "satuan": [
+            "potong"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER105",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-032",
+        "nama": "Melon segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "melon"
+        ],
+        "satuan": [
+            "potong"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER067",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-033",
+        "nama": "Nanas segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "nanas",
+            "pineapple"
+        ],
+        "satuan": [
+            "potong",
+            "buah"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER070",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-034",
+        "nama": "Jeruk manis segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "jeruk",
+            "orange"
+        ],
+        "satuan": [
+            "buah"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER039",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-035",
+        "nama": "Jambu biji",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "jambu",
+            "guava"
+        ],
+        "satuan": [
+            "buah",
+            "potong"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER031",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-036",
+        "nama": "Buah naga merah segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "buah naga",
+            "dragon fruit"
+        ],
+        "satuan": [
+            "buah",
+            "potong"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER012",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-037",
+        "nama": "Buah naga putih segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "buah naga",
+            "dragon fruit"
+        ],
+        "satuan": [
+            "buah",
+            "potong"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER013",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-038",
+        "nama": "Rambutan segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "rambutan"
+        ],
+        "satuan": [
+            "buah"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER097",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-039",
+        "nama": "Pisang ambon segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "pisang",
+            "banana"
+        ],
+        "satuan": [
+            "buah"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER074",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
+    },
+    {
+        "id": "BHN-040",
+        "nama": "Salak pondoh segar",
+        "kategori": "Buah-buahan",
+        "alias": [
+            "salak",
+            "snake fruit"
+        ],
+        "satuan": [
+            "buah"
+        ],
+        "sumber": "TKPI 2017 (salinan publik)",
+        "kode_sumber": "ER100",
+        "url_sumber": "https://www.academia.edu/44325122/PANGAN_INDONESIA_2017_TABEL_KOMPOSISI",
+        "status_sumber": "nama dan kode dicocokkan dengan indeks TKPI 2017; satuan deskriptif usulan"
     }
 ]

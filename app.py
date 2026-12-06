@@ -388,103 +388,124 @@ def galeri_menu_interaktif(
 
 def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: str) -> None:
     """Menangani tambah, ubah porsi, hapus entri, dan pemantauan 4 Sehat 5 Sempurna harian."""
-    st.header("Catatan makanan & 4 Sehat 5 Sempurna")
-    st.caption(f"Tanggal catatan: {tanggal} · 1 porsi mengacu pada keterangan contoh dalam katalog.")
+    st.header("Catatan makanan")
+    st.caption(f"Tanggal catatan: {tanggal}")
 
     target = data["profil"]["target_harian"]
     mingguan = analisis_mingguan(data["riwayat_log"], tanggal, target, katalog)
     entri = data["riwayat_log"].get(tanggal, [])
     eval_4s5s = evaluasi_4s5s_harian(entri, katalog)
 
-    if mingguan["mode_wajib_serat_besok"]:
-        st.warning(
-            f"**Pengingat Penyeimbang Mingguan:** {mingguan['aturan_besok']}",
-            icon=":material/tips_and_updates:",
-        )
+    from nutrikos.meal_builder_ui import (
+        tampilkan_meal_builder, tampilkan_catatan_gabungan, tampilkan_kelompok_pangan,
+    )
 
-    panel_status_4s5s(eval_4s5s)
+    st.html('<style>\n/* Khusus halaman Catatan Makanan: tidak mengubah tema global. */\n.stApp .st-key-bento_mb_input,\n.stApp .st-key-bento_mb_history,\n.stApp .st-key-bento_mb_summary {\n  box-sizing: border-box; width: 100%; max-width: 1080px;\n  margin: 6px auto 14px !important; padding: 20px !important;\n  border: 1px solid var(--mb-border) !important;\n  border-top: 5px solid var(--mb-accent) !important;\n  border-radius: 18px !important; background: var(--mb-bg) !important;\n  box-shadow: 0 5px 18px rgba(38,70,83,.10) !important;\n  backdrop-filter: none !important;\n}\n.stApp .st-key-bento_mb_input { --mb-bg:#FFF4EC; --mb-border:#D9AA8E; --mb-accent:#B86439; --mb-title:#864528; }\n.stApp .st-key-bento_mb_history { --mb-bg:#EFF5FA; --mb-border:#A5BED4; --mb-accent:#577A9B; --mb-title:#385B79; max-width:920px; }\n.stApp .st-key-bento_mb_summary { --mb-bg:#F1F7EF; --mb-border:#A8C3A1; --mb-accent:#65865C; --mb-title:#45633E; }\n.stApp .st-key-bento_mb_input h3,\n.stApp .st-key-bento_mb_history h3,\n.stApp .st-key-bento_mb_summary h3 { color:var(--mb-title) !important; }\n.stApp .st-key-bento_mb_input [data-testid="stVerticalBlockBorderWrapper"] { border-color:#D9AA8E; }\n.stApp .st-key-mb_search_panel, .stApp .st-key-mb_selection_panel {\n  background:#FFFCF8 !important; border:1px solid #E2C1AB !important;\n  border-radius:13px !important; padding:12px !important;\n}\n.stApp .st-key-bento_mb_input [data-baseweb="tab-list"] { gap:6px; flex-wrap:wrap; }\n.stApp .st-key-bento_mb_input [role="tab"] { border-radius:8px 8px 0 0; padding:8px 12px; }\n.stApp .st-key-bento_mb_input [role="tab"][aria-selected="true"] { background:#F2D9C7; color:#773B23; }\n.stApp .st-key-bento_mb_history [class*="st-key-mb_history_row_"] {\n  background:#FFF !important; border:1px solid #CBD9E5 !important;\n  border-radius:10px !important; padding:9px 12px !important; margin:0 !important;\n}\n.stApp .st-key-bento_mb_history [class*="st-key-mb_history_row_"] [data-testid="stVerticalBlock"] { gap:4px; }\n.stApp .st-key-bento_mb_history .mb-history-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; color:#435C70; font-size:.76rem; line-height:1.35; margin:0 0 4px; }\n.stApp .st-key-bento_mb_history .mb-history-food { color:#263E4B; font-size:.91rem; font-weight:550; line-height:1.45; overflow-wrap:anywhere; margin:0; }\n.stApp .st-key-bento_mb_history .mb-source { border-radius:6px; padding:2px 7px; font-weight:650; }\n.stApp .st-key-bento_mb_history .mb-source-builder { background:#F5E0D0; color:#804325; }\n.stApp .st-key-bento_mb_history .mb-source-legacy { background:#E0EAF3; color:#345B7C; }\n.stApp .st-key-bento_mb_history [class*="st-key-mb_history_row_"] button { min-height:2rem; padding:4px 9px; font-size:.78rem; border:1px solid #BCCDDC; border-radius:8px; background:#F5F8FB; color:#385B79; }\n.stApp .st-key-bento_mb_history [class*="st-key-mb_history_row_"] button:hover { background:#E3EDF6; border-color:#577A9B; }\n.stApp .st-key-bento_mb_history [class*="st-key-mb_history_row_"] button:focus-visible { outline:2px solid #385B79; outline-offset:2px; }\n.stApp .st-key-bento_mb_summary .mb-group-chip { display:inline-block; margin:2px 5px 2px 0; padding:5px 10px; border:1px solid #B9CEB3; border-radius:8px; color:#385A32; background:#E2EEDD; font-size:.84rem; }\n@media (max-width:700px) {\n .stApp .st-key-bento_mb_input,.stApp .st-key-bento_mb_history,.stApp .st-key-bento_mb_summary { padding:12px !important; margin-bottom:10px !important; }\n}\n</style>')
 
-    with st.form("tambah_katalog"):
-        pilihan = {
-            (
-                f'{m["id_makanan"]} · {m["nama_makanan"]} — {m["kategori"]} '
-                f'({m.get("serat_gram", 0.0):.1f} g serat)'
-            ): m
-            for m in katalog
-        }
-        label = st.selectbox("Pilih makanan dari katalog", list(pilihan))
-        porsi = st.number_input("Jumlah porsi", min_value=0.1, max_value=100.0, value=1.0, step=0.25)
-        ditambah = st.form_submit_button("Tambahkan makanan", type="primary")
-    if ditambah:
-        data["riwayat_log"].setdefault(tanggal, []).append(buat_entri(pilihan[label], porsi))
-        tandai_perubahan()
-        st.rerun()
-
-    with st.expander("Pilih cepat dari kartu menu & mode penyeimbang"):
-        galeri_menu_interaktif(data, katalog, tanggal, mingguan)
-
-    with st.expander("Makanan tidak ditemukan? Tambah manual"):
-        st.caption("Masukkan gizi per SATU porsi yang kamu definisikan. Gunakan label produk atau sumber yang jelas.")
-        with st.form("manual"):
-            nama = st.text_input("Nama makanan dan ukuran porsi", max_chars=200)
-            k1, k2 = st.columns(2)
-            kalori = k1.number_input("Kalori per porsi (kkal)", 0.0, 10000.0, 0.0, step=1.0)
-            protein = k2.number_input("Protein per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
-            karbo = k1.number_input("Karbohidrat per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
-            lemak = k2.number_input("Lemak per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
-            serat = k1.number_input("Serat per porsi (g)", 0.0, 200.0, 0.0, step=0.5)
-            jumlah = k2.number_input("Porsi makanan manual", 0.1, 100.0, 1.0, step=0.25)
-            komponen_manual = st.multiselect(
-                "Termasuk komponen 4 Sehat 5 Sempurna (opsional)",
-                options=list(KOMPONEN_4S5S),
-            )
-            manual_submit = st.form_submit_button("Tambahkan manual")
-        if manual_submit:
-            makanan: dict[str, Any] = {
-                "id_makanan": "MANUAL-" + uuid4().hex[:12],
-                "nama_makanan": nama.strip(),
-                "kategori": "Manual",
-                "kalori_kkal": kalori,
-                "protein_gram": protein,
-                "karbo_gram": karbo,
-                "lemak_gram": lemak,
-                "serat_gram": serat,
-                "komponen_4s5s": komponen_manual,
-            }
-            try:
-                entri_baru = buat_entri(makanan, jumlah)
-            except ValueError as exc:
-                st.error(str(exc))
-            else:
-                data["riwayat_log"].setdefault(tanggal, []).append(entri_baru)
+    with st.container(border=True, key="bento_mb_input"):
+        st.subheader("01. Catat makanan")
+        st.caption("Pilih salah satu cara mencatat makanan.")
+        susun, template, manual_tab = st.tabs(["Susun sendiri", "Template menu", "Tambah manual"])
+        with susun:
+            tampilkan_meal_builder(tanggal)
+        with template:
+            with st.form("tambah_katalog"):
+                pilihan = {
+                    (
+                        f'{m["id_makanan"]} · {m["nama_makanan"]} — {m["kategori"]} '
+                        f'({m.get("serat_gram", 0.0):.1f} g serat)'
+                    ): m
+                    for m in katalog
+                }
+                label = st.selectbox("Pilih makanan dari katalog", list(pilihan))
+                porsi = st.number_input("Jumlah porsi", min_value=0.1, max_value=100.0, value=1.0, step=0.25)
+                ditambah = st.form_submit_button("Tambahkan makanan", type="primary")
+            if ditambah:
+                data["riwayat_log"].setdefault(tanggal, []).append(buat_entri(pilihan[label], porsi))
                 tandai_perubahan()
                 st.rerun()
 
-    if entri:
-        st.subheader("Daftar konsumsi tercatat hari ini")
-        st.dataframe(entri, hide_index=True, width="stretch", alt="Tabel makanan tercatat hari ini")
-        opsi = {f'{i + 1}. {m["nama_makanan"]} ({m["porsi"]:g} porsi)': i for i, m in enumerate(entri)}
-        pilihan_edit = st.selectbox("Entri yang ingin diubah/dihapus", list(opsi))
-        index = opsi[pilihan_edit]
-        with st.form("edit_entri"):
-            baru = st.number_input(
-                "Porsi baru",
-                0.1,
-                100.0,
-                min(100.0, max(0.1, float(entri[index]["porsi"]))),
-                step=0.25,
-            )
-            b1, b2 = st.columns(2)
-            edit = b1.form_submit_button("Ubah porsi", width="stretch")
-            hapus = b2.form_submit_button("Hapus entri terpilih", width="stretch")
-        if edit:
-            entri[index] = ubah_porsi(entri[index], baru)
-        if hapus:
-            entri.pop(index)
-        if edit or hapus:
-            tandai_perubahan()
-            st.rerun()
-    ringkasan(entri, target, katalog)
+            with st.expander("Pilih cepat dari kartu menu & mode penyeimbang"):
+                galeri_menu_interaktif(data, katalog, tanggal, mingguan)
+        with manual_tab:
+            st.caption("Masukkan gizi per SATU porsi yang kamu definisikan. Gunakan label produk atau sumber yang jelas.")
+            with st.form("manual"):
+                nama = st.text_input("Nama makanan dan ukuran porsi", max_chars=200)
+                k1, k2 = st.columns(2)
+                kalori = k1.number_input("Kalori per porsi (kkal)", 0.0, 10000.0, 0.0, step=1.0)
+                protein = k2.number_input("Protein per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
+                karbo = k1.number_input("Karbohidrat per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
+                lemak = k2.number_input("Lemak per porsi (g)", 0.0, 1000.0, 0.0, step=0.5)
+                serat = k1.number_input("Serat per porsi (g)", 0.0, 200.0, 0.0, step=0.5)
+                jumlah = k2.number_input("Porsi makanan manual", 0.1, 100.0, 1.0, step=0.25)
+                komponen_manual = st.multiselect(
+                    "Termasuk komponen 4 Sehat 5 Sempurna (opsional)",
+                    options=list(KOMPONEN_4S5S),
+                )
+                manual_submit = st.form_submit_button("Tambahkan manual")
+            if manual_submit:
+                makanan: dict[str, Any] = {
+                    "id_makanan": "MANUAL-" + uuid4().hex[:12],
+                    "nama_makanan": nama.strip(),
+                    "kategori": "Manual",
+                    "kalori_kkal": kalori,
+                    "protein_gram": protein,
+                    "karbo_gram": karbo,
+                    "lemak_gram": lemak,
+                    "serat_gram": serat,
+                    "komponen_4s5s": komponen_manual,
+                }
+                try:
+                    entri_baru = buat_entri(makanan, jumlah)
+                except ValueError as exc:
+                    st.error(str(exc))
+                else:
+                    data["riwayat_log"].setdefault(tanggal, []).append(entri_baru)
+                    tandai_perubahan()
+                    st.rerun()
+
+    with st.container(border=True, key="bento_mb_history"):
+        st.subheader("02. Riwayat hari ini")
+        kelompok = tampilkan_catatan_gabungan(entri, katalog, tanggal)
+        if entri:
+            with st.expander("Kelola catatan template atau manual"):
+                st.caption("Kelola catatan template atau manual.")
+                opsi = {f'{i + 1}. {m["nama_makanan"]} ({m["porsi"]:g} porsi)': i for i, m in enumerate(entri)}
+                pilihan_edit = st.selectbox("Entri yang ingin diubah/dihapus", list(opsi))
+                index = opsi[pilihan_edit]
+                with st.form("edit_entri"):
+                    baru = st.number_input(
+                        "Porsi baru",
+                        0.1,
+                        100.0,
+                        min(100.0, max(0.1, float(entri[index]["porsi"]))),
+                        step=0.25,
+                    )
+                    b1, b2 = st.columns(2)
+                    edit = b1.form_submit_button("Ubah porsi", width="stretch")
+                    hapus = b2.form_submit_button("Hapus entri terpilih", width="stretch")
+                if edit:
+                    entri[index] = ubah_porsi(entri[index], baru)
+                if hapus:
+                    entri.pop(index)
+                if edit or hapus:
+                    tandai_perubahan()
+                    st.rerun()
+
+    with st.container(border=True, key="bento_mb_summary"):
+        st.subheader("03. Ringkasan pangan")
+        tampilkan_kelompok_pangan(kelompok)
+        st.caption("Ringkasan ini menunjukkan kelompok pangan yang tercatat, bukan penilaian kecukupan gizi.")
+        with st.expander("Informasi sistem lama (belum mencakup Meal Builder)"):
+            st.caption("Data Meal Builder belum masuk ke analisis lama. Hasilnya bukan gambaran seluruh asupan.")
+            if mingguan["mode_wajib_serat_besok"]:
+                st.warning(
+                    f"**Pengingat Penyeimbang Mingguan:** {mingguan['aturan_besok']}",
+                    icon=":material/tips_and_updates:",
+                )
+
+            panel_status_4s5s(eval_4s5s)
+            ringkasan(entri, target, katalog)
 
 
 def halaman_penyeimbang_mingguan(
