@@ -612,8 +612,7 @@ def home(data, catalog, day, info, transition, sequence, root, account, navigate
          catatan_gabungan=None, jurnal_builder=None, jurnal_tersedia=True):
     evaluation = evaluasi_4s5s_harian(data["riwayat_log"].get(day, []), catalog)
     total = total_asupan(data["riwayat_log"].get(day, []))
-    if jurnal_builder or not jurnal_tersedia:
-        st.info("Catatan gabungan tersedia di kalender dan preview. Panel gizi lama belum mencakup Meal Builder.")
+    catatan_gabungan = catatan_gabungan or {}
     columns = st.columns(3, gap="medium")
     left_stack = columns[0].container(key="home_left_stack", height="stretch", gap="medium")
     right_stack = columns[2].container(key="home_right_stack", height="stretch", gap="medium")
@@ -625,22 +624,9 @@ def home(data, catalog, day, info, transition, sequence, root, account, navigate
     # Isi slot lokasi setelah galeri menentukan foto aktif, tanpa membaca jurnal dua kali.
     location_slot = left_stack.container(key="bento_location", height="stretch")
     with columns[1].container(key="bento_assistant", height="stretch"):
-        st.html('<div class="eyebrow">02 · Teman dapurmu</div><div class="card-title">Si Ceplok & progres harian</div>')
-        tampilkan_maskot_ceplok(home_mascot_info(info, day, data["riwayat_log"].get(day, []), total["kalori_kkal"],
-                                                    data["profil"].get("target_harian", {}).get("target_kalori"), evaluation["jumlah_terpenuhi"]), mode="hero", transisi=transition, urutan_transisi=sequence)
-        target = data["profil"].get("target_harian", {}).get("target_kalori", 0)
-        for label, current, maximum, color, unit in (
-            ("Kalori", total["kalori_kkal"], target, "#F4A261", "kkal"),
-            ("Serat", evaluation["total_serat_gram"], evaluation["target_serat_gram"], "#8AB17D", "g"),
-            ("Kelengkapan 4S5S", evaluation["jumlah_terpenuhi"], 5, "#2A9D8F", "komponen"),
-        ):
-            percent = min(100, current / maximum * 100) if maximum else 0
-            st.html(f'<div class="progress-label"><span>{label}</span><span>{current:,.0f} / {maximum:,.0f} {unit}</span></div>'
-                    f'<div class="progress-track" role="progressbar" aria-label="{label}" aria-valuenow="{percent:.0f}" aria-valuemin="0" aria-valuemax="100">'
-                    f'<div class="progress-fill" style="width:{percent}%;background:{color}"></div></div>')
-        if not target:
-            st.caption("Lengkapi profil untuk menampilkan target harian.")
-        assistant_widgets(data, catalog, day, total, evaluation)
+        st.html('<div class="eyebrow">02 · Teman dapurmu</div><div class="card-title">Si Ceplok & teman jurnal</div>')
+        tampilkan_maskot_ceplok(info, mode="hero", transisi=transition, urutan_transisi=sequence)
+        journal_assistant_widgets(day, catalog)
     with right_stack.container(key="bento_journal"):
         st.html('<div class="eyebrow">03 · Cerita di meja makan</div><div class="card-title">Jurnal momen makan terbaru</div>')
         selected_photo = swap_gallery(root, account)
@@ -649,14 +635,107 @@ def home(data, catalog, day, info, transition, sequence, root, account, navigate
         calendar_preview(data, catalog, day, total, evaluation, navigate, catatan_gabungan)
     with location_slot:
         location_card(selected_photo, root, account, navigate)
-    if jurnal_builder:
-        st.caption("Panel gizi model lama hanya mencakup menu katalog/manual, bukan seluruh jurnal gabungan.")
-    nutrition_guide(data, catalog, day, total, evaluation)
     folders = [("Profil", "Profil & Target Gizi", "Kenali kebutuhan harianmu."),
                ("Catatan Makanan", "Catatan Makanan", "Menu, porsi, dan cerita makan."),
-               ("Penyeimbang Mingguan & 4S5S", "Penyeimbang 4S5S", "Lihat keragaman menu mingguan."),
+               ("Penyeimbang Mingguan & 4S5S", "Variasi Pangan Mingguan", "Lihat kelompok pangan dalam jurnal tujuh hari."),
                ("Analisis & Riwayat", "Analisis & Riwayat", "Grafik, galeri, dan perjalananmu.")]
     for number, (col, (target_page, title, description)) in enumerate(zip(st.columns(4), folders), 1):
         with col.container(key=f"kartu_folder_{number}", height="stretch"):
             st.html(f'<div class="folder-number">FOLDER 0{number}</div><div class="folder-title">{title}</div><p class="muted">{description}</p>')
             st.button("Buka folder →", key=f"btn_buka_folder_{number}", on_click=navigate, args=(target_page,), width="stretch")
+
+
+def journal_assistant_widgets(day, catalog):
+    """Pertahankan akses hidrasi dan ide menu tanpa penilaian asupan."""
+    glasses = st.session_state.get("hydration_by_date", {}).get(day, 0)
+    with st.container(key="hydration_widget", gap="small"):
+        st.caption(f"Catatan minum: {glasses} gelas")
+        plus, reset = st.columns([2, 1], gap="small")
+        plus.button("+1 Gelas", key="hydration_add", on_click=update_hydration, args=(day,), width="stretch")
+        reset.button("Reset", key="hydration_reset", on_click=update_hydration, args=(day, True), width="stretch")
+    menu, greet = st.columns(2, gap="small")
+    menu.button("🎲 Ide Menu Kos", key="ceplok_journal_menu", width="stretch")
+    greet.button("💬 Sapa Si Ceplok", key="ceplok_journal_greet", width="stretch")
+    if st.session_state.get("ceplok_journal_menu") and catalog:
+        st.text("Ide menu: " + random.choice(catalog)["nama_makanan"])
+    if st.session_state.get("ceplok_journal_greet"):
+        st.caption("Halo! Semoga harimu menyenangkan.")
+
+
+def profile_journal_statistics(root, account, gabungan, tersedia=True):
+    """Statistik perjalanan, khusus profil; bukan ringkasan mingguan."""
+    from nutrikos.meal_builder_integration import perjalanan_jurnal
+    stats = perjalanan_jurnal(gabungan)
+    st.subheader("Kartu Warga Kos & Perjalanan Jurnal")
+    with st.container(key="journey_banner"):
+        badge(root, account)
+        cols = st.columns(2)
+        cols[0].metric("Tanggal dengan catatan", stats["hari"])
+        cols[1].metric("Momen foto kuliner", len(accounts.journal(root, account)))
+        st.caption("Catatan pertama: " + (stats["awal"] or "Belum ada"))
+        st.caption("Catatan terbaru: " + (stats["akhir"] or "Belum ada"))
+        if not tersedia:
+            st.caption("Sebagian jurnal belum bisa dibaca; informasi sementara.")
+
+
+def render_weekly_journal(gabungan, tanggal, tersedia=True):
+    """Matriks kelompok pangan pada tujuh tanggal, tanpa skor atau target."""
+    from nutrikos.meal_builder_integration import matriks_mingguan
+    hari, rows = matriks_mingguan(gabungan, tanggal)
+    st.header("Variasi pangan mingguan")
+    with st.container(border=True):
+        st.subheader("Kelompok pangan yang tercatat")
+        st.caption(f"{hari[0]} sampai {hari[-1]} · ✓ tercatat; — tidak tercatat. Bukan ukuran kecukupan.")
+        st.dataframe(rows, hide_index=True, width="stretch")
+        if not tersedia:
+            st.caption("Sebagian jurnal belum dapat dibaca.")
+    with st.container(border=True):
+        st.subheader("Cerita menu minggu ini")
+        for d in reversed(hari):
+            names = gabungan.get(d, {}).get("nama", [])
+            if names:
+                st.caption(d)
+                st.text(" · ".join(names))
+        if not any(gabungan.get(d, {}).get("nama") for d in hari):
+            st.caption("Belum ada catatan dalam rentang ini.")
+        st.caption("Catatan menggambarkan makanan yang ditulis, bukan seluruh konsumsi.")
+
+
+def render_history_journal(gabungan, tanggal, tersedia=True):
+    """Eksplorasi riwayat melalui rentang tanggal, pencarian, dan grafik nama pangan."""
+    import pandas as pd
+    from nutrikos.meal_builder_integration import filter_riwayat, frekuensi_nama, detail_riwayat
+    st.header("Analisis & riwayat jurnal")
+    if not tersedia:
+        st.caption("Sebagian jurnal belum bisa dibaca; hasil sementara.")
+    if not gabungan:
+        st.caption("Belum ada catatan pangan untuk ditampilkan.")
+        return
+    days = sorted(date.fromisoformat(d) for d in gabungan)
+    active = date.fromisoformat(tanggal)
+    minimum, maximum = min(days[0], active), max(days[-1], active)
+    with st.container(border=True):
+        st.subheader("Filter riwayat")
+        period = st.date_input("Rentang tanggal", value=(days[0], days[-1]),
+                               min_value=minimum, max_value=maximum, key="journal_history_range")
+        query = st.text_input("Cari nama makanan", placeholder="Contoh: nasi, telur", key="journal_history_query")
+        sumber = st.selectbox("Metode pencatatan", ["Semua", "Meal Builder", "Katalog", "Manual"],
+                              key="journal_history_source")
+        if not isinstance(period, (tuple, list)) or len(period) != 2:
+            st.caption("Pilih tanggal awal dan akhir.")
+            return
+        rows = filter_riwayat(gabungan, period[0].isoformat(), period[1].isoformat(), query, sumber)
+    if not rows:
+        st.caption("Tidak ada catatan yang cocok dengan filter.")
+        return
+    with st.container(border=True):
+        st.subheader("Nama pangan dalam hasil pencarian")
+        graph = pd.DataFrame([{"Tanggal": r["Tanggal"], "Nama pangan tercatat": len(r["nama"])} for r in reversed(rows)])
+        st.bar_chart(graph, x="Tanggal", y="Nama pangan tercatat", color="#729DBB")
+        st.caption("Jumlah nama berbeda per tanggal dalam hasil filter; bukan porsi atau jumlah konsumsi.")
+        st.subheader("Nama yang muncul di beberapa tanggal")
+        st.dataframe(frekuensi_nama(rows), hide_index=True, width="stretch")
+    with st.container(border=True):
+        st.subheader("Riwayat sesuai filter")
+        st.dataframe(detail_riwayat(rows), hide_index=True, width="stretch")
+        st.caption("Komposisi gizi gabungan belum tersedia.")

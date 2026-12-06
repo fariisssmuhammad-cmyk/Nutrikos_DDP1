@@ -78,14 +78,14 @@ LABEL_NAVIGASI: dict[str, str] = {
     "Beranda": "🏠  Beranda Dapur",
     "Profil": "👤  Profil & Target Gizi",
     "Catatan Makanan": "🍱  Catatan Makanan",
-    "Penyeimbang Mingguan & 4S5S": "🥗  Penyeimbang 4S5S",
+    "Penyeimbang Mingguan & 4S5S": "🥗  Variasi Pangan Mingguan",
     "Analisis & Riwayat": "📊  Analisis & Riwayat",
 }
 
 SLUG_FOLDER: dict[str, tuple[str, str]] = {
     "Profil": ("profil", "📁 Folder 01 · Profil & Kalkulator Gizi"),
     "Catatan Makanan": ("catatan", "📁 Folder 02 · Catatan Makanan & 4S5S"),
-    "Penyeimbang Mingguan & 4S5S": ("mingguan", "📁 Folder 03 · Penyeimbang Mingguan & 4S5S"),
+    "Penyeimbang Mingguan & 4S5S": ("mingguan", "📁 Folder 03 · Variasi Pangan Mingguan"),
     "Analisis & Riwayat": ("analisis", "📁 Folder 04 · Analisis Visual & Riwayat"),
 }
 
@@ -388,7 +388,8 @@ def galeri_menu_interaktif(
                     st.rerun()
 
 
-def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: str) -> None:
+def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: str,
+                cakupan="tanpa_builder") -> None:
     """Menangani tambah, ubah porsi, hapus entri, dan pemantauan 4 Sehat 5 Sempurna harian."""
     st.header("Catatan makanan")
     st.caption(f"Tanggal catatan: {tanggal}")
@@ -505,17 +506,18 @@ def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: st
     with st.container(border=True, key="bento_mb_summary"):
         st.subheader("03. Ringkasan pangan")
         tampilkan_kelompok_pangan(kelompok)
-        st.caption("Ringkasan ini menunjukkan kelompok pangan yang tercatat, bukan penilaian kecukupan gizi.")
-        with st.expander("Informasi sistem lama (belum mencakup Meal Builder)"):
-            st.caption("Data Meal Builder belum masuk ke analisis lama. Hasilnya bukan gambaran seluruh asupan.")
-            if mingguan["mode_wajib_serat_besok"]:
-                st.warning(
-                    f"**Pengingat Penyeimbang Mingguan:** {mingguan['aturan_besok']}",
-                    icon=":material/tips_and_updates:",
-                )
+        st.caption("Kelompok berdasarkan catatan yang tersedia; bukan penilaian kecukupan gizi.")
+        if cakupan == "tanpa_builder":
+            with st.expander("Informasi sistem lama (belum mencakup Meal Builder)"):
+                st.caption("Data Meal Builder belum masuk ke analisis lama. Hasilnya bukan gambaran seluruh asupan.")
+                if mingguan["mode_wajib_serat_besok"]:
+                    st.warning(
+                        f"**Pengingat Penyeimbang Mingguan:** {mingguan['aturan_besok']}",
+                        icon=":material/tips_and_updates:",
+                    )
 
-            panel_status_4s5s(eval_4s5s)
-            ringkasan(entri, target, katalog)
+                panel_status_4s5s(eval_4s5s)
+                ringkasan(entri, target, katalog)
 
 
 def halaman_penyeimbang_mingguan(
@@ -852,20 +854,23 @@ def main() -> None:
     tanggal = st.sidebar.date_input("Tanggal catatan (WIB)", value=hari_ini, key="active_date").isoformat()
 
     from nutrikos.meal_builder_storage import baca_jurnal
-    from nutrikos.meal_builder_integration import gabungkan, baris_riwayat
+    from nutrikos.meal_builder_integration import (gabungkan, baris_riwayat, cakupan_jurnal, kelompok_periode, status_jurnal)
     try:
         jurnal_builder = baca_jurnal(DATA_DIR, account)
         catatan_gabungan = gabungkan(data["riwayat_log"], katalog, jurnal_builder)
         jurnal_tersedia = True
-    except (ValueError, OSError, KeyError) as exc:
+    except (KesalahanData, ValueError, OSError, KeyError) as exc:
         st.warning(f"Jurnal Meal Builder belum dapat dibaca: {exc}")
         jurnal_builder = []
         catatan_gabungan = gabungkan(data["riwayat_log"], katalog, [])
         jurnal_tersedia = False
 
+    cakupan_mingguan = cakupan_jurnal(jurnal_builder, jurnal_tersedia, tanggal, mingguan=True)
+    cakupan_semua = cakupan_jurnal(jurnal_builder, jurnal_tersedia)
+
     account_ui.header(DATA_DIR, account, data, tanggal, katalog, pindah_halaman)
     if jurnal_builder or not jurnal_tersedia:
-        st.sidebar.caption("Ringkasan model lama belum mencakup Meal Builder.")
+        st.sidebar.caption("Jurnal tanggal aktif: " + status_jurnal(catatan_gabungan, tanggal, jurnal_tersedia)["label_status"])
     else:
         render_sidebar_progres(data, tanggal)
     st.sidebar.caption(
@@ -909,25 +914,8 @@ def main() -> None:
 
     urutan_transisi = int(st.session_state.get("mascot_transition_seq", 0))
 
-    # Hitung status ekspresi dan pesan Si Ceplok
-    if data["profil"]:
-        entri_hari_ini = data["riwayat_log"].get(tanggal, [])
-        eval_hari_ini = evaluasi_4s5s_harian(entri_hari_ini, katalog)
-        eval_mingguan = analisis_mingguan(
-            data["riwayat_log"],
-            tanggal,
-            data["profil"]["target_harian"],
-            katalog,
-        )
-        info_ceplok = status_maskot_ceplok(
-            entri_hari_ini,
-            data["profil"]["target_harian"],
-            eval_hari_ini,
-            eval_mingguan,
-            jam_wib=waktu_wib.hour,
-        )
-    else:
-        info_ceplok = info_maskot_awal(waktu_wib.hour)
+    # Status jurnal konsisten untuk seluruh metode pencatatan.
+    info_ceplok = status_jurnal(catatan_gabungan, tanggal, jurnal_tersedia)
 
     if halaman == "Beranda":
         halaman_beranda(data, katalog, tanggal, info_ceplok, transisi_maskot, urutan_transisi,
@@ -953,35 +941,18 @@ def main() -> None:
                 if halaman == "Profil":
                     halaman_profil(data)
                     sanctuary.profile_photo_form(DATA_DIR, account)
-                    sanctuary.profile_statistics(DATA_DIR, account, data, katalog)
-                elif not data["profil"]:
+                    sanctuary.profile_journal_statistics(DATA_DIR, account, catatan_gabungan, jurnal_tersedia)
+                elif halaman == "Catatan Makanan" and not data["profil"]:
                     st.info(
                         "Buat profil terlebih dahulu di Folder Profil, atau tekan 'Coba profil contoh' di sidebar kiri.",
                         icon=":material/person_add:",
                     )
                 elif halaman == "Catatan Makanan":
-                    halaman_log(data, katalog, tanggal)
+                    halaman_log(data, katalog, tanggal, cakupan_mingguan)
                 elif halaman == "Penyeimbang Mingguan & 4S5S":
-                    with st.container(border=True):
-                        st.subheader("Jurnal pangan 7 hari · gabungan")
-                        st.caption("Menu lama dan Meal Builder. Daftar ini bukan penilaian kecukupan gizi.")
-                        baris = baris_riwayat(catatan_gabungan, tanggal)
-                        if baris:
-                            st.dataframe(baris, hide_index=True, width="stretch")
-                        else:
-                            st.caption("Belum ada catatan dalam rentang ini.")
-                        st.caption("Evaluasi model lama di bawah hanya membaca katalog/menu manual; tidak mencakup seluruh catatan.")
-                    halaman_penyeimbang_mingguan(data, katalog, tanggal)
+                    sanctuary.render_weekly_journal(catatan_gabungan, tanggal, jurnal_tersedia)
                 else:
-                    with st.container(border=True):
-                        st.subheader("Riwayat pangan · gabungan")
-                        st.caption("Termasuk Meal Builder. Grafik model lama di bawah belum mencakup jurnal ini.")
-                        baris = baris_riwayat(catatan_gabungan)
-                        if baris:
-                            st.dataframe(baris, hide_index=True, width="stretch")
-                        else:
-                            st.caption("Belum ada catatan pangan.")
-                    halaman_analisis(data, tanggal, katalog)
+                    sanctuary.render_history_journal(catatan_gabungan, tanggal, jurnal_tersedia)
                 if halaman == "Catatan Makanan":
                     sanctuary.photo_form(DATA_DIR, account, data, tanggal)
                 elif halaman == "Analisis & Riwayat":
@@ -989,12 +960,7 @@ def main() -> None:
 
         # Pada halaman folder, Si Ceplok melayang di pojok kanan bawah (76px)
         tampilkan_maskot_ceplok(
-            sanctuary.home_mascot_info(
-                info_ceplok, tanggal, data["riwayat_log"].get(tanggal, []),
-                total_asupan(data["riwayat_log"].get(tanggal, []))["kalori_kkal"],
-                data["profil"].get("target_harian", {}).get("target_kalori"),
-                evaluasi_4s5s_harian(data["riwayat_log"].get(tanggal, []), katalog)["jumlah_terpenuhi"],
-            ),
+            info_ceplok,
             mode="corner",
             transisi=transisi_maskot,
             urutan_transisi=urutan_transisi,
