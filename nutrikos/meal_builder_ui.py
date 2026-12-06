@@ -31,9 +31,10 @@ def susun_riwayat(entri, katalog, catatan, tanggal):
     """Buat daftar untuk tampilan saja; tidak menulis atau mengubah data asal."""
     hasil = []
     katalog_map = peta_katalog(katalog)
-    for item in entri:
+    for index, item in enumerate(entri):
         hasil.append({
-            "asal": "Katalog / manual",
+            "index_lama": index,
+            "asal": "Manual" if item.get("id_makanan", "").startswith("MANUAL-") else "Katalog",
             "waktu": "Waktu makan tidak dicatat",
             "id_jurnal": None,
             "komponen": [{
@@ -170,7 +171,7 @@ def tampilkan_meal_builder(tanggal):
             st.caption("Catatan muncul pada riwayat gabungan di bawah. Takaran bersifat opsional.")
 
 
-def tampilkan_catatan_gabungan(entri, katalog, tanggal):
+def tampilkan_catatan_gabungan(entri, katalog, tanggal, hapus_entri_lama=None):
     """Satu daftar tampilan dari dua penyimpanan; tidak menggabungkan angka gizi."""
     akun = st.session_state.get("account")
     if not akun or not akun.get("id"):
@@ -218,8 +219,19 @@ def tampilkan_catatan_gabungan(entri, katalog, tanggal):
                     st.button("Hapus", key=prefix + r["id_jurnal"],
                               help="Hapus catatan Meal Builder ini",
                               on_click=hapus_jurnal, args=(r["id_jurnal"],))
+            elif hapus_entri_lama is not None:
+                index = r["index_lama"]
+                info, aksi = st.columns([5, 1], vertical_alignment="center")
+                with info:
+                    st.html(teks)
+                with aksi:
+                    st.button("Hapus", key=prefix + f"legacy_{index}",
+                              help="Hapus catatan ini; simpan perubahan melalui sidebar.",
+                              on_click=hapus_entri_lama, args=(index, entri[index]))
             else:
                 st.html(teks)
+    if entri and hapus_entri_lama is not None:
+        st.caption("Perubahan katalog/manual disimpan permanen lewat Simpan semua perubahan di sidebar.")
     st.caption("Daftar ini menggabungkan catatan menu lama dan Meal Builder untuk tanggal terpilih. "
                "Analisis gizi lama belum mencakup jurnal Meal Builder; tidak menggambarkan seluruh asupan.")
     return kelompok

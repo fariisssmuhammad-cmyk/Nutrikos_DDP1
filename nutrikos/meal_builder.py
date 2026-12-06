@@ -16,16 +16,46 @@ def muat_katalog_bahan():
 
 
 def cari_bahan(query):
-    """Cari awalan kata dalam nama/alias, bukan potongan di tengah kata."""
+    """Cari awalan kata; utamakan kecocokan nama di awal, lalu alias."""
     import re
 
-    kata_query = re.findall(r"\w+", query.casefold())
+    def token(teks):
+        return re.findall(r"\w+", teks.casefold())
+
+    kata_query = token(query)
     if not kata_query:
         return []
+
+    def cocok(kata):
+        return all(any(k.startswith(q) for k in kata) for q in kata_query)
+
+    def awal(kata):
+        return len(kata) >= len(kata_query) and all(
+            k.startswith(q) for k, q in zip(kata, kata_query)
+        )
+
     hasil = []
     for bahan in muat_katalog_bahan():
-        teks = [bahan["nama"], *bahan.get("alias", [])]
-        kata_bahan = [kata for t in teks for kata in re.findall(r"\w+", t.casefold())]
-        if all(any(kata.startswith(q) for kata in kata_bahan) for q in kata_query):
-            hasil.append(bahan)
-    return hasil
+        nama = token(bahan["nama"])
+        alias = [token(a) for a in bahan.get("alias", [])]
+        semua = nama + [k for a in alias for k in a]
+        if not cocok(semua):
+            continue
+        if nama == kata_query:
+            prioritas = 0
+        elif awal(nama):
+            prioritas = 1
+        elif any(a == kata_query for a in alias):
+            prioritas = 2
+        elif any(awal(a) for a in alias):
+            prioritas = 3
+        elif cocok(nama):
+            prioritas = 4
+        elif any(cocok(a) for a in alias):
+            prioritas = 5
+        else:
+            prioritas = 6
+        hasil.append((prioritas, bahan))
+    # Sort stabil: urutan katalog dipertahankan bila relevansinya sama.
+    hasil.sort(key=lambda pasangan: pasangan[0])
+    return [bahan for _, bahan in hasil]

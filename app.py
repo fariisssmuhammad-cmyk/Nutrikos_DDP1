@@ -468,7 +468,15 @@ def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: st
 
     with st.container(border=True, key="bento_mb_history"):
         st.subheader("02. Riwayat hari ini")
-        kelompok = tampilkan_catatan_gabungan(entri, katalog, tanggal)
+        def hapus_entri_lama(index, item):
+            # Callback berjalan sebelum rerun penuh; hanya hapus baris yang dipilih.
+            if 0 <= index < len(entri) and entri[index] is item:
+                entri.pop(index)
+                tandai_perubahan()
+
+        kelompok = tampilkan_catatan_gabungan(
+            entri, katalog, tanggal, hapus_entri_lama=hapus_entri_lama,
+        )
         if entri:
             with st.expander("Kelola catatan template atau manual"):
                 st.caption("Kelola catatan template atau manual.")
