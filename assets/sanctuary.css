@@ -8,6 +8,10 @@
  background-attachment:fixed;
  background-repeat:no-repeat;
 }
+/* Sembunyikan chrome Streamlit; tombol buka/tutup sidebar tetap tersedia. */
+header[data-testid="stHeader"] {height:0;background:transparent;}
+[data-testid="stToolbar"], [data-testid="stDecoration"] {display:none;}
+[data-testid="stSidebarCollapsedControl"] {z-index:1000;}
 /* Dua bidang partikel dekoratif di atas gambar, di belakang seluruh konten.
    Tidak menambah elemen layout dan tidak menangkap klik atau fokus. */
 .stApp::before,.stApp::after {
