@@ -1,0 +1,44 @@
+[
+    {
+        "id": "BHN-001",
+        "nama": "Nasi putih",
+        "kategori": "Makanan pokok",
+        "alias": ["nasi", "rice"]
+    },
+    {
+        "id": "BHN-002",
+        "nama": "Dada ayam",
+        "kategori": "Lauk hewani",
+        "alias": ["ayam", "chicken breast"]
+    },
+    {
+        "id": "BHN-003",
+        "nama": "Tempe",
+        "kategori": "Lauk nabati",
+        "alias": ["tempeh"]
+    },
+    {
+        "id": "BHN-004",
+        "nama": "Pisang",
+        "kategori": "Buah-buahan",
+        "alias": ["banana", "pisng"]
+    },
+    {
+        "id": "BHN-005",
+        "nama": "Tahu",
+        "kategori": "Lauk nabati",
+        "alias": ["tofu", "tau"]
+    },
+    {
+        "id": "BHN-006",
+        "nama": "Alpukat",
+        "kategori": "Buah-buahan",
+        "alias": ["avocado", "Pukat"]
+    },
+    {
+        "id": "BHN-007",
+        "nama": "Susu almond",
+        "kategori": "Minuman",
+        "alias": ["almond milk", "Almond"]
+    }
+]
