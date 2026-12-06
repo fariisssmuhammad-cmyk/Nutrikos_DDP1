@@ -1,5 +1,23 @@
 # NutriKos
 
+## Deploy ke Streamlit Community Cloud
+
+Repositori ini memakai `app.py` sebagai entrypoint, `requirements.txt` untuk dependensi Python, dan `.streamlit/config.toml` untuk tema. `assets/cozy_kitchen_bg.jpg`, CSS, dan katalog makanan sudah disertakan di Git. Tidak diperlukan `packages.txt` atau secrets untuk menjalankan demo.
+
+1. Push seluruh perubahan kode dan aset ke repositori GitHub. Pastikan `data/users.json`, `data/active_sessions.json`, `data/accounts/`, `data/avatars/`, dan `data/meal_photos/` **tidak** ikut di-commit.
+2. Di [Streamlit Community Cloud](https://share.streamlit.io/), pilih **Create app** lalu tentukan repositori, branch, dan file utama `app.py`.
+3. Buka **Advanced settings** dan pilih Python **3.14** agar sesuai dengan lingkungan proyek yang diuji. Versi pustaka dipasang dari `requirements.txt`; aplikasi tidak memerlukan secrets untuk mode demo.
+4. Deploy, lalu buka URL `*.streamlit.app` yang diberikan. Pilih **Masuk Cepat (Akun Demo: NUTLOR)** untuk memeriksa Beranda, kalender, galeri, dan grafik. Jika build gagal, lihat **Manage app → Logs**.
+
+**Batas penting penyimpanan:** akun, password hash, token login, catatan, dan foto saat ini ditulis ke berkas lokal instance. Streamlit Community Cloud tidak menjamin berkas yang dibuat saat aplikasi berjalan tetap ada setelah reboot, redeploy, atau perpindahan instance. Karena itu deployment ini cocok untuk **demo sementara**, bukan penyimpanan akun atau jurnal pribadi jangka panjang. Akun demo juga dapat dibuka dan diubah oleh siapa pun yang memiliki akses ke aplikasi. Untuk penggunaan publik dengan data yang harus bertahan, pindahkan akun/sesi/jurnal ke database dan foto ke object storage sebelum mengundang pengguna menyimpan data pribadi. Jangan membagikan URL yang memuat parameter `session`.
+
+Uji lokal sebelum push dari folder proyek:
+
+```powershell
+.\venv\Scripts\python.exe -m unittest
+.\venv\Scripts\python.exe -m streamlit run app.py
+```
+
 **Web Interaktif Perencana Kalori, 4 Sehat 5 Sempurna, & Penyeimbang Gizi Mingguan Anak Kos**  
 Proyek Akhir Dasar-Dasar Pemrograman 1 (DDP 1) — Fakultas Ilmu Komputer Universitas Indonesia.
 

@@ -3,6 +3,33 @@
 from typing import Any
 
 import streamlit as st
+from pathlib import Path
+import re
+
+CONTEXT_MOOD_VERSION = 1
+CONTEXT_MOODS = {"kepedasan", "kekenyangan", "kafein", "haus", "sehat_komplit"}
+
+
+def contextual_mascot_info(info, meals, glasses, calories=0, target=None, pillars=0):
+    """Ekspresi karakter dari catatan; tidak mengubah perhitungan atau menilai tubuh."""
+    names = " ".join(str(item.get("nama_makanan", "")) if isinstance(item, dict) else str(item)
+                     for item in meals).casefold()
+    words = set(re.findall(r"[^\W\d_]+", names))
+    mood = None
+    if words.intersection({"geprek", "sambal", "seblak", "pedas", "balado", "mercon", "rica", "cabe", "cabai"}):
+        mood, label, message = "kepedasan", "Wah, menu pedas!", "Huu… menu pedas terdeteksi! Nikmati perlahan dan ambil jeda kalau terasa kurang nyaman."
+    elif target and target > 0 and calories > target * 1.15:
+        mood, label, message = "kekenyangan", "Si Ceplok Mengantuk", "Si Ceplok sedang mengantuk. Dengarkan kenyamanan tubuhmu; catatan angka tidak menentukan rasa kenyang."
+    elif words.intersection({"kopi", "coffee", "americano", "latte", "espresso", "matcha"}):
+        mood, label, message = "kafein", "Teman Nugas", "Ada kopi atau matcha di catatanmu. Sempatkan istirahat di sela tugas; kafein bukan pengganti tidur."
+    elif meals and glasses <= 2:
+        mood, label, message = "haus", "Jeda Minum", "Sudah sempat minum? Sediakan air di dekatmu dan catat jika ada yang belum masuk jurnal."
+    elif pillars == 5:
+        mood, label, message = "sehat_komplit", "Ragam Menu Tercatat", "Lima pilar sudah tercatat. Senangnya melihat cerita menu yang beragam!"
+    result = dict(info)
+    if mood:
+        result.update(state=mood, label_status=label, pesan_utama=message, daftar_tips=[message])
+    return result
 
 PALET_PIXEL: dict[str, str] = {
     "O": "#3E2723",  # Outline, mata, dan mulut (cokelat tua hangat)
@@ -241,10 +268,17 @@ def validasi_sprite_ceplok() -> None:
 
 def render_svg_ceplok(nama_sprite: str = "idle", ukuran_px: int = 128) -> str:
     """Mengubah matriks 32x32 menjadi Inline SVG tajam dengan shape-rendering='crispEdges'."""
-    if nama_sprite not in SPRITE_CEPLOK:
+    contextual = nama_sprite in CONTEXT_MOODS
+    if nama_sprite not in SPRITE_CEPLOK and not contextual:
         raise ValueError(f"Sprite maskot tidak ditemukan: {nama_sprite}.")
-    grid = SPRITE_CEPLOK[nama_sprite]
+    grid = SPRITE_CEPLOK["idle" if contextual else nama_sprite]
+    grid = [list(row) for row in grid]
+    if contextual:
+        for y in range(14, 19):
+            for x in range(10, 22):
+                grid[y][x] = "Y"
     elemen_rect: list[str] = []
+    eyes = []
     for y, baris in enumerate(grid):
         x = 0
         while x < 32:
@@ -256,9 +290,29 @@ def render_svg_ceplok(nama_sprite: str = "idle", ukuran_px: int = 128) -> str:
             while x + lebar < 32 and baris[x + lebar] == kode:
                 lebar += 1
             warna = PALET_PIXEL[kode]
-            elemen_rect.append(f'<rect x="{x}" y="{y}" width="{lebar}" height="1" fill="{warna}"/>')
+            if contextual and kode in {"Y", "D"} and nama_sprite == "kepedasan":
+                warna = "#F4A261" if kode == "Y" else "#E76F51"
+            output = eyes if not contextual and kode in {"O", "L"} and 11 <= x <= 20 and 14 <= y <= 16 else elemen_rect
+            output.append(f'<rect x="{x}" y="{y}" width="{lebar}" height="1" fill="{warna}"/>')
             x += lebar
-    isi = "".join(elemen_rect)
+    decoration = ""
+    if contextual:
+        sleepy = nama_sprite in {"kekenyangan", "haus"}
+        eyes.append(f'<path d="M12 15h2v{1 if sleepy else 3}h-2z M18 15h2v{1 if sleepy else 3}h-2z" fill="#3E2723"/>')
+        if not sleepy:
+            eyes.append('<path d="M12 15h1v1h-1z M18 15h1v1h-1z" fill="#FFFDF7"/>')
+        elemen_rect.append('<path d="M15 18h3v2h-3z" fill="#3E2723"/>' if nama_sprite == "kepedasan" else '<path d="M15 18h3v1h-3z" fill="#3E2723"/>')
+        if nama_sprite in {"kepedasan", "haus"}:
+            decoration = '<path class="ceplok-effect" d="M24 8h1v2h1v3h-3v-3h1z" fill="#7DD3FC"/>'
+        elif nama_sprite == "kekenyangan":
+            elemen_rect.append('<path d="M10 17h3v2h-3z M20 17h3v2h-3z" fill="#F4A261"/>')
+            decoration = '<path class="ceplok-effect" d="M24 9h3v1h-1v1h-1v1h2v1h-3v-1h1v-1h1v-1h-2z M27 3h4v1h-1v1h-1v1h-1v1h3v1h-4V6h1V5h1V4h-2z" fill="#264653"/>'
+        elif nama_sprite == "kafein":
+            decoration = '<path class="ceplok-effect" d="M26 5h3l-2 3h2l-5 6 1-4h-2z" fill="#E9C46A"/>'
+        else:
+            decoration = '<path class="ceplok-effect" d="M5 8h1v2h2v1H6v2H5v-2H3v-1h2z M26 14h1v2h2v1h-2v2h-1v-2h-2v-1h2z" fill="#E9C46A"/>'
+    steam = '<g class="ceplok-steam-pixel" fill="none" stroke="#FCFBF7" stroke-width=".7"><path d="M12 7V5h1V3"/><path class="steam-second" d="M19 7V5h1V3"/></g>'
+    isi = "".join(elemen_rect) + '<g class="ceplok-eyes">' + "".join(eyes) + '</g>' + decoration + steam
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" '
         f'width="{ukuran_px}" height="{ukuran_px}" shape-rendering="crispEdges" '
@@ -269,7 +323,7 @@ def render_svg_ceplok(nama_sprite: str = "idle", ukuran_px: int = 128) -> str:
 
 def semua_svg_ceplok(ukuran_px: int = 128) -> dict[str, str]:
     """Menghasilkan kamus seluruh frame SVG maskot untuk disuplai ke komponen interaktif."""
-    return {nama: render_svg_ceplok(nama, ukuran_px=ukuran_px) for nama in SPRITE_CEPLOK}
+    return {nama: render_svg_ceplok(nama, ukuran_px=ukuran_px) for nama in (*SPRITE_CEPLOK, *sorted(CONTEXT_MOODS))}
 
 
 _HTML_MASKOT = """
@@ -786,12 +840,6 @@ export default function(component) {
       tipIndex: 0,
       lastSignature: "",
       lastTransitionSeq: -1,
-      blinkTimer: null,
-      blinkResetTimer: null,
-      waveTimer: null,
-      waveToggle: false,
-      jumpTimer: null,
-      glideTimer: null,
     };
     instanceMap.set(parentElement, ctx);
   }
@@ -830,6 +878,9 @@ export default function(component) {
     msg.classList.remove("fade-soft");
     void msg.offsetWidth;
     msg.classList.add("fade-soft");
+    spriteWrap.classList.remove("greeting");
+    void spriteWrap.offsetWidth;
+    if (data && data.poke) spriteWrap.classList.add("greeting");
   }
 
   const renderSpriteFrame = (frameName) => {
@@ -846,27 +897,7 @@ export default function(component) {
     }
   };
 
-  if (ctx.blinkTimer) clearInterval(ctx.blinkTimer);
-  if (ctx.blinkResetTimer) clearTimeout(ctx.blinkResetTimer);
-  if (ctx.waveTimer) clearInterval(ctx.waveTimer);
-
   renderSpriteFrame(state);
-
-  if (state === "idle") {
-    ctx.blinkTimer = setInterval(() => {
-      renderSpriteFrame("idle_blink");
-      ctx.blinkResetTimer = setTimeout(() => {
-        if (host.getAttribute("data-state") === "idle") {
-          renderSpriteFrame("idle");
-        }
-      }, 180);
-    }, 3000);
-  } else if (state === "happy") {
-    ctx.waveTimer = setInterval(() => {
-      ctx.waveToggle = !ctx.waveToggle;
-      renderSpriteFrame(ctx.waveToggle ? "happy_wave" : "happy");
-    }, 450);
-  }
 
   const syncVisibility = () => {
     const hiddenNow = mode === "corner" && ctx.minimized;
@@ -912,14 +943,15 @@ export default function(component) {
     setStateValue("minimized", false);
   };
 
+  spriteWrap.onanimationend = (event) => {
+    if (event.animationName === "ceplokPoke") {
+      spriteWrap.classList.remove("jumping", "greeting");
+    }
+  };
   avatarBtn.onclick = () => {
     spriteWrap.classList.remove("jumping");
     void spriteWrap.offsetWidth;
     spriteWrap.classList.add("jumping");
-    if (ctx.jumpTimer) clearTimeout(ctx.jumpTimer);
-    ctx.jumpTimer = setTimeout(() => {
-      spriteWrap.classList.remove("jumping");
-    }, 400);
 
     if (tips.length > 1) {
       let kandidat = Math.floor(Math.random() * tips.length);
@@ -933,7 +965,7 @@ export default function(component) {
     }
 
     bubble.classList.add("pop");
-    setTimeout(() => bubble.classList.remove("pop"), 180);
+    bubble.onanimationend = () => bubble.classList.remove("pop");
   };
 
   return () => {
@@ -941,14 +973,12 @@ export default function(component) {
     window.removeEventListener('resize', rememberPosition);
     window.removeEventListener('scroll', rememberPosition, true);
     if (motion) motion.cancel();
-    if (ctx.blinkTimer) clearInterval(ctx.blinkTimer);
-    if (ctx.blinkResetTimer) clearTimeout(ctx.blinkResetTimer);
-    if (ctx.waveTimer) clearInterval(ctx.waveTimer);
-    if (ctx.jumpTimer) clearTimeout(ctx.jumpTimer);
-    if (ctx.glideTimer) clearTimeout(ctx.glideTimer);
   };
 }
 """
+
+# Komponen memakai shadow DOM: muat aturan animasi yang sama dari stylesheet aplikasi.
+_CSS_MASKOT += (Path(__file__).resolve().parents[1] / "assets" / "sanctuary.css").read_text(encoding="utf-8").split("/* CEPLOK_CONTEXT_MOTION */", 1)[1]
 
 validasi_sprite_ceplok()
 _HERO_SPRITE_CACHE = semua_svg_ceplok(ukuran_px=245)
@@ -979,6 +1009,7 @@ def tampilkan_maskot_ceplok(
         key=key,
         data={
             "mode": mode,
+            "poke": bool(info_maskot.get("poke")),
             "transition": transisi,
             "transition_seq": urutan_transisi,
             "state": info_maskot["state"],

@@ -13,7 +13,13 @@ import streamlit as st
 from nutrikos import accounts
 from nutrikos.balance import analisis_mingguan, evaluasi_4s5s_harian, komponen_entri, peta_katalog, rentang_mingguan, tag_pola_entri
 from nutrikos.core import evaluasi_kalori, total_asupan
-from nutrikos.mascot import tampilkan_maskot_ceplok
+from importlib import import_module, reload
+
+_mascot = import_module("nutrikos.mascot")
+if getattr(_mascot, "CONTEXT_MOOD_VERSION", None) != 1:
+    _mascot = reload(_mascot)
+tampilkan_maskot_ceplok = _mascot.tampilkan_maskot_ceplok
+contextual_mascot_info = _mascot.contextual_mascot_info
 
 COLORS = {"sehat": "#2A9D8F", "seimbang": "#E9C46A", "kurang": "#E76F51", "kosong": "#DCE2E0"}
 LABELS = {"sehat": "Sehat", "seimbang": "Terlalu manis / kurang seimbang",
@@ -21,7 +27,7 @@ LABELS = {"sehat": "Sehat", "seimbang": "Terlalu manis / kurang seimbang",
 MONTHS = ("", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus",
           "September", "Oktober", "November", "Desember")
 
-JOURNAL_GUIDE_VERSION = 4
+JOURNAL_GUIDE_VERSION = 7
 
 
 def toggle_nutrition_guide(slug):
@@ -187,7 +193,7 @@ def profile_photo_form(root, account):
         upload = st.file_uploader("Unggah atau ganti foto profil", type=["png", "jpg", "jpeg", "webp"],
                                   max_upload_size=8, key="profile_avatar_upload")
         save = st.form_submit_button("Simpan Foto Profil")
-        remove = st.form_submit_button("??? Hapus Foto Profil", disabled=not account.get("avatar_path", account.get("avatar")))
+        remove = st.form_submit_button("🗑️ Hapus Foto Profil", disabled=not account.get("avatar_path", account.get("avatar")))
     if save or remove:
         try:
             if save and upload is None:
@@ -202,7 +208,8 @@ def profile_photo_form(root, account):
 
 
 def maps_url(location):
-    parsed = urlsplit(location)
+    cleaned = (location or "").strip()
+    parsed = urlsplit(cleaned)
     host = (parsed.hostname or "").lower()
     if parsed.scheme in {"https", "http"} and not parsed.username and (
         host in {"maps.app.goo.gl", "maps.google.com", "maps.google.co.id"}
@@ -210,41 +217,115 @@ def maps_url(location):
             and (parsed.path == "/maps" or parsed.path.startswith("/maps/")))
         or (host == "goo.gl" and parsed.path.startswith("/maps/"))
     ):
-        return location
-    return "https://www.google.com/maps/search/?" + urlencode({"api": 1, "query": location})
+        return cleaned
+    return "https://www.google.com/maps/search/?" + urlencode({"api": 1, "query": cleaned})
 
 
-def location_card(item, root, account):
-    st.html('<div class="eyebrow">04 · Jejak kuliner</div><div class="card-title">Lokasi tempat makan</div>')
-    st.html('''<div class="cozy-map"><span>Peta Kuliner</span>
-      <svg viewBox="0 0 360 140" role="img" aria-label="Ilustrasi peta kuliner, bukan peta lokasi sebenarnya">
-      <rect width="360" height="140" fill="#EAE6DA"/>
-      <path d="M0 30 Q100 90 180 25 T360 60 V0 H0Z" fill="#DCE7DC"/>
-      <path d="M280 0 Q220 60 300 140" fill="none" stroke="#2A9D8F" stroke-width="26" opacity=".4"/>
-      <path d="M0 90L360 50M90 0L130 140M180 0L210 140" stroke="#FCFBF7" stroke-width="13"/>
-      <g fill="#8AB17D"><circle cx="35" cy="30" r="13"/><circle cx="320" cy="105" r="15"/><circle cx="60" cy="120" r="10"/></g>
-      <g fill="#E9C46A"><rect x="140" y="22" width="25" height="20" rx="4"/><rect x="145" y="105" width="32" height="22" rx="4"/></g>
-      <path d="M180 97S158 73 158 59a22 22 0 1 1 44 0c0 14-22 38-22 38" fill="#E76F51"/>
-      <circle cx="180" cy="59" r="8" fill="#FCFBF7"/></svg></div>''')
-    location = (item or {}).get("location", "")
+_COZY_MINIMAP_SVG = (
+    '<svg width="100%" height="100%" viewBox="0 0 320 122" preserveAspectRatio="xMidYMid slice" '
+    'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi peta kuliner cozy">'
+    '<rect width="320" height="122" fill="#E3E8DF"/>'
+    '<rect x="8" y="8" width="96" height="44" rx="10" fill="#DCE3D6"/>'
+    '<rect x="120" y="6" width="108" height="42" rx="10" fill="#DCE3D6"/>'
+    '<rect x="12" y="68" width="90" height="46" rx="10" fill="#DCE3D6"/>'
+    '<rect x="214" y="68" width="96" height="46" rx="10" fill="#DCE3D6"/>'
+    '<path d="M246 -8 C226 30 272 62 238 130" fill="none" stroke="#D3E3E4" stroke-width="22" stroke-linecap="round"/>'
+    '<path d="M-8 98 Q62 80 132 128" fill="none" stroke="#D3E3E4" stroke-width="13" stroke-linecap="round"/>'
+    '<path d="M-6 59 Q110 53 326 61" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>'
+    '<path d="M110 -6 L122 128" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>'
+    '<path d="M204 -6 L192 128" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>'
+    '<path d="M28 59 Q96 56 160 63 T288 58" fill="none" stroke="#D4BE6A" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>'
+    '<circle cx="28" cy="59" r="3.5" fill="#D4BE6A"/>'
+    '<circle cx="32" cy="26" r="8.5" fill="#A5B899"/>'
+    '<circle cx="48" cy="33" r="6" fill="#9BB4B2"/>'
+    '<circle cx="74" cy="92" r="7.5" fill="#A5B899"/>'
+    '<circle cx="278" cy="26" r="9" fill="#9BB4B2"/>'
+    '<circle cx="292" cy="35" r="6" fill="#A5B899"/>'
+    '<circle cx="268" cy="92" r="8" fill="#A5B899"/>'
+    '<circle cx="284" cy="98" r="5.5" fill="#9BB4B2"/>'
+    '<ellipse cx="160" cy="79" rx="13" ry="5" fill="#264653" opacity="0.16"/>'
+    '<circle cx="160" cy="79" r="6" fill="#BA6C56" opacity="0.22"/>'
+    '<path d="M160 78 C155 70 144 58 144 47 A16 16 0 1 1 176 47 C176 58 165 70 160 78 Z" fill="#BA6C56" stroke="#FAF8F3" stroke-width="2"/>'
+    '<circle cx="160" cy="47" r="5.8" fill="#FFFFFF"/>'
+    '</svg>'
+)
+
+
+def _resolve_location_source(item, root, account):
+    direct = (item or {}).get("location", "").strip()
+    if direct:
+        return item, direct
+    for entry in reversed(accounts.journal(root, account)):
+        candidate = entry.get("location", "").strip()
+        if candidate:
+            return entry, candidate
+    return None, ""
+
+
+def location_card(item, root, account, navigate=None):
+    st.markdown(
+        '<div class="eyebrow">04 · JEJAK KULINER —</div><div class="card-title">📍 Lokasi tempat makan</div>',
+        unsafe_allow_html=True,
+    )
+    source_item, location = _resolve_location_source(item, root, account)
+    pill_style = (
+        "width:100%;box-sizing:border-box;border-radius:999px;border:1.5px solid #C8D6CF;"
+        "background:#FAF8F3;color:#264653;font-weight:700;padding:9px 14px;display:flex;"
+        "align-items:center;justify-content:center;gap:6px;text-decoration:none;"
+    )
     if location:
+        food_title = escape((source_item or {}).get("nama_makanan", "Cerita makan"))
+        info_html = (
+            f'<div class="cozy-minimap-title" style="font-weight:700;color:#264653;">📍 {escape(location)}</div>'
+            f'<div class="cozy-minimap-sub" style="margin-top:4px;font-size:0.78rem;color:#52666A;">Tercatat pada momen: {food_title}</div>'
+        )
         url = maps_url(location)
-        st.html(f'<div class="meal-location">📍 {escape(location)}</div>'
-                f'<a class="maps-link" href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">🗺️ Lihat di Google Maps</a>')
+        cta_html = (
+            f'<a class="cozy-maps-pill" style="{pill_style}" href="{escape(url, quote=True)}" '
+            f'target="_blank" rel="noopener noreferrer">🗺️ Lihat di Google Maps</a>'
+        )
     else:
-        st.caption("Di mana kamu menikmati menu ini? Tambahkan tempat untuk melengkapi ceritamu.")
+        info_html = (
+            '<div class="cozy-minimap-title" style="font-weight:700;color:#264653;">Belum ada lokasi tempat makan.</div>'
+            '<div class="cozy-minimap-sub" style="margin-top:4px;font-size:0.78rem;color:#52666A;">'
+            'Tambahkan nama warung, kantin, atau kafe saat menyimpan cerita makan.</div>'
+        )
+        cta_html = (
+            f'<span class="cozy-maps-pill cozy-maps-pill-disabled" style="{pill_style}opacity:0.68;" '
+            f'aria-disabled="true">🗺️ Lihat di Google Maps</span>'
+        )
+    card_html = (
+        '<div class="cozy-minimap-card" style="border-radius:16px;border:1px solid #DFDCD2;overflow:hidden;background:#F8F6F0;margin:8px 0 12px;">'
+        f'<div class="cozy-minimap-canvas" style="height:122px;position:relative;background:#E3E8DF;overflow:hidden;">{_COZY_MINIMAP_SVG}'
+        '<span class="cozy-minimap-badge" style="position:absolute;top:10px;right:10px;background:#FAF8F3;border-radius:999px;'
+        'padding:4px 10px;font-weight:700;font-size:0.75rem;color:#264653;box-shadow:0 2px 6px rgba(0,0,0,0.06);">🧭 Peta Kuliner</span></div>'
+        f'<div class="cozy-minimap-info" style="padding:12px 14px;background:#F8F6F0;">{info_html}</div>'
+        '</div>'
+        f'{cta_html}'
+    )
+    st.markdown(card_html, unsafe_allow_html=True)
     if not item:
-        st.caption("Simpan foto cerita makan terlebih dahulu untuk menautkan lokasi.")
+        if navigate is not None:
+            st.button("+ Isi / Ubah Lokasi", key="location_open_empty", width="stretch",
+                      on_click=navigate, args=("Catatan Makanan",))
+        else:
+            st.caption("Simpan foto cerita makan terlebih dahulu untuk menautkan lokasi.")
         return
     photo_id = item["id"]
     edit_key = f"location_edit_{photo_id}"
-    if st.button("✏️ Ubah Lokasi" if location else "+ Tambah Lokasi Tempat Makan", key=f"location_open_{photo_id}"):
-        st.session_state[edit_key] = True
+    current_item_loc = item.get("location", "").strip()
+    if st.button("+ Isi / Ubah Lokasi", key=f"location_open_{photo_id}", width="stretch"):
+        st.session_state[edit_key] = not st.session_state.get(edit_key, False)
     if st.session_state.get(edit_key):
         with st.form(f"location_form_{photo_id}"):
-            value = st.text_input("Nama tempat, alamat, atau link Google Maps", value=location,
-                                  max_chars=300, key=f"location_value_{photo_id}")
-            save = st.form_submit_button("Simpan Lokasi")
+            value = st.text_input(
+                f"Lokasi / Nama Tempat Makan ({item.get('nama_makanan', 'momen aktif')})",
+                value=current_item_loc,
+                placeholder="Contoh: Kantin Fasilkom UI, Depok",
+                max_chars=300,
+                key=f"location_value_{photo_id}",
+            )
+            save = st.form_submit_button("Simpan Lokasi", type="primary", width="stretch")
         if save:
             try:
                 accounts.update_photo_location(root, account, photo_id, value)
@@ -327,7 +408,8 @@ def photo_card(root: Path, account: dict, item: dict):
     else:
         st.caption("Berkas foto tidak ditemukan; cerita tetap tersimpan.")
     st.html(f'<div class="journal-caption"><strong>{escape(item["nama_makanan"])}</strong><br>{escape(item["caption"])}</div>')
-    st.caption(item["tanggal"])
+    loc = item.get("location", "").strip()
+    st.caption(f"{item['tanggal']} · 📍 {loc}" if loc else item["tanggal"])
 
 
 def photo_form(root, account, data, day):
@@ -340,8 +422,8 @@ def photo_form(root, account, data, day):
                                 placeholder="Pilih atau ketik nama makanan", key="photo_food")
             caption = st.text_area("Caption", max_chars=1000,
                                    placeholder="Makanan ini enak banget, rasanya manis aku sukaa!!")
-            location = st.text_input("Lokasi / Nama Tempat Makan", max_chars=300,
-                                     placeholder="Kantin Fasilkom UI, Depok", key="photo_location")
+            location = st.text_input("Lokasi / Nama Tempat Makan (opsional)", max_chars=300,
+                                     placeholder="Contoh: Kantin Fasilkom UI, Depok", key="photo_location")
             submit = st.form_submit_button("Simpan momen makan", type="primary")
         if submit:
             try:
@@ -429,12 +511,15 @@ def ceplok_quick_message(day, catalog, missing, menu=False):
     st.session_state.setdefault("ceplok_messages", {})[day] = text
 
 
-def home_mascot_info(info, day):
+def home_mascot_info(info, day, meals=(), calories=0, target=None, pillars=0):
     result = dict(info)
     glasses = st.session_state.get("hydration_by_date", {}).get(day, 0)
     message = st.session_state.get("ceplok_messages", {}).get(day)
-    if message or glasses >= 8:
-        result.update(state="happy", label_status="Si Ceplok Menyemangati")
+    result = contextual_mascot_info(result, meals, glasses, calories, target, pillars)
+    if message or (glasses >= 8 and result["state"] not in _mascot.CONTEXT_MOODS):
+        result["poke"] = bool(message)
+        if result["state"] not in _mascot.CONTEXT_MOODS:
+            result.update(state="happy", label_status="Si Ceplok Menyemangati")
         result["pesan_utama"] = message or "Hebat, kamu sudah mencatat 8 gelas air hari ini! Terima kasih sudah merawat diri."
         result["daftar_tips"] = [result["pesan_utama"]]
     return result
@@ -512,12 +597,12 @@ def swap_gallery(root, account):
     with st.container(key="journal_thumbnails", horizontal=True, horizontal_alignment="left", gap="small", wrap=False):
         for item in others:
             path = accounts.media_path(root, account, item["path"])
-            label = "??"
+            label = "📷"
             if path.is_file():
                 encoded = base64.b64encode(path.read_bytes()).decode("ascii")
                 label = f"![Tampilkan foto makanan](data:image/jpeg;base64,{encoded})"
             st.button(label, key=f"photo_thumb_{item['id']}", width=68,
-                      help=f"{item['nama_makanan']} ? {item['tanggal']}",
+                      help=f"{item['nama_makanan']} · {item['tanggal']}",
                       on_click=select_journal_photo, args=(item["id"],))
     return by_id[selected]
 
@@ -527,14 +612,17 @@ def home(data, catalog, day, info, transition, sequence, root, account, navigate
     evaluation = evaluasi_4s5s_harian(data["riwayat_log"].get(day, []), catalog)
     total = total_asupan(data["riwayat_log"].get(day, []))
     columns = st.columns(3, gap="medium")
-    with columns[0].container(key="bento_calendar"):
+    left_stack = columns[0].container(key="home_left_stack", height="stretch", gap="medium")
+    right_stack = columns[2].container(key="home_right_stack", height="stretch", gap="medium")
+    with left_stack.container(key="bento_calendar"):
         st.html('<div class="eyebrow">01 · Catatan harian</div><div class="card-title">Kalender kesehatan</div>')
         render_calendar(data, catalog, day)
-    with columns[0].container(key="bento_calendar_preview"):
-        calendar_preview(data, catalog, day, total, evaluation, navigate)
-    with columns[1].container(key="bento_assistant"):
+    # Isi slot lokasi setelah galeri menentukan foto aktif, tanpa membaca jurnal dua kali.
+    location_slot = left_stack.container(key="bento_location", height="stretch")
+    with columns[1].container(key="bento_assistant", height="stretch"):
         st.html('<div class="eyebrow">02 · Teman dapurmu</div><div class="card-title">Si Ceplok & progres harian</div>')
-        tampilkan_maskot_ceplok(home_mascot_info(info, day), mode="hero", transisi=transition, urutan_transisi=sequence)
+        tampilkan_maskot_ceplok(home_mascot_info(info, day, data["riwayat_log"].get(day, []), total["kalori_kkal"],
+                                                    data["profil"].get("target_harian", {}).get("target_kalori"), evaluation["jumlah_terpenuhi"]), mode="hero", transisi=transition, urutan_transisi=sequence)
         target = data["profil"].get("target_harian", {}).get("target_kalori", 0)
         for label, current, maximum, color, unit in (
             ("Kalori", total["kalori_kkal"], target, "#F4A261", "kkal"),
@@ -548,12 +636,14 @@ def home(data, catalog, day, info, transition, sequence, root, account, navigate
         if not target:
             st.caption("Lengkapi profil untuk menampilkan target harian.")
         assistant_widgets(data, catalog, day, total, evaluation)
-    with columns[2].container(key="bento_journal"):
+    with right_stack.container(key="bento_journal"):
         st.html('<div class="eyebrow">03 · Cerita di meja makan</div><div class="card-title">Jurnal momen makan terbaru</div>')
         selected_photo = swap_gallery(root, account)
         st.button("+ Simpan cerita makan", key="journal_cta", on_click=navigate, args=("Catatan Makanan",), width="stretch")
-    with columns[2].container(key="bento_location"):
-        location_card(selected_photo, root, account)
+    with right_stack.container(key="bento_calendar_preview", height="stretch"):
+        calendar_preview(data, catalog, day, total, evaluation, navigate)
+    with location_slot:
+        location_card(selected_photo, root, account, navigate)
     nutrition_guide(data, catalog, day, total, evaluation)
     folders = [("Profil", "Profil & Target Gizi", "Kenali kebutuhan harianmu."),
                ("Catatan Makanan", "Catatan Makanan", "Menu, porsi, dan cerita makan."),

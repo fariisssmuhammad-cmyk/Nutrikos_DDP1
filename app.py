@@ -24,7 +24,7 @@ if getattr(account_ui, "DEMO_IDENTITY_VERSION", None) != 1:
 # Streamlit dapat mengganti sys.modules saat hot reload sementara atribut paket
 # masih menunjuk modul lama. Ambil modul tema langsung dari cache modul aktif.
 sanctuary = import_module("nutrikos.sanctuary")
-if getattr(sanctuary, "JOURNAL_GUIDE_VERSION", None) != 4:
+if getattr(sanctuary, "JOURNAL_GUIDE_VERSION", None) != 7:
     sanctuary = reload(sanctuary)
 
 from nutrikos.balance import (
@@ -580,16 +580,8 @@ def halaman_penyeimbang_mingguan(
         )
 
     g1, g2 = st.columns(2)
-    g1.plotly_chart(
-        grafik_4s5s_mingguan(mingguan["hari_4s5s"], mingguan["hari_aktif"]),
-        width="stretch",
-        alt="Grafik keterpenuhan 5 komponen 4 Sehat 5 Sempurna dalam 7 hari terakhir",
-    )
-    g2.plotly_chart(
-        grafik_serat_mingguan(data["riwayat_log"], mingguan["daftar_tanggal"], katalog),
-        width="stretch",
-        alt="Grafik asupan serat harian selama 7 hari terakhir",
-    )
+    grafik_bertema(g1, grafik_4s5s_mingguan(mingguan["hari_4s5s"], mingguan["hari_aktif"]), "Grafik keterpenuhan 5 komponen 4 Sehat 5 Sempurna dalam 7 hari terakhir")
+    grafik_bertema(g2, grafik_serat_mingguan(data["riwayat_log"], mingguan["daftar_tanggal"], katalog), "Grafik asupan serat harian selama 7 hari terakhir")
 
     kiri_rekap, kanan_kurangi = st.columns([3, 2])
     with kiri_rekap:
@@ -655,6 +647,21 @@ def halaman_penyeimbang_mingguan(
                     st.rerun()
 
 
+def grafik_bertema(container, figure, description: str) -> None:
+    """Presentasi Plotly konsisten dengan kartu krem dan palet NutriKos."""
+    figure.update_layout(
+        template="plotly_white", paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#264653", family="Arial, sans-serif", size=12),
+        title_font=dict(color="#264653", size=16),
+        legend=dict(bgcolor="rgba(0,0,0,0)", orientation="h", y=-0.18),
+        hoverlabel=dict(bgcolor="#FCFBF7", font_color="#264653"),
+    )
+    figure.update_xaxes(showgrid=True, gridcolor="#E2DDD0", zeroline=False)
+    figure.update_yaxes(showgrid=True, gridcolor="#E2DDD0", zeroline=False)
+    with container.container(border=True):
+        st.plotly_chart(figure, width="stretch", alt=description, config={"displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d"]})
+
+
 def halaman_analisis(
     data: dict[str, Any],
     tanggal: str,
@@ -669,18 +676,10 @@ def halaman_analisis(
     if entri:
         a, b = st.columns(2)
         if sum(energi_makro(total).values()) > 0:
-            a.plotly_chart(
-                grafik_makro(total),
-                width="stretch",
-                alt="Diagram donat proporsi energi makronutrisi hari ini",
-            )
+            grafik_bertema(a, grafik_makro(total), "Diagram donat proporsi energi makronutrisi hari ini")
         else:
             a.info("Energi makro masih nol; diagram proporsi belum dapat dibuat.")
-        b.plotly_chart(
-            grafik_target(total, target),
-            width="stretch",
-            alt="Grafik batang perbandingan gram makronutrisi terhadap target harian",
-        )
+        grafik_bertema(b, grafik_target(total, target), "Grafik batang perbandingan gram makronutrisi terhadap target harian")
         st.caption(
             "Diagram donat memakai perkiraan energi 4/4/9, bukan perbandingan gram. "
             "Angkanya dapat berbeda dari kalori pada katalog/label."
@@ -807,12 +806,18 @@ def main() -> None:
             st.session_state["dirty"] = False
             st.sidebar.success("Data tersimpan.")
 
-    halaman = st.sidebar.radio(
-        "Halaman",
-        list(DAFTAR_HALAMAN),
-        format_func=lambda nama: LABEL_NAVIGASI.get(nama, nama),
-        key="nav_halaman",
-    )
+    st.sidebar.caption("JELAJAHI NUTRIKOS")
+    halaman = st.session_state.setdefault("nav_halaman", "Beranda")
+    if halaman not in DAFTAR_HALAMAN:
+        halaman = "Beranda"
+        st.session_state["nav_halaman"] = halaman
+    for tujuan in DAFTAR_HALAMAN:
+        st.sidebar.button(
+            LABEL_NAVIGASI.get(tujuan, tujuan), key=f"nav_{DAFTAR_HALAMAN.index(tujuan)}",
+            type="primary" if halaman == tujuan else "secondary", width="stretch",
+            on_click=pindah_halaman, args=(tujuan,),
+        )
+    st.sidebar.divider()
     tanggal = st.sidebar.date_input("Tanggal catatan (WIB)", value=hari_ini, key="active_date").isoformat()
 
     account_ui.header(DATA_DIR, account, data, tanggal, katalog, pindah_halaman)
@@ -912,7 +917,12 @@ def main() -> None:
 
         # Pada halaman folder, Si Ceplok melayang di pojok kanan bawah (76px)
         tampilkan_maskot_ceplok(
-            info_ceplok,
+            sanctuary.home_mascot_info(
+                info_ceplok, tanggal, data["riwayat_log"].get(tanggal, []),
+                total_asupan(data["riwayat_log"].get(tanggal, []))["kalori_kkal"],
+                data["profil"].get("target_harian", {}).get("target_kalori"),
+                evaluasi_4s5s_harian(data["riwayat_log"].get(tanggal, []), katalog)["jumlah_terpenuhi"],
+            ),
             mode="corner",
             transisi=transisi_maskot,
             urutan_transisi=urutan_transisi,

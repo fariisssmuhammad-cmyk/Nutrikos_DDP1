@@ -16,7 +16,7 @@ def grafik_makro(total: dict[str, float]) -> go.Figure:
         labels=list(energi),
         values=list(energi.values()),
         hole=0.55,
-        marker_colors=["#3688A1", "#2E7D5B", "#E09F3E"],
+        marker_colors=["#2A9D8F", "#8AB17D", "#E9C46A"],
         textinfo="label+percent",
         hovertemplate="%{label}: %{value:.1f} kkal<extra></extra>",
     ))
@@ -36,13 +36,13 @@ def grafik_target(total: dict[str, float], target: dict[str, float]) -> go.Figur
         name="Target model",
         x=label,
         y=[target["target_karbo_g"], target["target_protein_g"], target["target_lemak_g"]],
-        marker_color="#CBD5E1",
+        marker_color="#DCE4DE",
     )
     gambar.add_bar(
         name="Asupan tercatat",
         x=label,
         y=[total["karbo_gram"], total["protein_gram"], total["lemak_gram"]],
-        marker_color="#2E7D5B",
+        marker_color="#8AB17D",
     )
     gambar.update_layout(
         title="Makro vs target profil saat ini",
@@ -60,7 +60,7 @@ def grafik_4s5s_mingguan(hari_4s5s: dict[str, int], hari_aktif: int) -> go.Figur
     komponen = list(KOMPONEN_4S5S)
     nilai = [hari_4s5s.get(k, 0) for k in komponen]
     warna = [
-        "#2E7D5B" if hari_4s5s.get(k, 0) >= max(1, (batas_acuan + 1) // 2) else "#E07A5F"
+        "#8AB17D" if hari_4s5s.get(k, 0) >= max(1, (batas_acuan + 1) // 2) else "#E76F51"
         for k in komponen
     ]
     gambar = go.Figure(go.Bar(
@@ -91,7 +91,7 @@ def grafik_serat_mingguan(
     for tgl in daftar_tanggal:
         eval_hari = evaluasi_4s5s_harian(riwayat_log.get(tgl, []), katalog)
         serat_per_hari.append(eval_hari["total_serat_gram"])
-    warna = ["#2E7D5B" if nilai >= 0.75 * TARGET_SERAT_HARIAN else "#E09F3E" for nilai in serat_per_hari]
+    warna = ["#8AB17D" if nilai >= 0.75 * TARGET_SERAT_HARIAN else "#E9C46A" for nilai in serat_per_hari]
     gambar = go.Figure()
     gambar.add_bar(
         name="Serat tercatat",
@@ -103,7 +103,7 @@ def grafik_serat_mingguan(
     gambar.add_hline(
         y=TARGET_SERAT_HARIAN,
         line_dash="dash",
-        line_color="#3E2723",
+        line_color="#264653",
         annotation_text=f"Target serat ({TARGET_SERAT_HARIAN:.0f} g)",
         annotation_position="top left",
     )

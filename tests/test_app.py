@@ -92,36 +92,59 @@ class TestApp(unittest.TestCase):
         from nutrikos import accounts
         root = Path(self.tmp.name)
         account = self.at.session_state["account"]
+        # Saat belum ada lokasi sama sekali, Kartu 04 menampilkan mini-map cozy & pesan kosong.
+        initial_md = "\n".join(m.value for m in self.at.markdown)
+        self.assertIn("04 · JEJAK KULINER —", initial_md)
+        self.assertIn("📍 Lokasi tempat makan", initial_md)
+        self.assertIn('viewBox="0 0 320 122"', initial_md)
+        self.assertIn("🧭 Peta Kuliner", initial_md)
+        self.assertIn("Belum ada lokasi tempat makan.", initial_md)
+        self.assertIn("🗺️ Lihat di Google Maps", initial_md)
+        for m in self.at.markdown:
+            if "<svg" in m.value:
+                self.assertFalse(any(line.startswith("    ") for line in m.value.splitlines()))
+        self.assertTrue(any(b.label == "+ Isi / Ubah Lokasi" for b in self.at.button))
         image = io.BytesIO()
         Image.new("RGB", (12, 12), "orange").save(image, "PNG")
         accounts.add_photo(root, account, image.getvalue(), "Cerita pertama", "Nasi", "2026-12-01", "Kantin UI & Kopi")
         accounts.add_photo(root, account, image.getvalue(), "Cerita kedua", "Buah", "2026-12-02")
         items = accounts.journal(root, account)
-        # Berkas lama tanpa field location juga tetap terbaca.
+        # Berkas lama tanpa field location juga tetap terbaca, dan Kartu 04 fallback ke lokasi terbaru.
         del items[1]["location"]
         accounts.atomic_json(accounts.account_dir(root, account) / "journal.json", items)
         self.at.run()
         self.assertEqual(self.at.session_state["selected_journal_photo_id"], items[1]["id"])
+        fallback_md = " ".join(m.value for m in self.at.markdown)
+        self.assertIn("Kantin UI &amp; Kopi", fallback_md)
+        self.assertIn("Tercatat pada momen: Nasi", fallback_md)
+        self.assertIn("query=Kantin+UI+%26+Kopi", fallback_md)
         self.at.button(key=f"photo_thumb_{items[0]['id']}").click().run()
         self.assertEqual(len(self.at.exception), 0)
         html = " ".join(h.value for h in self.at.get("html"))
+        md = " ".join(m.value for m in self.at.markdown)
         self.assertIn("Cerita pertama", html)
-        self.assertIn("query=Kantin+UI+%26+Kopi", html)
-        self.assertIn('target="_blank"', html)
+        self.assertIn("query=Kantin+UI+%26+Kopi", md)
+        self.assertIn('target="_blank"', md)
         self.assertTrue(self.at.button(key=f"photo_thumb_{items[1]['id']}"))
         self.at.button(key=f"location_open_{items[0]['id']}").click().run()
         self.at.text_input(key=f"location_value_{items[0]['id']}").set_value("https://maps.app.goo.gl/example")
         self.tombol("Simpan Lokasi").click().run()
         self.assertEqual(accounts.journal(root, account)[0]["location"], "https://maps.app.goo.gl/example")
-        self.assertTrue(any('href="https://maps.app.goo.gl/example"' in h.value for h in self.at.get("html")))
+        self.assertTrue(any('href="https://maps.app.goo.gl/example"' in m.value for m in self.at.markdown))
         self.at.button(key=f"photo_thumb_{items[1]['id']}").click().run()
-        self.assertTrue(any(b.label == "+ Tambah Lokasi Tempat Makan" for b in self.at.button))
+        self.assertTrue(any(b.label == "+ Isi / Ubah Lokasi" for b in self.at.button))
+        # Pastikan input opsional lokasi tersedia pada form cerita makan di halaman Catatan Makanan.
+        self.contoh()
+        self.at.sidebar.button(key="nav_2").click().run()
+        loc_input = self.at.text_input(key="photo_location")
+        self.assertEqual(loc_input.label, "Lokasi / Nama Tempat Makan (opsional)")
+        self.assertEqual(loc_input.placeholder, "Contoh: Kantin Fasilkom UI, Depok")
         token = self.at.query_params["session"]
         updated = accounts.update_avatar(root, account, image.getvalue())
         self.at.session_state["account"] = updated
-        self.at.sidebar.radio[0].set_value("Profil").run()
+        self.at.sidebar.button(key="nav_1").click().run()
         self.assertTrue(any('alt="Foto profil"' in h.value for h in self.at.get("html")))
-        self.tombol("??? Hapus Foto Profil").click().run()
+        self.tombol("🗑️ Hapus Foto Profil").click().run()
         self.assertEqual(len(self.at.exception), 0)
         self.assertEqual(self.at.session_state["account"]["avatar"], "")
         self.assertEqual(self.at.query_params["session"], token)
@@ -141,9 +164,9 @@ class TestApp(unittest.TestCase):
         self.at.button(key="guide_toggle_calories").click().run()
         self.assertEqual(self.at.session_state["open_guide_keys"], ["pillars"])
         self.contoh()
-        self.at.sidebar.radio[0].set_value("Catatan Makanan").run()
+        self.at.sidebar.button(key="nav_2").click().run()
         self.tombol("Tambahkan makanan").click().run()
-        self.at.sidebar.radio[0].set_value("Beranda").run()
+        self.at.sidebar.button(key="nav_0").click().run()
         before = deepcopy(self.at.session_state["data"])
         self.assertTrue(any("520 /" in h.value for h in self.at.get("html")))
         self.assertTrue(any("1 hari tercatat" in h.value for h in self.at.get("html")))
@@ -177,7 +200,7 @@ class TestApp(unittest.TestCase):
     def test_profil_log_edit_hapus_dan_grafik(self) -> None:
         """Menguji porsi, rerun tanpa duplikasi, identitas entri, serta halaman grafik."""
         self.contoh()
-        self.at.sidebar.radio[0].set_value("Catatan Makanan").run()
+        self.at.sidebar.button(key="nav_2").click().run()
         self.at.number_input[0].set_value(0.5)
         self.tombol("Tambahkan makanan").click().run()
         self.assertEqual(len(self.at.exception), 0)
@@ -190,10 +213,10 @@ class TestApp(unittest.TestCase):
         porsi_baru.set_value(2.0)
         self.tombol("Ubah porsi").click().run()
         self.assertEqual(self.at.session_state["data"]["riwayat_log"][tanggal][0]["kalori_kkal"], 1040)
-        self.at.sidebar.radio[0].set_value("Analisis & Riwayat").run()
+        self.at.sidebar.button(key="nav_4").click().run()
         self.assertEqual(len(self.at.exception), 0)
         self.assertEqual(len(self.at.get("plotly_chart")), 2)
-        self.at.sidebar.radio[0].set_value("Catatan Makanan").run()
+        self.at.sidebar.button(key="nav_2").click().run()
         self.tombol("Hapus entri terpilih").click().run()
         self.assertEqual(self.at.session_state["data"]["riwayat_log"][tanggal], [])
 
@@ -202,7 +225,7 @@ class TestApp(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
 
         self.contoh()
-        self.at.sidebar.radio[0].set_value("Catatan Makanan").run()
+        self.at.sidebar.button(key="nav_2").click().run()
         self.at.sidebar.date_input[0].set_value(date(2026, 11, 23)).run()
         self.tombol("Tambahkan makanan").click().run()
         self.at.sidebar.date_input[0].set_value(date(2026, 11, 24)).run()
@@ -221,20 +244,20 @@ class TestApp(unittest.TestCase):
     def test_manual_invalid_dan_nol_energi(self) -> None:
         """Nama kosong ditolak, air putih dapat dicatat, dan diagram nol tidak menyebabkan error."""
         self.contoh()
-        self.at.sidebar.radio[0].set_value("Catatan Makanan").run()
+        self.at.sidebar.button(key="nav_2").click().run()
         self.tombol("Tambahkan manual").click().run()
         self.assertGreater(len(self.at.error), 0)
         self.at.text_input[0].set_value("Air putih manual")
         self.tombol("Tambahkan manual").click().run()
         self.assertEqual(len(self.at.exception), 0)
-        self.at.sidebar.radio[0].set_value("Analisis & Riwayat").run()
+        self.at.sidebar.button(key="nav_4").click().run()
         self.assertEqual(len(self.at.exception), 0)
         self.assertEqual(len(self.at.get("plotly_chart")), 1)
 
     def test_penyeimbang_mingguan_dan_jadwal_besok(self) -> None:
         """Simulasi minggu anak kos mengisi riwayat 6 hari dan dapat menjadwalkan menu serat besok."""
         self.contoh()
-        self.at.sidebar.radio[0].set_value("Penyeimbang Mingguan & 4S5S").run()
+        self.at.sidebar.button(key="nav_3").click().run()
         self.assertEqual(len(self.at.exception), 0)
         self.tombol("Muat contoh minggu anak kos (dominan ayam)").click().run()
         self.assertEqual(len(self.at.exception), 0)
@@ -248,7 +271,7 @@ class TestApp(unittest.TestCase):
     def test_keluar_demo_dan_isolasi_akun(self) -> None:
         """Keluar menyimpan perubahan; demo tidak mewarisi catatan akun pribadi."""
         self.contoh()
-        self.at.sidebar.radio[0].set_value("Catatan Makanan").run()
+        self.at.sidebar.button(key="nav_2").click().run()
         self.tombol("Tambahkan makanan").click().run()
         self.tombol("Keluar / Ganti Akun").click().run()
         self.assertEqual(len(self.at.exception), 0)
@@ -299,7 +322,7 @@ class TestApp(unittest.TestCase):
         with patch("nutrikos.sanctuary.st.session_state", state):
             select_calendar_day()
         self.assertEqual(state["active_date"], date(2026, 12, 1))
-        self.at.sidebar.radio[0].set_value("Analisis & Riwayat").run()
+        self.at.sidebar.button(key="nav_4").click().run()
         self.assertEqual(len(self.at.exception), 0)
         self.assertTrue(any("Galeri cerita makan" in h.value for h in self.at.subheader))
 
