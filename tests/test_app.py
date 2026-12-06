@@ -86,21 +86,60 @@ class TestApp(unittest.TestCase):
         self.assertEqual(len(fresh.sidebar.radio), 0)
         self.assertTrue(any(b.label == "Masuk" for b in fresh.button))
 
-    def test_panduan_popover_dan_metrik_tanggal(self) -> None:
-        """Panduan popover terpisah dari jurnal; metrik mengikuti tanggal aktif."""
+    def test_gallery_selection_location_and_avatar_delete(self):
+        import io
+        from PIL import Image
+        from nutrikos import accounts
+        root = Path(self.tmp.name)
+        account = self.at.session_state["account"]
+        image = io.BytesIO()
+        Image.new("RGB", (12, 12), "orange").save(image, "PNG")
+        accounts.add_photo(root, account, image.getvalue(), "Cerita pertama", "Nasi", "2026-12-01", "Kantin UI & Kopi")
+        accounts.add_photo(root, account, image.getvalue(), "Cerita kedua", "Buah", "2026-12-02")
+        items = accounts.journal(root, account)
+        # Berkas lama tanpa field location juga tetap terbaca.
+        del items[1]["location"]
+        accounts.atomic_json(accounts.account_dir(root, account) / "journal.json", items)
+        self.at.run()
+        self.assertEqual(self.at.session_state["selected_journal_photo_id"], items[1]["id"])
+        self.at.button(key=f"photo_thumb_{items[0]['id']}").click().run()
+        self.assertEqual(len(self.at.exception), 0)
+        html = " ".join(h.value for h in self.at.get("html"))
+        self.assertIn("Cerita pertama", html)
+        self.assertIn("query=Kantin+UI+%26+Kopi", html)
+        self.assertIn('target="_blank"', html)
+        self.assertTrue(self.at.button(key=f"photo_thumb_{items[1]['id']}"))
+        self.at.button(key=f"location_open_{items[0]['id']}").click().run()
+        self.at.text_input(key=f"location_value_{items[0]['id']}").set_value("https://maps.app.goo.gl/example")
+        self.tombol("Simpan Lokasi").click().run()
+        self.assertEqual(accounts.journal(root, account)[0]["location"], "https://maps.app.goo.gl/example")
+        self.assertTrue(any('href="https://maps.app.goo.gl/example"' in h.value for h in self.at.get("html")))
+        self.at.button(key=f"photo_thumb_{items[1]['id']}").click().run()
+        self.assertTrue(any(b.label == "+ Tambah Lokasi Tempat Makan" for b in self.at.button))
+        token = self.at.query_params["session"]
+        updated = accounts.update_avatar(root, account, image.getvalue())
+        self.at.session_state["account"] = updated
+        self.at.sidebar.radio[0].set_value("Profil").run()
+        self.assertTrue(any('alt="Foto profil"' in h.value for h in self.at.get("html")))
+        self.tombol("??? Hapus Foto Profil").click().run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertEqual(self.at.session_state["account"]["avatar"], "")
+        self.assertEqual(self.at.query_params["session"], token)
+        self.assertFalse(any('alt="Foto profil"' in h.value for h in self.at.get("html")))
+
+    def test_panduan_multi_toggle_dan_metrik_tanggal(self) -> None:
+        """Panduan multi-toggle terpisah dari jurnal; metrik mengikuti tanggal aktif."""
         from copy import deepcopy
         # Akun tanpa profil tetap dapat membuka panduan tanpa pembagian nol.
-        self.at.session_state["guide_detail_calories"] = True
-        self.at.run()
+        self.at.button(key="guide_toggle_calories").click().run()
         self.assertEqual(len(self.at.exception), 0)
         self.assertTrue(any("Mifflin" in h.value for h in self.at.get("html")))
-        self.at.session_state["guide_detail_calories"] = False
-        self.at.session_state["guide_detail_pillars"] = True
-        self.at.run()
-        self.assertFalse(any("Mifflin" in h.value for h in self.at.get("html")))
+        self.at.button(key="guide_toggle_pillars").click().run()
+        self.assertTrue(any("Mifflin" in h.value for h in self.at.get("html")))
+        self.assertEqual(set(self.at.session_state["open_guide_keys"]), {"calories", "pillars"})
         self.assertTrue(any("25 g/hari" in h.value for h in self.at.get("html")))
-        self.at.session_state["guide_detail_pillars"] = False
-        self.at.run()
+        self.at.button(key="guide_toggle_calories").click().run()
+        self.assertEqual(self.at.session_state["open_guide_keys"], ["pillars"])
         self.contoh()
         self.at.sidebar.radio[0].set_value("Catatan Makanan").run()
         self.tombol("Tambahkan makanan").click().run()
@@ -108,8 +147,7 @@ class TestApp(unittest.TestCase):
         before = deepcopy(self.at.session_state["data"])
         self.assertTrue(any("520 /" in h.value for h in self.at.get("html")))
         self.assertTrue(any("1 hari tercatat" in h.value for h in self.at.get("html")))
-        self.at.session_state["guide_detail_weekly"] = True
-        self.at.run()
+        self.at.button(key="guide_toggle_weekly").click().run()
         self.assertEqual(len(self.at.exception), 0)
         self.assertTrue(any("tujuh hari terakhir" in h.value for h in self.at.get("html")))
         self.assertEqual(self.at.session_state["data"], before)

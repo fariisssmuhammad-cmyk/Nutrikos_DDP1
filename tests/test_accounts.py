@@ -35,6 +35,51 @@ class TestAccounts(unittest.TestCase):
         with self.assertRaises(ValueError):
             accounts.register(self.root, "Demo", "demo_faris", "secret123")
 
+    def test_avatar_replace_delete_and_session_survives(self):
+        token = accounts.create_session_token(self.root, self.a)
+        first = accounts.update_avatar(self.root, self.a, self.picture())
+        old_path = accounts.media_path(self.root, first, first["avatar"], "avatars")
+        second = accounts.update_avatar(self.root, first, self.picture())
+        self.assertFalse(old_path.exists())
+        self.assertEqual(accounts.resolve_session_token(self.root, token), second)
+        path = accounts.media_path(self.root, second, second["avatar"], "avatars")
+        with patch.object(accounts, "atomic_json", side_effect=OSError("disk penuh")):
+            for content in (self.picture(), None):
+                with self.assertRaises(OSError):
+                    accounts.update_avatar(self.root, second, content)
+                self.assertTrue(path.exists())
+                self.assertEqual(accounts.users(self.root)["alya"]["avatar"], second["avatar"])
+        self.assertEqual(len(list(path.parent.iterdir())), 1)
+        with self.assertRaises(KesalahanData):
+            accounts.delete_avatar(self.root, dict(self.b, id=self.a["id"]))
+        cleared = accounts.delete_avatar(self.root, second)
+        self.assertFalse(path.exists())
+        self.assertEqual(cleared["avatar"], "")
+        self.assertEqual(accounts.resolve_session_token(self.root, token), cleared)
+
+    def test_journal_location_optional(self):
+        accounts.add_photo(self.root, self.a, self.picture(), "", "Nasi", "2026-12-06", " Kantin UI & Kopi ")
+        accounts.add_photo(self.root, self.a, self.picture(), "", "Buah", "2026-12-06")
+        items = accounts.journal(self.root, self.a)
+        self.assertEqual(items[0]["location"], "Kantin UI & Kopi")
+        self.assertEqual(items[1]["location"], "")
+        accounts.update_photo_location(self.root, self.a, items[0]["id"], "Depok")
+        self.assertEqual(accounts.journal(self.root, self.a)[0]["location"], "Depok")
+        with self.assertRaises(ValueError):
+            accounts.update_photo_location(self.root, self.b, items[0]["id"], "Wrong account")
+        with patch.object(accounts, "atomic_json", side_effect=OSError("disk penuh")):
+            with self.assertRaises(OSError):
+                accounts.update_photo_location(self.root, self.a, items[0]["id"], "Changed")
+        self.assertEqual(accounts.journal(self.root, self.a)[0]["location"], "Depok")
+
+    def test_named_avatar_helpers_and_legacy_avatar(self):
+        account = accounts.save_profile_avatar(self.root, self.a["username"], self.picture(), "photo.png")
+        self.assertEqual(account["avatar_path"], account["avatar"])
+        self.assertEqual(accounts.users(self.root)["alya"]["avatar_path"], account["avatar_path"])
+        self.assertTrue(accounts.media_path(self.root, account, account["avatar_path"], "avatars").exists())
+        cleared = accounts.remove_profile_avatar(self.root, "alya")
+        self.assertEqual(cleared["avatar_path"], "")
+
     def test_private_photos_and_invalid_images(self):
         accounts.add_photo(self.root, self.a, self.picture(), "Cerita", "Nasi", "2026-12-06")
         record = accounts.journal(self.root, self.a)[0]

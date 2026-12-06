@@ -63,7 +63,9 @@ def account_dir(root: Path, account: dict) -> Path:
 
 
 def _public(account: dict) -> dict:
-    return {k: account[k] for k in ("id", "name", "username", "avatar", "demo")}
+    result = {k: account[k] for k in ("id", "name", "username", "demo")}
+    result["avatar"] = result["avatar_path"] = account.get("avatar_path", account.get("avatar", ""))
+    return result
 
 
 def _active_sessions(root: Path) -> dict[str, str]:
@@ -215,15 +217,86 @@ def journal(root: Path, account: dict) -> list:
     return records
 
 
-def add_photo(root: Path, account: dict, content: bytes, caption: str, food: str, day: str) -> None:
+PROFILE_MEDIA_VERSION = 2
+
+
+def update_avatar(root: Path, account: dict, content: bytes | None) -> dict:
+    """Ganti/hapus avatar milik akun; pulihkan berkas jika penulisan JSON gagal."""
+    with _LOCK:
+        records = users(root)
+        stored = records.get(account["username"])
+        if not stored or stored.get("id") != account.get("id"):
+            raise KesalahanData("Akun tidak ditemukan.")
+        old_relative = stored.get("avatar_path", stored.get("avatar", ""))
+        old = media_path(root, stored, old_relative, "avatars") if old_relative else None
+        relative = save_image(root, stored, content, "avatars") if content is not None else ""
+        backup = None
+        try:
+            if old and old.is_file():
+                backup = old.with_suffix(f".{uuid4().hex}.tmp")
+                old.replace(backup)
+            stored["avatar"] = relative
+            stored["avatar_path"] = relative
+            atomic_json(root / "users.json", records)
+        except OSError:
+            if backup and backup.exists():
+                backup.replace(old)
+            if relative:
+                media_path(root, stored, relative, "avatars").unlink(missing_ok=True)
+            raise
+        if backup:
+            backup.unlink(missing_ok=True)
+        return _public(stored)
+
+
+def delete_avatar(root: Path, account: dict) -> dict:
+    return update_avatar(root, account, None)
+
+
+def save_profile_avatar(data_dir, username, image_bytes, filename):
+    if Path(filename).suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
+        raise ValueError("Gunakan PNG, JPG, JPEG, atau WebP.")
+    with _LOCK:
+        account = users(data_dir).get(username)
+        if not account:
+            raise KesalahanData("Akun tidak ditemukan.")
+        return update_avatar(data_dir, account, image_bytes)
+
+
+def remove_profile_avatar(data_dir, username):
+    with _LOCK:
+        account = users(data_dir).get(username)
+        if not account:
+            raise KesalahanData("Akun tidak ditemukan.")
+        return delete_avatar(data_dir, account)
+
+
+def update_photo_location(root, account, photo_id, location):
+    if not isinstance(location, str) or len(location) > 300:
+        raise ValueError("Lokasi maksimal 300 karakter.")
+    with _LOCK:
+        stored = users(root).get(account["username"])
+        if not stored or stored.get("id") != account.get("id"):
+            raise KesalahanData("Akun tidak ditemukan.")
+        records = journal(root, stored)
+        item = next((item for item in records if item.get("id") == photo_id), None)
+        if item is None:
+            raise ValueError("Foto tidak ditemukan pada akun ini.")
+        item["location"] = location.strip()
+        atomic_json(account_dir(root, stored) / "journal.json", records)
+
+
+def add_photo(root: Path, account: dict, content: bytes, caption: str, food: str, day: str, location: str = "") -> None:
     date.fromisoformat(day)
+    if not isinstance(location, str) or len(location) > 300:
+        raise ValueError("Lokasi maksimal 300 karakter.")
     if not food.strip() or len(food) > 200 or len(caption) > 1000:
         raise ValueError("Isi nama makanan (maksimal 200 karakter) dan caption maksimal 1000 karakter.")
     with _LOCK:
         records = journal(root, account)
         relative = save_image(root, account, content, "meal_photos")
         records.append({"id": uuid4().hex, "path": relative, "caption": caption.strip(),
-                        "nama_makanan": food.strip(), "tanggal": day})
+                        "nama_makanan": food.strip(), "tanggal": day, "location": location.strip()})
         try:
             atomic_json(account_dir(root, account) / "journal.json", records)
         except OSError:

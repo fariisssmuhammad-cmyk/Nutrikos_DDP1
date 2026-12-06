@@ -389,12 +389,12 @@ _CSS_MASKOT = """
 .ceplok-host.mode-hero {
   width: 100%;
   max-width: 100%;
-  min-height: 220px;
+  min-height: 290px;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 6px 8px 8px;
-  overflow: hidden;
+  padding: 6px 6px 8px;
+  overflow: visible;
 }
 
 .ceplok-host.mode-hero .ceplok-mover {
@@ -413,7 +413,7 @@ _CSS_MASKOT = """
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .ceplok-host.mode-hero .ceplok-min-btn {
@@ -435,9 +435,23 @@ _CSS_MASKOT = """
   line-height: 1.44;
 }
 
+.ceplok-host.mode-hero .ceplok-stage-area,
+.ceplok-host.mode-hero .ceplok-avatar-btn,
+.ceplok-host.mode-hero .ceplok-sprite-wrap {
+  width: 100%;
+  max-width: 245px;
+  display: block;
+  margin: 0 auto;
+}
+
 .ceplok-host.mode-hero .ceplok-sprite-wrap svg {
-  width: 112px;
-  height: 112px;
+  width: 100%;
+  max-width: 245px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 4px auto 8px auto;
+  display: block;
+  image-rendering: pixelated;
 }
 
 .ceplok-host.mode-hero .ceplok-skillet-stage {
@@ -733,7 +747,9 @@ _CSS_MASKOT = """
 """
 
 _CSS_MASKOT += """
-.ceplok-bubble {border-color:#E9C46A;box-shadow:0 5px 16px #26465310;}
+@keyframes fadeInSoft {from {opacity:0;transform:translateY(4px);} to {opacity:1;transform:translateY(0);}}
+.ceplok-bubble {border-color:#E9C46A;box-shadow:0 5px 16px #26465310;animation:fadeInSoft 0.28s ease both;}
+.ceplok-msg.fade-soft {animation:fadeInSoft 0.28s ease both;}
 .ceplok-host.mode-hero .ceplok-skillet-stage,
 .ceplok-host.mode-hero .ceplok-steam {display:none;}
 @media(prefers-reduced-motion:reduce) {
@@ -811,6 +827,9 @@ export default function(component) {
     ctx.lastSignature = signature;
     ctx.tipIndex = 0;
     msg.textContent = pesanUtama;
+    msg.classList.remove("fade-soft");
+    void msg.offsetWidth;
+    msg.classList.add("fade-soft");
   }
 
   const renderSpriteFrame = (frameName) => {
@@ -932,7 +951,7 @@ export default function(component) {
 """
 
 validasi_sprite_ceplok()
-_HERO_SPRITE_CACHE = semua_svg_ceplok(ukuran_px=168)
+_HERO_SPRITE_CACHE = semua_svg_ceplok(ukuran_px=245)
 _CORNER_SPRITE_CACHE = semua_svg_ceplok(ukuran_px=76)
 _MINI_SPRITE_CACHE = semua_svg_ceplok(ukuran_px=30)
 

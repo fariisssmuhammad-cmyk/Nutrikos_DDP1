@@ -16,7 +16,7 @@ account_ui = import_module("nutrikos.account_ui")
 
 # Server yang sudah terbuka dapat menyimpan modul login sebelum perubahan nama.
 # Muat ulang satu kali saat revisinya lama, tanpa mereset sesi atau token pengguna.
-if getattr(accounts, "DEMO_IDENTITY_VERSION", None) != 1:
+if getattr(accounts, "DEMO_IDENTITY_VERSION", None) != 1 or getattr(accounts, "PROFILE_MEDIA_VERSION", None) != 2:
     accounts = reload(accounts)
 if getattr(account_ui, "DEMO_IDENTITY_VERSION", None) != 1:
     account_ui = reload(account_ui)
@@ -24,7 +24,7 @@ if getattr(account_ui, "DEMO_IDENTITY_VERSION", None) != 1:
 # Streamlit dapat mengganti sys.modules saat hot reload sementara atribut paket
 # masih menunjuk modul lama. Ambil modul tema langsung dari cache modul aktif.
 sanctuary = import_module("nutrikos.sanctuary")
-if getattr(sanctuary, "JOURNAL_GUIDE_VERSION", None) != 2:
+if getattr(sanctuary, "JOURNAL_GUIDE_VERSION", None) != 4:
     sanctuary = reload(sanctuary)
 
 from nutrikos.balance import (
@@ -892,6 +892,8 @@ def main() -> None:
             with st.container(key=f"isi_folder_{slug}"):
                 if halaman == "Profil":
                     halaman_profil(data)
+                    sanctuary.profile_photo_form(DATA_DIR, account)
+                    sanctuary.profile_statistics(DATA_DIR, account, data, katalog)
                 elif not data["profil"]:
                     st.info(
                         "Buat profil terlebih dahulu di Folder Profil, atau tekan 'Coba profil contoh' di sidebar kiri.",

@@ -1,9 +1,31 @@
 """Batas indikator kalender; perhitungan core tetap dipakai apa adanya."""
 import unittest
-from nutrikos.sanctuary import day_status
+from nutrikos.sanctuary import day_status, journey_statistics, maps_url
 
 
 class TestCalendar(unittest.TestCase):
+    def test_maps_links_and_safe_search(self):
+        for link in ("https://maps.app.goo.gl/example", "https://www.google.com/maps/place/Depok"):
+            self.assertEqual(maps_url(link), link)
+        for location in ("Kantin UI & Kopi", "javascript:alert(1)", "https://google.com.evil.test/maps"):
+            self.assertTrue(maps_url(location).startswith("https://www.google.com/maps/search/?api=1&query="))
+
+    def test_journey_stats_portions_streak_and_empty(self):
+        from copy import deepcopy
+        first = self.entries(600)
+        first[0]["porsi"] = 2
+        data = {"riwayat_log": {"2026-12-01": first, "2026-12-02": self.entries(300),
+                                "2026-12-04": self.entries(900), "2026-12-05": []}}
+        before = deepcopy(data)
+        result = journey_statistics(data, [])
+        self.assertEqual((result["days"], result["streak"], result["portions"]), (3, 2, 4))
+        self.assertEqual(result["calories"], 600)
+        self.assertEqual(result["pillars"], 4)
+        self.assertEqual(result["favorites"][0][1]["count"], 3)
+        self.assertEqual(len(result["history"]), 3)
+        self.assertEqual(data, before)
+        self.assertEqual(journey_statistics({"riwayat_log": {}}, [])["calories"], 0)
+
     def entries(self, calories=1000, fiber=30, tags=None, count=4):
         components = ["Makanan Pokok", "Lauk Pauk", "Sayur-mayur", "Buah-buahan", "Susu"]
         return [{"id_makanan": "TEST", "id_entri": "test-entry", "nama_makanan": "Menu uji", "kategori": "Manual",
