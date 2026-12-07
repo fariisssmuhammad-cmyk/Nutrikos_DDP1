@@ -16,7 +16,7 @@ from nutrikos.core import evaluasi_kalori, total_asupan
 from importlib import import_module, reload
 
 _mascot = import_module("nutrikos.mascot")
-if getattr(_mascot, "CONTEXT_MOOD_VERSION", None) != 1:
+if getattr(_mascot, "CONTEXT_MOOD_VERSION", None) != 2:
     _mascot = reload(_mascot)
 tampilkan_maskot_ceplok = _mascot.tampilkan_maskot_ceplok
 contextual_mascot_info = _mascot.contextual_mascot_info
@@ -27,7 +27,50 @@ LABELS = {"sehat": "Sehat", "seimbang": "Terlalu manis / kurang seimbang",
 MONTHS = ("", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus",
           "September", "Oktober", "November", "Desember")
 
-JOURNAL_GUIDE_VERSION = 7
+JOURNAL_GUIDE_VERSION = 9
+
+FOLDER_SPECS = {
+    "Profil": {
+        "number": 1,
+        "slug": "profil",
+        "stage": "folder01",
+        "code": "FOLDER 01",
+        "title": "Profil & Target Gizi",
+        "tab_label": "FOLDER 01 · Profil & Target Gizi",
+        "description": "Kenali kebutuhan harianmu.",
+        "color": "#2A9D8F",
+    },
+    "Catatan Makanan": {
+        "number": 2,
+        "slug": "catatan",
+        "stage": "folder02",
+        "code": "FOLDER 02",
+        "title": "Catatan Makanan",
+        "tab_label": "FOLDER 02 · Catatan Makanan",
+        "description": "Menu, porsi, dan cerita makan.",
+        "color": "#E76F51",
+    },
+    "Penyeimbang Mingguan & 4S5S": {
+        "number": 3,
+        "slug": "mingguan",
+        "stage": "folder03",
+        "code": "FOLDER 03",
+        "title": "Penyeimbang 4S5S",
+        "tab_label": "FOLDER 03 · Penyeimbang 4S5S",
+        "description": "Lihat keragaman menu mingguan.",
+        "color": "#8AB17D",
+    },
+    "Analisis & Riwayat": {
+        "number": 4,
+        "slug": "analisis",
+        "stage": "folder04",
+        "code": "FOLDER 04",
+        "title": "Analisis & Riwayat",
+        "tab_label": "FOLDER 04 · Analisis & Riwayat",
+        "description": "Grafik, galeri, dan perjalananmu.",
+        "color": "#F4A261",
+    },
+}
 
 
 def toggle_nutrition_guide(slug):
@@ -186,14 +229,15 @@ def badge(root: Path, account: dict):
 
 
 def profile_photo_form(root, account):
-    st.subheader("Foto Profil Akun")
-    with st.container(key="profile_avatar_preview"):
-        badge(root, account)
-    with st.form("profile_avatar_form", clear_on_submit=True):
-        upload = st.file_uploader("Unggah atau ganti foto profil", type=["png", "jpg", "jpeg", "webp"],
-                                  max_upload_size=8, key="profile_avatar_upload")
-        save = st.form_submit_button("Simpan Foto Profil")
-        remove = st.form_submit_button("🗑️ Hapus Foto Profil", disabled=not account.get("avatar_path", account.get("avatar")))
+    with st.container(key="profile_identity_card"):
+        st.subheader("Identitas & Foto Profil Akun")
+        with st.container(key="profile_avatar_preview"):
+            badge(root, account)
+        with st.form("profile_avatar_form", clear_on_submit=True):
+            upload = st.file_uploader("Unggah atau ganti foto profil", type=["png", "jpg", "jpeg", "webp"],
+                                      max_upload_size=8, key="profile_avatar_upload")
+            save = st.form_submit_button("💾 Simpan Foto Profil")
+            remove = st.form_submit_button("🗑️ Hapus Foto Profil", disabled=not account.get("avatar_path", account.get("avatar")))
     if save or remove:
         try:
             if save and upload is None:
@@ -368,36 +412,37 @@ def journey_statistics(data, catalog):
 
 def profile_statistics(root, account, data, catalog):
     stats = journey_statistics(data, catalog)
-    st.subheader("Kartu Warga Kos & Statistik Perjalanan Gizi")
-    titles = ["Pendatang Kos", "Peracik Menu Hemat", "Penjelajah Ragam Menu", "Pencerita Kuliner Kos"]
-    with st.container(key="journey_banner"):
-        badge(root, account)
-        st.html(f'<strong>Lv. {stats["level"]} · {titles[stats["level"] - 1]}</strong>')
-        st.caption("Level tumbuh dari hari mencatat: 1–6, 7–29, 30–89, lalu 90+ hari. Bukan penilaian kesehatan.")
-        st.caption("Target gizi aktif mengikuti profil yang tersimpan di kalkulator di atas.")
-    metrics = [("📅 Total Hari Tercatat", f'{stats["days"]} hari'),
-               ("🍽️ Total Menu Dimakan", f'{stats["portions"]:g} porsi'),
-               ("🔥 Rata-rata Kalori Harian", f'{stats["calories"]:,.0f} kkal/hari'),
-               ("🥗 Rata-rata 4S5S", f'{stats["pillars"]:.1f} / 5 pilar'),
-               ("⚡ Streak Catat Terbaik", f'{stats["streak"]} hari'),
-               ("📸 Momen Foto Kuliner", f'{len(accounts.journal(root, account))} foto')]
-    for start in (0, 3):
-        for col, (label, value) in zip(st.columns(3), metrics[start:start+3]):
-            with col.container(border=True):
-                st.metric(label, value)
-    st.caption("Rata-rata dihitung dari hari yang memiliki catatan. Frekuensi favorit = jumlah entri; kalori/porsi = rata-rata tertimbang porsi tercatat.")
-    st.markdown("**Top 5 Makanan Paling Sering Dimakan**")
-    if stats["favorites"]:
-        st.dataframe([{"Makanan": name, "Frekuensi": f'{values["count"]}x',
-                       "Kalori per porsi": round(values["calories"] / values["portions"], 1)}
-                      for name, values in stats["favorites"]], hide_index=True, width="stretch")
-    else:
-        st.caption("Catatan makanan pertamamu akan muncul di sini.")
-    with st.expander("Riwayat Makanan yang Pernah Dimakan"):
-        if stats["history"]:
-            st.dataframe(stats["history"], hide_index=True, width="stretch")
+    with st.container(key="profile_journey_card"):
+        st.subheader("🎮 Kartu Warga Kos & Statistik Perjalanan Gizi")
+        titles = ["Pendatang Kos", "Peracik Menu Hemat", "Penjelajah Ragam Menu", "Pencerita Kuliner Kos"]
+        with st.container(key="journey_banner"):
+            badge(root, account)
+            st.html(f'<strong>Lv. {stats["level"]} · {titles[stats["level"] - 1]}</strong>')
+            st.caption("Level tumbuh dari hari mencatat: 1–6, 7–29, 30–89, lalu 90+ hari. Bukan penilaian kesehatan.")
+            st.caption("Tujuan model aktif: " + str(data["profil"].get("tujuan", "Belum diatur")))
+        metrics = [("📅 Total Hari Tercatat", f'{stats["days"]} hari'),
+                   ("🍽️ Total Menu Dimakan", f'{stats["portions"]:g} porsi'),
+                   ("🔥 Rata-rata Kalori Harian", f'{stats["calories"]:,.0f} kkal/hari'),
+                   ("🥗 Rata-rata Kelengkapan", f'{stats["pillars"]:.1f} / 5 komponen'),
+                   ("⚡ Streak Catat Terbaik", f'{stats["streak"]} hari'),
+                   ("📸 Momen Foto Kuliner", f'{len(accounts.journal(root, account))} foto')]
+        for start in (0, 3):
+            for col, (label, value) in zip(st.columns(3), metrics[start:start+3]):
+                with col.container(border=True):
+                    st.metric(label, value)
+        st.caption("Rata-rata dihitung dari hari yang memiliki catatan. Frekuensi favorit = jumlah entri; kalori/porsi = rata-rata tertimbang porsi tercatat.")
+        st.markdown("**Top 5 Makanan Paling Sering Dimakan**")
+        if stats["favorites"]:
+            st.dataframe([{"Makanan": name, "Frekuensi": f'{values["count"]}x',
+                           "Kalori per porsi": round(values["calories"] / values["portions"], 1)}
+                          for name, values in stats["favorites"]], hide_index=True, width="stretch")
         else:
-            st.caption("Belum ada riwayat makanan.")
+            st.caption("Catatan makanan pertamamu akan muncul di sini.")
+        with st.expander("Riwayat Makanan yang Pernah Dimakan"):
+            if stats["history"]:
+                st.dataframe(stats["history"], hide_index=True, width="stretch")
+            else:
+                st.caption("Belum ada riwayat makanan.")
 
 
 def photo_card(root: Path, account: dict, item: dict):
@@ -495,6 +540,22 @@ def update_hydration(day, reset=False):
     st.session_state.setdefault("ceplok_messages", {}).pop(day, None)
 
 
+def drink_with_ceplok(day):
+    update_hydration(day)
+    st.session_state.setdefault("ceplok_messages", {})[day] = "Ah, segar! Terima kasih sudah menemani Si Ceplok mengambil jeda minum."
+    counts = st.session_state.setdefault("ceplok_poke_counts", {})
+    counts[day] = counts.get(day, 0) + 1
+
+
+def current_streak(data, day):
+    cursor = date.fromisoformat(day)
+    count = 0
+    while data["riwayat_log"].get(cursor.isoformat()):
+        count += 1
+        cursor -= timedelta(days=1)
+    return count
+
+
 def ceplok_quick_message(day, catalog, missing, menu=False):
     if menu and catalog:
         candidates = [item for item in catalog if set(komponen_entri(item)).intersection(missing)]
@@ -509,15 +570,20 @@ def ceplok_quick_message(day, catalog, missing, menu=False):
             "Si Ceplok menemanimu! Catat menu saat sempat, tanpa harus sempurna setiap hari.",
         ])
     st.session_state.setdefault("ceplok_messages", {})[day] = text
+    counts = st.session_state.setdefault("ceplok_poke_counts", {})
+    counts[day] = counts.get(day, 0) + 1
 
 
-def home_mascot_info(info, day, meals=(), calories=0, target=None, pillars=0):
+def home_mascot_info(info, day, meals=(), calories=0, target=None, pillars=0,
+                     streak_days=0, current_hour=None, current_minute=None):
     result = dict(info)
     glasses = st.session_state.get("hydration_by_date", {}).get(day, 0)
     message = st.session_state.get("ceplok_messages", {}).get(day)
-    result = contextual_mascot_info(result, meals, glasses, calories, target, pillars)
+    result = contextual_mascot_info(result, meals, glasses, calories, target, pillars,
+                                    streak_days, current_hour, current_minute)
     if message or (glasses >= 8 and result["state"] not in _mascot.CONTEXT_MOODS):
         result["poke"] = bool(message)
+        result["poke_seq"] = st.session_state.get("ceplok_poke_counts", {}).get(day, 0)
         if result["state"] not in _mascot.CONTEXT_MOODS:
             result.update(state="happy", label_status="Si Ceplok Menyemangati")
         result["pesan_utama"] = message or "Hebat, kamu sudah mencatat 8 gelas air hari ini! Terima kasih sudah merawat diri."
@@ -621,8 +687,20 @@ def home(data, catalog, day, info, transition, sequence, root, account, navigate
     location_slot = left_stack.container(key="bento_location", height="stretch")
     with columns[1].container(key="bento_assistant", height="stretch"):
         st.html('<div class="eyebrow">02 · Teman dapurmu</div><div class="card-title">Si Ceplok & progres harian</div>')
-        tampilkan_maskot_ceplok(home_mascot_info(info, day, data["riwayat_log"].get(day, []), total["kalori_kkal"],
-                                                    data["profil"].get("target_harian", {}).get("target_kalori"), evaluation["jumlah_terpenuhi"]), mode="hero", transisi=transition, urutan_transisi=sequence)
+        streak = current_streak(data, day)
+        mascot_info = home_mascot_info(info, day, data["riwayat_log"].get(day, []), total["kalori_kkal"],
+                                       data["profil"].get("target_harian", {}).get("target_kalori"),
+                                       evaluation["jumlah_terpenuhi"], streak)
+        tampilkan_maskot_ceplok(mascot_info, mode="hero", transisi=transition,
+                                urutan_transisi=sequence, pillars=evaluation["jumlah_terpenuhi"], streak_days=streak)
+        glasses = st.session_state.get("hydration_by_date", {}).get(day, 0)
+        if mascot_info["state"] in {"kepedasan", "haus"} and glasses < 8:
+            st.button("💧 Minum Air Penawar (+1 Gelas)", key="ceplok_quick_water", width="stretch",
+                      on_click=drink_with_ceplok, args=(day,))
+        elif mascot_info["state"] == "hungry" or (data["profil"].get("target_harian") and
+              total["kalori_kkal"] < data["profil"]["target_harian"]["target_kalori"]):
+            st.button("🍚 Tambah Menu Cepat", key="ceplok_quick_food", width="stretch",
+                      on_click=navigate, args=("Catatan Makanan",))
         target = data["profil"].get("target_harian", {}).get("target_kalori", 0)
         for label, current, maximum, color, unit in (
             ("Kalori", total["kalori_kkal"], target, "#F4A261", "kkal"),
@@ -645,11 +723,14 @@ def home(data, catalog, day, info, transition, sequence, root, account, navigate
     with location_slot:
         location_card(selected_photo, root, account, navigate)
     nutrition_guide(data, catalog, day, total, evaluation)
-    folders = [("Profil", "Profil & Target Gizi", "Kenali kebutuhan harianmu."),
-               ("Catatan Makanan", "Catatan Makanan", "Menu, porsi, dan cerita makan."),
-               ("Penyeimbang Mingguan & 4S5S", "Penyeimbang 4S5S", "Lihat keragaman menu mingguan."),
-               ("Analisis & Riwayat", "Analisis & Riwayat", "Grafik, galeri, dan perjalananmu.")]
-    for number, (col, (target_page, title, description)) in enumerate(zip(st.columns(4), folders), 1):
+    for col, (target_page, spec) in zip(st.columns(4), FOLDER_SPECS.items()):
+        number = spec["number"]
+        color = spec["color"]
         with col.container(key=f"kartu_folder_{number}", height="stretch"):
-            st.html(f'<div class="folder-number">FOLDER 0{number}</div><div class="folder-title">{title}</div><p class="muted">{description}</p>')
+            st.markdown(
+                f'<div class="folder-number" style="color:{color};font-weight:750;">{escape(spec["code"])}</div>'
+                f'<div class="folder-title">{escape(spec["title"])}</div>'
+                f'<p class="muted">{escape(spec["description"])}</p>',
+                unsafe_allow_html=True,
+            )
             st.button("Buka folder →", key=f"btn_buka_folder_{number}", on_click=navigate, args=(target_page,), width="stretch")

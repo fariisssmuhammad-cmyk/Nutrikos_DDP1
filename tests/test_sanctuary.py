@@ -1,9 +1,58 @@
 """Batas indikator kalender; perhitungan core tetap dipakai apa adanya."""
+from pathlib import Path
 import unittest
-from nutrikos.sanctuary import day_status, journey_statistics, maps_url
+from nutrikos.sanctuary import FOLDER_SPECS, day_status, journey_statistics, maps_url
 
 
 class TestCalendar(unittest.TestCase):
+    def test_folder_palette_and_css_transitions(self):
+        expected = {
+            "Profil": ("#2A9D8F", "folder01", "FOLDER 01 · Profil & Target Gizi"),
+            "Catatan Makanan": ("#E76F51", "folder02", "FOLDER 02 · Catatan Makanan"),
+            "Penyeimbang Mingguan & 4S5S": ("#8AB17D", "folder03", "FOLDER 03 · Penyeimbang 4S5S"),
+            "Analisis & Riwayat": ("#F4A261", "folder04", "FOLDER 04 · Analisis & Riwayat"),
+        }
+        for page, (color, stage, label) in expected.items():
+            self.assertEqual(FOLDER_SPECS[page]["color"], color)
+            self.assertEqual(FOLDER_SPECS[page]["stage"], stage)
+            self.assertEqual(FOLDER_SPECS[page]["tab_label"], label)
+        css = (Path(__file__).resolve().parents[1] / "assets" / "sanctuary.css").read_text(encoding="utf-8")
+        for token in (
+            "@keyframes folderSheetEnter",
+            "@keyframes folderTabSlide",
+            "folder-stage--beranda",
+            "folder-stage--folder01",
+            "folder-stage--folder02",
+            "folder-stage--folder03",
+            "folder-stage--folder04",
+            "border-radius:0 22px 22px 22px",
+            "prefers-reduced-motion:reduce",
+        ):
+            self.assertIn(token, css)
+        self.assertNotIn(".st-key-folder_header_profil", css)
+
+    def test_sidebar_expand_button_remains_visible_and_clickable(self):
+        import re
+        css = (Path(__file__).resolve().parents[1] / "assets" / "sanctuary.css").read_text(encoding="utf-8")
+        # stHeader dan stToolbar tidak boleh diberi display:none karena menampung tombol pembuka sidebar.
+        for block in re.findall(r"([^{]+)\{([^}]*)\}", css):
+            selectors, body = block[0], block[1].replace(" ", "").lower()
+            if '"stheader"' in selectors.lower() or '"sttoolbar"' in selectors.lower():
+                if "sttoolbaractions" not in selectors.lower():
+                    self.assertNotIn("display:none", body)
+        for token in (
+            '[data-testid="stHeader"]',
+            '[data-testid="stExpandSidebarButton"]',
+            '[data-testid="stSidebarCollapsedControl"]',
+            '[data-testid="collapsedControl"]',
+            "pointer-events:none!important",
+            "pointer-events:auto!important",
+            "z-index:999999!important",
+            "background:#264653!important",
+            "border:1.5px solid #F4A261!important",
+            "background:#2A9D8F!important",
+        ):
+            self.assertIn(token, css)
     def test_maps_links_and_safe_search(self):
         for link in ("https://maps.app.goo.gl/example", "https://www.google.com/maps/place/Depok"):
             self.assertEqual(maps_url(link), link)

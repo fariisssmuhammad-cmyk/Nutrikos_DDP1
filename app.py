@@ -2,6 +2,7 @@
 
 import os
 import base64
+from html import escape
 from importlib import import_module, reload
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
@@ -24,7 +25,7 @@ if getattr(account_ui, "DEMO_IDENTITY_VERSION", None) != 1:
 # Streamlit dapat mengganti sys.modules saat hot reload sementara atribut paket
 # masih menunjuk modul lama. Ambil modul tema langsung dari cache modul aktif.
 sanctuary = import_module("nutrikos.sanctuary")
-if getattr(sanctuary, "JOURNAL_GUIDE_VERSION", None) != 7:
+if getattr(sanctuary, "JOURNAL_GUIDE_VERSION", None) != 9:
     sanctuary = reload(sanctuary)
 
 from nutrikos.balance import (
@@ -83,10 +84,8 @@ LABEL_NAVIGASI: dict[str, str] = {
 }
 
 SLUG_FOLDER: dict[str, tuple[str, str]] = {
-    "Profil": ("profil", "📁 Folder 01 · Profil & Kalkulator Gizi"),
-    "Catatan Makanan": ("catatan", "📁 Folder 02 · Catatan Makanan & 4S5S"),
-    "Penyeimbang Mingguan & 4S5S": ("mingguan", "📁 Folder 03 · Penyeimbang Mingguan & 4S5S"),
-    "Analisis & Riwayat": ("analisis", "📁 Folder 04 · Analisis Visual & Riwayat"),
+    halaman_nama: (spec["slug"], spec["tab_label"])
+    for halaman_nama, spec in sanctuary.FOLDER_SPECS.items()
 }
 
 IKON_4S5S: dict[str, str] = {
@@ -248,7 +247,7 @@ def ringkasan(
         )
 
 
-def halaman_profil(data: dict[str, Any]) -> None:
+def halaman_profil(data: dict[str, Any], user_file: Path | None = None) -> None:
     """Mengumpulkan profil pengguna dan menampilkan hasil estimasi BMR, TDEE, makro, serta serat."""
     st.header("Profil & kalkulator kebutuhan gizi")
     st.caption(
@@ -289,26 +288,37 @@ def halaman_profil(data: dict[str, Any]) -> None:
         except ValueError as exc:
             st.error(str(exc))
         else:
+            previous = data["profil"]
             data["profil"] = baru
-            tandai_perubahan()
-            st.rerun()
+            if user_file is None:
+                tandai_perubahan()
+                st.rerun()
+            try:
+                new_version = simpan_pengguna(data, user_file, st.session_state["versi"])
+            except (KesalahanData, ValueError, OSError) as exc:
+                data["profil"] = previous
+                st.error(f"Profil belum tersimpan: {exc}")
+            else:
+                st.session_state["versi"] = new_version
+                st.session_state["dirty"] = False
+                st.rerun()
     if not data["profil"]:
         st.info("Isi formulir lalu klik 'Hitung & gunakan profil', atau tekan 'Coba profil contoh' di sidebar.")
         return
     target = data["profil"]["target_harian"]
-    a, b, c = st.columns(3)
-    a.metric("Estimasi energi istirahat (BMR)", f'{target["bmr"]:,.1f} kkal/hari', border=True)
-    b.metric("Estimasi energi harian (TDEE)", f'{target["tdee"]:,.1f} kkal/hari', border=True)
-    c.metric("Target kalori harian", f'{target["target_kalori"]:,.1f} kkal/hari', border=True)
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Target karbohidrat", f'{target["target_karbo_g"]:.1f} g', border=True)
-    m2.metric("Target protein", f'{target["target_protein_g"]:.1f} g', border=True)
-    m3.metric("Target lemak", f'{target["target_lemak_g"]:.1f} g', border=True)
-    m4.metric("Acuan serat harian", f"{TARGET_SERAT_HARIAN:.0f} g", border=True)
-    st.caption(
-        "Pembagian energi 50% karbohidrat, 20% protein, dan 30% lemak adalah aturan model proyek. "
-        "Tujuan turun/naik memakai penyesuaian ±300 kkal dengan batas bawah BMR."
-    )
+    with st.container(key="profile_results_card"):
+        st.subheader("Target Energi Harian")
+        a, b, c = st.columns(3)
+        a.metric("Estimasi energi istirahat (BMR)", f'{target["bmr"]:,.1f} kkal/hari', border=True)
+        b.metric("Estimasi energi harian (TDEE)", f'{target["tdee"]:,.1f} kkal/hari', border=True)
+        c.metric("Target kalori harian", f'{target["target_kalori"]:,.1f} kkal/hari', border=True)
+        st.subheader("Target Makronutrien & Serat")
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Target karbohidrat", f'{target["target_karbo_g"]:.1f} g', border=True)
+        m2.metric("Target protein", f'{target["target_protein_g"]:.1f} g', border=True)
+        m3.metric("Target lemak", f'{target["target_lemak_g"]:.1f} g', border=True)
+        m4.metric("Acuan serat harian", f"{TARGET_SERAT_HARIAN:.0f} g", border=True)
+        st.caption("Angka ini adalah estimasi model pembelajaran, bukan penilaian kesehatan pribadi.")
 
 
 def galeri_menu_interaktif(
@@ -876,44 +886,62 @@ def main() -> None:
         info_ceplok = info_maskot_awal(waktu_wib.hour)
 
     if halaman == "Beranda":
-        halaman_beranda(data, katalog, tanggal, info_ceplok, transisi_maskot, urutan_transisi)
-        with st.expander("Catatan edukasi & batas model NutriKos"):
-            st.caption(
-                "Katalog bawaan berisi data contoh ilustratif untuk simulasi pembelajaran DDP 1 Fasilkom UI, "
-                "belum terverifikasi klinis. Tekan 'Simpan semua perubahan' di sidebar sebelum menutup tab."
-            )
+        with st.container(key="folder-stage--beranda"):
+            halaman_beranda(data, katalog, tanggal, info_ceplok, transisi_maskot, urutan_transisi)
+            with st.expander("Catatan edukasi & batas model NutriKos"):
+                st.caption(
+                    "Katalog bawaan berisi data contoh ilustratif untuk simulasi pembelajaran DDP 1 Fasilkom UI, "
+                    "belum terverifikasi klinis. Tekan 'Simpan semua perubahan' di sidebar sebelum menutup tab."
+                )
     else:
-        slug, label_tab_folder = SLUG_FOLDER[halaman]
-        with st.container(key=f"bungkus_folder_{slug}"):
-            bar_kiri, bar_kanan = st.columns([4, 1], vertical_alignment="bottom")
-            bar_kiri.html(f'<div class="active-folder-ear">{label_tab_folder}</div>')
-            bar_kanan.button(
-                "← Ke Beranda",
-                key=f"kembali_beranda_{slug}",
-                width="stretch",
-                on_click=pindah_halaman,
-                args=("Beranda",),
-            )
-            with st.container(key=f"isi_folder_{slug}"):
-                if halaman == "Profil":
-                    halaman_profil(data)
-                    sanctuary.profile_photo_form(DATA_DIR, account)
-                    sanctuary.profile_statistics(DATA_DIR, account, data, katalog)
-                elif not data["profil"]:
-                    st.info(
-                        "Buat profil terlebih dahulu di Folder Profil, atau tekan 'Coba profil contoh' di sidebar kiri.",
-                        icon=":material/person_add:",
+        spec_folder = sanctuary.FOLDER_SPECS[halaman]
+        slug = spec_folder["slug"]
+        stage_key = f"folder-stage--{spec_folder['stage']}"
+        warna_folder = spec_folder["color"]
+        label_tab_folder = spec_folder["tab_label"]
+        with st.container(key=stage_key, gap=None):
+            with st.container(key=f"bungkus_folder_{slug}", gap=None):
+                with st.container(
+                    key=f"folder_top_bar_{slug}",
+                    horizontal=True,
+                    horizontal_alignment="distribute",
+                    vertical_alignment="bottom",
+                    wrap=False,
+                    gap="small",
+                ):
+                    st.markdown(
+                        f'<div class="active-folder-ear" style="background:{warna_folder};color:#FFFFFF;'
+                        f'border-radius:14px 14px 0 0;padding:8px 20px;font-weight:700;display:inline-flex;'
+                        f'align-items:center;gap:8px;"><span>📁</span><span>{escape(label_tab_folder)}</span></div>',
+                        unsafe_allow_html=True,
+                        width="content",
                     )
-                elif halaman == "Catatan Makanan":
-                    halaman_log(data, katalog, tanggal)
-                elif halaman == "Penyeimbang Mingguan & 4S5S":
-                    halaman_penyeimbang_mingguan(data, katalog, tanggal)
-                else:
-                    halaman_analisis(data, tanggal, katalog)
-                if halaman == "Catatan Makanan":
-                    sanctuary.photo_form(DATA_DIR, account, data, tanggal)
-                elif halaman == "Analisis & Riwayat":
-                    sanctuary.gallery(DATA_DIR, account)
+                    st.button(
+                        "← Ke Beranda",
+                        key=f"kembali_beranda_{slug}",
+                        on_click=pindah_halaman,
+                        args=("Beranda",),
+                    )
+                with st.container(key=f"isi_folder_{slug}"):
+                    if halaman == "Profil":
+                        sanctuary.profile_photo_form(DATA_DIR, account)
+                        halaman_profil(data, user_file)
+                        sanctuary.profile_statistics(DATA_DIR, account, data, katalog)
+                    elif not data["profil"]:
+                        st.info(
+                            "Buat profil terlebih dahulu di Folder Profil, atau tekan 'Coba profil contoh' di sidebar kiri.",
+                            icon=":material/person_add:",
+                        )
+                    elif halaman == "Catatan Makanan":
+                        halaman_log(data, katalog, tanggal)
+                    elif halaman == "Penyeimbang Mingguan & 4S5S":
+                        halaman_penyeimbang_mingguan(data, katalog, tanggal)
+                    else:
+                        halaman_analisis(data, tanggal, katalog)
+                    if halaman == "Catatan Makanan":
+                        sanctuary.photo_form(DATA_DIR, account, data, tanggal)
+                    elif halaman == "Analisis & Riwayat":
+                        sanctuary.gallery(DATA_DIR, account)
 
         # Pada halaman folder, Si Ceplok melayang di pojok kanan bawah (76px)
         tampilkan_maskot_ceplok(
@@ -926,6 +954,8 @@ def main() -> None:
             mode="corner",
             transisi=transisi_maskot,
             urutan_transisi=urutan_transisi,
+            pillars=evaluasi_4s5s_harian(data["riwayat_log"].get(tanggal, []), katalog)["jumlah_terpenuhi"],
+            streak_days=sanctuary.current_streak(data, tanggal),
         )
 
 

@@ -220,6 +220,24 @@ class TestApp(unittest.TestCase):
         self.tombol("Hapus entri terpilih").click().run()
         self.assertEqual(self.at.session_state["data"]["riwayat_log"][tanggal], [])
 
+    def test_profile_results_are_grouped_and_submit_saves(self) -> None:
+        from nutrikos import accounts
+        from nutrikos.storage import muat_pengguna
+        self.at.sidebar.button(key="nav_1").click().run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertTrue(any(h.value == "Identitas & Foto Profil Akun" for h in self.at.subheader))
+        self.tombol("Hitung & gunakan profil").click().run()
+        self.assertEqual(len(self.at.exception), 0)
+        headings = [h.value for h in self.at.subheader]
+        self.assertIn("Target Energi Harian", headings)
+        self.assertIn("Target Makronutrien & Serat", headings)
+        self.assertTrue(any("Kartu Warga Kos" in h for h in headings))
+        self.assertEqual(len(self.at.metric), 13)
+        self.assertFalse(self.at.session_state["dirty"])
+        path = accounts.account_dir(Path(self.tmp.name), self.at.session_state["account"]) / "nutrition.json"
+        saved, _ = muat_pengguna(path)
+        self.assertEqual(saved["profil"], self.at.session_state["data"]["profil"])
+
     def test_tanggal_simpan_dan_buka_kembali(self) -> None:
         """Memastikan dua tanggal terpisah dan sesi baru membaca JSON tersimpan."""
         from streamlit.testing.v1 import AppTest
@@ -325,6 +343,33 @@ class TestApp(unittest.TestCase):
         self.at.sidebar.button(key="nav_4").click().run()
         self.assertEqual(len(self.at.exception), 0)
         self.assertTrue(any("Galeri cerita makan" in h.value for h in self.at.subheader))
+
+    def test_physical_folder_tabs_and_color_consistency(self) -> None:
+        """Setiap halaman folder menampilkan tab warna resmi tanpa blok kode indentasi dan kembali ke Beranda."""
+        self.contoh()
+        expected_tabs = (
+            ("nav_1", "profil", "#2A9D8F", "FOLDER 01 · Profil &amp; Target Gizi"),
+            ("nav_2", "catatan", "#E76F51", "FOLDER 02 · Catatan Makanan"),
+            ("nav_3", "mingguan", "#8AB17D", "FOLDER 03 · Penyeimbang 4S5S"),
+            ("nav_4", "analisis", "#F4A261", "FOLDER 04 · Analisis &amp; Riwayat"),
+        )
+        for nav_key, slug, color, escaped_label in expected_tabs:
+            self.at.sidebar.button(key=nav_key).click().run()
+            self.assertEqual(len(self.at.exception), 0)
+            self.assertEqual(self.at.sidebar.button(key=nav_key).proto.type, "primary")
+            md_values = [m.value for m in self.at.markdown]
+            ear_blocks = [v for v in md_values if "active-folder-ear" in v]
+            self.assertEqual(len(ear_blocks), 1)
+            self.assertIn(f"background:{color}", ear_blocks[0])
+            self.assertIn(escaped_label, ear_blocks[0])
+            self.assertFalse(any(line.startswith("    ") for line in ear_blocks[0].splitlines()))
+            self.assertTrue(self.at.button(key=f"kembali_beranda_{slug}"))
+        self.at.button(key="kembali_beranda_analisis").click().run()
+        self.assertEqual(len(self.at.exception), 0)
+        self.assertEqual(self.at.session_state["nav_halaman"], "Beranda")
+        beranda_md = "\n".join(m.value for m in self.at.markdown)
+        for color in ("#2A9D8F", "#E76F51", "#8AB17D", "#F4A261"):
+            self.assertIn(f"color:{color}", beranda_md)
 
 
 if __name__ == "__main__":
