@@ -6,6 +6,7 @@ from pathlib import Path
 import streamlit as st
 from nutrikos.balance import komponen_entri, peta_katalog
 from nutrikos.meal_builder import cari_bahan
+from nutrikos.meal_builder_gizi import catatan_kehati_hatian, hitung_gizi_catatan, teks_ringkas
 from nutrikos.meal_builder_storage import (
     WAKTU_MAKAN, baca_jurnal, simpan_catatan, hapus_catatan,
 )
@@ -50,6 +51,7 @@ def susun_riwayat(entri, katalog, catatan, tanggal):
             "asal": "Meal Builder",
             "waktu": c["waktu"],
             "id_jurnal": c["id"],
+            "gizi": hitung_gizi_catatan(c["komponen"]),
             "komponen": [{
                 "nama": b["nama"],
                 "takaran": b.get("takaran"),
@@ -146,7 +148,7 @@ def tampilkan_meal_builder(tanggal):
                     with aksi:
                         st.button("Hapus", key=prefix + "remove_" + ident,
                                   on_click=hapus, args=(ident,), width="stretch")
-                    pilihan = list(dict.fromkeys(["Tidak tahu", *(b.get("satuan") or ["porsi"])]))
+                    pilihan = list(dict.fromkeys(["Tidak tahu", "gram", *(b.get("satuan") or ["porsi"])]))
                     col_unit, col_amount = st.columns(2)
                     with col_unit:
                         unit = st.selectbox("Satuan (opsional)", pilihan, key=prefix + "unit_" + ident)
@@ -156,6 +158,19 @@ def tampilkan_meal_builder(tanggal):
                                           key=prefix + "amount_" + ident, max_chars=60)
                         else:
                             st.caption("Boleh dicatat tanpa takaran.")
+            if st.session_state[k_items]:
+                draf = []
+                for b in st.session_state[k_items]:
+                    unit = st.session_state.get(prefix + "unit_" + b["id"], "Tidak tahu")
+                    jumlah = (st.session_state.get(prefix + "amount_" + b["id"]) or "").strip()
+                    draf.append({"id": b["id"], "nama": b["nama"],
+                                 "takaran": f"{jumlah} {unit}" if jumlah and unit != "Tidak tahu" else None})
+                hasil_gizi = hitung_gizi_catatan(draf)
+                st.markdown("**Perkiraan gizi catatan ini**")
+                st.info(teks_ringkas(hasil_gizi))
+                if hasil_gizi["dihitung"]:
+                    for pesan in catatan_kehati_hatian(hasil_gizi):
+                        st.caption(pesan)
             st.selectbox("Waktu makan", WAKTU_MAKAN, key=prefix + "waktu")
             simpan_col, kosong_col = st.columns([2, 1])
             with simpan_col:
@@ -209,6 +224,8 @@ def tampilkan_catatan_gabungan(entri, katalog, tanggal, hapus_entri_lama=None):
             + '<span class="mb-source mb-source-' + sumber + '">'
             + escape(r["asal"]) + '</span></div>'
             + '<div class="mb-history-food">' + isi + '</div>'
+            + ('<div style="font-size:.8rem;color:#385B79;margin-top:3px">'
+               + escape(teks_ringkas(r["gizi"])) + '</div>' if r.get("gizi") else '')
         )
         with st.container(border=True, key=f"mb_history_row_{i}"):
             if r["id_jurnal"]:
@@ -230,6 +247,10 @@ def tampilkan_catatan_gabungan(entri, katalog, tanggal, hapus_entri_lama=None):
                               on_click=hapus_entri_lama, args=(index, entri[index]))
             else:
                 st.html(teks)
+    total_builder = sum(r["gizi"]["total"]["kalori_kkal"] for r in riwayat if r.get("gizi"))
+    if total_builder:
+        st.caption(f"Total perkiraan kalori Meal Builder tanggal ini: ≈ {total_builder:.0f} kkal "
+                   "(belum digabung ke progres kalori harian di dashboard).")
     if entri and hapus_entri_lama is not None:
         st.caption("Perubahan katalog/manual disimpan permanen lewat Simpan semua perubahan di sidebar.")
     st.caption("Daftar ini menggabungkan catatan menu lama dan Meal Builder untuk tanggal terpilih. "
