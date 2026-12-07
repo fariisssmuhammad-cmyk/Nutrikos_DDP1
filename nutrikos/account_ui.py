@@ -90,10 +90,10 @@ def header(root, account, data, day, catalog, navigate):
     with st.container(key="top_header"):
         greeting, status, action, identity = st.columns([3.5, 2, 1.4, 2.1], vertical_alignment="center")
         with greeting:
-            st.html(f'<div class="eyebrow">JURNAL NUTRISI & 4 SEHAT 5 SEMPURNA</div><div class="greeting">Selamat Datang Kembali, {escape(account["name"])}!</div>')
+            st.html(f'<div class="eyebrow">JURNAL NUTRISI & ISI PIRINGKU (KEMENKES)</div><div class="greeting">Selamat Datang Kembali, {escape(account["name"])}!</div>')
         with status:
             count = evaluasi_4s5s_harian(data["riwayat_log"].get(day, []), catalog)["jumlah_terpenuhi"]
-            st.html(f'<span class="status-pill">{day} · WIB</span><span class="status-pill">4S5S · {count}/5</span>')
+            st.html(f'<span class="status-pill">{day} · WIB</span><span class="status-pill">Isi Piringku • {count}/4</span>')
         action.button("+ Catat Makan", key="header_log", type="primary", on_click=navigate, args=("Catatan Makanan",), width="stretch")
         with identity:
             sanctuary.badge(root, account)

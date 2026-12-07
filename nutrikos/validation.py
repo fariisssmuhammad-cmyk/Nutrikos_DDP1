@@ -19,6 +19,16 @@ KOMPONEN_4S5S: tuple[str, ...] = (
     "Buah-buahan",
     "Susu",
 )
+KOMPONEN_ISI_PIRINGKU = ("Makanan Pokok", "Lauk-Pauk", "Sayuran", "Buah-buahan")
+LABEL_LAMA = {"Lauk Pauk": "Lauk-Pauk", "Sayur-mayur": "Sayuran", "Susu": "Lauk-Pauk"}
+
+
+def normalize_isi_piringku_components(labels):
+    """Satukan label dari katalog lama dan baru dalam urutan komponen piring."""
+    present = {LABEL_LAMA.get(label, label) for label in labels}
+    return [component for component in KOMPONEN_ISI_PIRINGKU if component in present]
+
+
 TAG_POLA: tuple[str, ...] = (
     "kaya_serat",
     "tinggi_protein",
@@ -96,6 +106,8 @@ def validasi_makanan(makanan: dict[str, Any], log: bool = False) -> None:
         angka(makanan["serat_gram"], "serat_gram")
     if "komponen_4s5s" in makanan:
         validasi_daftar_label(makanan["komponen_4s5s"], "komponen_4s5s", KOMPONEN_4S5S)
+    if "komponen_isi_piringku" in makanan:
+        validasi_daftar_label(makanan["komponen_isi_piringku"], "komponen_isi_piringku", KOMPONEN_ISI_PIRINGKU)
     if "tag_pola" in makanan:
         validasi_daftar_label(makanan["tag_pola"], "tag_pola", TAG_POLA)
 

@@ -1,4 +1,4 @@
-"""Pengujian 4 Sehat 5 Sempurna, penyeimbang mingguan, dan maskot pixel Si Ceplok."""
+"""Pengujian Isi Piringku, penyeimbang mingguan, dan maskot pixel Si Ceplok."""
 
 import unittest
 from pathlib import Path
@@ -11,7 +11,7 @@ from nutrikos.storage import muat_katalog
 
 
 class TestBalanceDanMaskot(unittest.TestCase):
-    """Memastikan aturan 4S5S, deteksi makanan berlebih, menu besok, dan state maskot akurat."""
+    """Memastikan aturan Isi Piringku, deteksi makanan berlebih, menu besok, dan state maskot akurat."""
 
     def setUp(self) -> None:
         """Memuat katalog proyek dan menyiapkan target profil deterministik."""
@@ -30,10 +30,10 @@ class TestBalanceDanMaskot(unittest.TestCase):
         self.target = hitung_target_harian(profil)
 
     def test_evaluasi_4s5s_kosong_dan_lengkap(self) -> None:
-        """Memeriksa perhitungan skor 0/5 hingga 5/5 komponen 4 Sehat 5 Sempurna."""
+        """Memeriksa perhitungan skor 0/4 hingga 4/4 komponen Isi Piringku."""
         kosong = evaluasi_4s5s_harian([], self.katalog)
         self.assertEqual(kosong["jumlah_terpenuhi"], 0)
-        self.assertEqual(len(kosong["belum_terpenuhi"]), 5)
+        self.assertEqual(len(kosong["belum_terpenuhi"]), 4)
 
         entri_lengkap = [
             buat_entri(self.peta["MKN-012"], 1.0),  # Makanan Pokok, Lauk Pauk, Sayur-mayur
@@ -41,7 +41,7 @@ class TestBalanceDanMaskot(unittest.TestCase):
             buat_entri(self.peta["MKN-016"], 1.0),  # Susu
         ]
         lengkap = evaluasi_4s5s_harian(entri_lengkap, self.katalog)
-        self.assertEqual(lengkap["jumlah_terpenuhi"], 5)
+        self.assertEqual(lengkap["jumlah_terpenuhi"], 4)
         self.assertEqual(lengkap["belum_terpenuhi"], [])
         self.assertGreater(lengkap["total_serat_gram"], 6.0)
 
@@ -107,7 +107,7 @@ class TestBalanceDanMaskot(unittest.TestCase):
         m_idle = status_maskot_ceplok(entri_idle, self.target, eval_idle, minggu_kosong, jam_wib=16)
         self.assertEqual(m_idle["state"], "idle")
 
-        # 4. Happy ketika kalori ideal (90-110%) dan >=4 komponen 4S5S termasuk sayur/buah
+        # 4. Happy ketika kalori ideal (90-110%) dan >=4 komponen Isi Piringku termasuk sayur/buah
         entri_happy = [
             buat_entri(self.peta["MKN-012"], 2.0),  # 840 kkal (Pokok, Lauk, Sayur)
             buat_entri(self.peta["MKN-013"], 1.5),  # 675 kkal (Sayur, Lauk)

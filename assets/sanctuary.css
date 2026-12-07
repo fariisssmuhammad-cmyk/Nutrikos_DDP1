@@ -159,13 +159,31 @@ header[data-testid="stHeader"],
 .progress-fill {height:100%;border-radius:8px;transition:width 0.5s cubic-bezier(0.22,1,0.36,1);}
 .legend {display:flex;flex-wrap:wrap;gap:7px 12px;font-size:10px;color:#52666A;margin-top:12px;}
 .legend i {display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;}
-.folder-card,[class*="st-key-kartu_folder_"] {position:relative;margin-top:17px;background:#FCFBF7;border:1px solid #DCE4DE;border-radius:0 16px 16px 16px;padding:20px 16px 14px;box-shadow:0 6px 18px #26465308;transition:transform 0.2s cubic-bezier(0.22,1,0.36,1),box-shadow 0.2s ease,background-color 0.2s ease,border-color 0.2s ease;}
+.st-key-home_folder_row [data-testid="stHorizontalBlock"] {align-items:stretch!important;}
+.st-key-home_folder_row [data-testid="stColumn"] {display:flex!important;flex-direction:column!important;padding-top:17px!important;}
+.st-key-home_folder_row [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+.st-key-home_folder_row [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"] {
+ display:flex!important;flex-direction:column!important;flex:1 1 auto!important;height:100%!important;
+}
+.folder-card,[class*="st-key-kartu_folder_"] {
+ position:relative;margin-top:17px;background:#FCFBF7;border:1px solid #DCE4DE;border-radius:0 16px 16px 16px;padding:20px 16px 14px;box-shadow:0 6px 18px #26465308;
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;flex:1 1 auto!important;height:100%!important;box-sizing:border-box!important;
+ transition:transform 0.2s cubic-bezier(0.22,1,0.36,1),box-shadow 0.2s ease,background-color 0.2s ease,border-color 0.2s ease;
+}
+.st-key-home_folder_row [class*="st-key-kartu_folder_"] {margin-top:0!important;gap:0!important;}
 .folder-card::before,[class*="st-key-kartu_folder_"]::before {content:"";position:absolute;top:-14px;left:-1px;width:42%;height:15px;border-radius:9px 9px 0 0;background:var(--folder-accent);}
 .folder-card:hover,[class*="st-key-kartu_folder_"]:hover {transform:translateY(-2px);border-color:var(--folder-accent,#2A9D8F);box-shadow:0 12px 25px rgba(38,70,83,.14);}
 .folder-card:active,[class*="st-key-kartu_folder_"]:active {transform:translateY(1px) scale(0.97);}
 .st-key-kartu_folder_1 {--folder-accent:#2A9D8F;}.st-key-kartu_folder_2 {--folder-accent:#E76F51;}
 .st-key-kartu_folder_3 {--folder-accent:#8AB17D;}.st-key-kartu_folder_4 {--folder-accent:#F4A261;}
-.folder-number {color:#287271;font-size:11px;letter-spacing:.12em;}.folder-title {font-weight:700;font-size:15px;color:#264653;}
+.folder-number {color:#287271;font-size:11px;letter-spacing:.12em;}.folder-title {font-weight:700;font-size:15px;color:#264653;line-height:1.35;margin:4px 0 6px;}
+.folder-card-copy {display:flex;flex-direction:column;}
+[class*="st-key-kartu_folder_"] [data-testid="stMarkdown"],
+[class*="st-key-kartu_folder_"] [data-testid="stMarkdownContainer"] {margin:0!important;}
+[class*="st-key-kartu_folder_"] .folder-desc,
+[class*="st-key-kartu_folder_"] p.muted {min-height:2.8em;line-height:1.4;margin:0;}
+[class*="st-key-kartu_folder_"] [class*="st-key-btn_buka_folder_"],
+[class*="st-key-kartu_folder_"] > [data-testid="stElementContainer"]:last-child {margin-top:auto!important;padding-top:12px!important;width:100%!important;}
 /* Flouter hanya latar kartu; teks, ikon, kalender dan tombol tetap tajam. */
 [class*="st-key-bento_"],.st-key-top_header,[class*="st-key-kartu_folder_"],
 .st-key-auth_card {

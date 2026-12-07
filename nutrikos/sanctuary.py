@@ -27,7 +27,7 @@ LABELS = {"sehat": "Sehat", "seimbang": "Terlalu manis / kurang seimbang",
 MONTHS = ("", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus",
           "September", "Oktober", "November", "Desember")
 
-JOURNAL_GUIDE_VERSION = 9
+JOURNAL_GUIDE_VERSION = 10
 
 FOLDER_SPECS = {
     "Profil": {
@@ -50,13 +50,13 @@ FOLDER_SPECS = {
         "description": "Menu, porsi, dan cerita makan.",
         "color": "#E76F51",
     },
-    "Penyeimbang Mingguan & 4S5S": {
+    "Penyeimbang Gizi": {
         "number": 3,
         "slug": "mingguan",
         "stage": "folder03",
         "code": "FOLDER 03",
-        "title": "Penyeimbang 4S5S",
-        "tab_label": "FOLDER 03 · Penyeimbang 4S5S",
+        "title": "Penyeimbang Gizi",
+        "tab_label": "FOLDER 03 · Penyeimbang Gizi",
         "description": "Lihat keragaman menu mingguan.",
         "color": "#8AB17D",
     },
@@ -104,14 +104,14 @@ def nutrition_guide(data, catalog, day, total, evaluation):
          "Kebutuhan energi harian diperkirakan dari BMR dengan rumus Mifflin–St Jeor. "
          "Faktor aktivitas digunakan untuk menghitung TDEE, kemudian disesuaikan dengan target pada profil.",
          calorie_badge),
-        ("pillars", "Pantauan 4 Sehat 5 Sempurna",
-         f"{pillars}/5 pilar · {evaluation['total_serat_gram']:.1f} g serat",
-         "Pantau lima pilar: Makanan Pokok, Lauk Pauk, Sayur-mayur, Buah-buahan, dan Susu. "
+        ("pillars", "Pantauan Isi Piringku",
+         f"{pillars}/4 komponen · {evaluation['total_serat_gram']:.1f} g serat",
+         "Pedoman Gizi Seimbang Kemenkes membagi Isi Piringku menjadi empat komponen: Makanan Pokok, Lauk-Pauk, Sayuran, dan Buah-buahan. Susu termasuk Lauk-Pauk sebagai sumber protein. "
          f"Model aplikasi memakai acuan serat {evaluation['target_serat_gram']:g} g/hari untuk melengkapi pantauan variasi menu.",
-         "5/5 pilar tercatat" if pillars == 5 else f"{pillars}/5 pilar tercatat hari ini"),
+         "4/4 komponen tercatat" if pillars == 4 else f"{pillars}/4 komponen tercatat hari ini"),
         ("weekly", "Evaluasi Mingguan", weekly_summary,
          "Catatan tujuh hari terakhir sampai tanggal aktif membantu melihat variasi menu, "
-         "kelengkapan pilar, dan serat. Hasilnya digunakan untuk menentukan fokus menu penyeimbang berikutnya.",
+         "kelengkapan komponen, dan serat. Hasilnya digunakan untuk menentukan fokus menu penyeimbang berikutnya.",
          weekly_badge),
     )
     opened = st.session_state.setdefault("open_guide_keys", [])
@@ -400,7 +400,7 @@ def journey_statistics(data, catalog):
             favorite["portions"] += portions
             favorite["calories"] += entry["kalori_kkal"]
             history.append({"Tanggal": day, "Nama Makanan": name,
-                            "Komponen 4S5S": ", ".join(sorted(komponen_entri(entry, mapping))) or "—",
+                            "Komponen Isi Piringku": ", ".join(sorted(komponen_entri(entry, mapping))) or "—",
                             "Kalori": round(entry["kalori_kkal"], 1)})
     count = len(days)
     return {"days": count, "portions": sum(v["portions"] for v in favorites.values()),
@@ -423,7 +423,7 @@ def profile_statistics(root, account, data, catalog):
         metrics = [("📅 Total Hari Tercatat", f'{stats["days"]} hari'),
                    ("🍽️ Total Menu Dimakan", f'{stats["portions"]:g} porsi'),
                    ("🔥 Rata-rata Kalori Harian", f'{stats["calories"]:,.0f} kkal/hari'),
-                   ("🥗 Rata-rata Kelengkapan", f'{stats["pillars"]:.1f} / 5 komponen'),
+                   ("🥗 Rata-rata Kelengkapan", f'{stats["pillars"]:.1f} / 4 komponen'),
                    ("⚡ Streak Catat Terbaik", f'{stats["streak"]} hari'),
                    ("📸 Momen Foto Kuliner", f'{len(accounts.journal(root, account))} foto')]
         for start in (0, 3):
@@ -515,7 +515,7 @@ def calendar_preview(data, catalog, day, total, evaluation, navigate):
         st.html('<div class="mini-title">Intip Catatan Tanggal Terpilih</div>')
         st.caption(day)
         st.html(f'<div class="preview-totals">{total["kalori_kkal"]:,.0f} kkal'
-                f'<span>{evaluation["jumlah_terpenuhi"]}/5 pilar</span></div>')
+                f'<span>{evaluation["jumlah_terpenuhi"]}/4 komponen</span></div>')
         if entries:
             names = list(dict.fromkeys(item["nama_makanan"] for item in entries))
             st.html('<ul class="preview-menu">' + ''.join(f'<li>{escape(name)}</li>' for name in names[:3]) + '</ul>')
@@ -561,7 +561,7 @@ def ceplok_quick_message(day, catalog, missing, menu=False):
         candidates = [item for item in catalog if set(komponen_entri(item)).intersection(missing)]
         chosen = random.choice(candidates or catalog)
         text = f"Ide menu kos: {chosen['nama_makanan']}. "
-        text += "Menu ini membantu melengkapi pilar yang belum tercatat." if candidates else "Yuk, variasikan menu harianmu!"
+        text += "Menu ini membantu melengkapi komponen yang belum tercatat." if candidates else "Yuk, variasikan menu harianmu!"
     else:
         text = random.choice([
             "Pelan-pelan saja, satu kebiasaan baik hari ini tetap berarti. Semangat, anak kos!",
@@ -622,7 +622,7 @@ def assistant_widgets(data, catalog, day, total, evaluation):
             f'{"✓" if done else "○"}</span>{label}</div>'
             for done, label in (
                 (calorie_ok, "Kalori dalam rentang target harian"),
-                (evaluation["jumlah_terpenuhi"] == 5, "Lengkap 5 pilar 4 Sehat 5 Sempurna"),
+                (evaluation["jumlah_terpenuhi"] == 4, "Lengkap 4 komponen Isi Piringku"),
                 (evaluation["total_serat_gram"] >= evaluation["target_serat_gram"], "Serat harian ≥ 25 g"),
             )))
 
@@ -705,7 +705,7 @@ def home(data, catalog, day, info, transition, sequence, root, account, navigate
         for label, current, maximum, color, unit in (
             ("Kalori", total["kalori_kkal"], target, "#F4A261", "kkal"),
             ("Serat", evaluation["total_serat_gram"], evaluation["target_serat_gram"], "#8AB17D", "g"),
-            ("Kelengkapan 4S5S", evaluation["jumlah_terpenuhi"], 5, "#2A9D8F", "komponen"),
+            ("Kelengkapan Isi Piringku", evaluation["jumlah_terpenuhi"], 4, "#2A9D8F", "komponen"),
         ):
             percent = min(100, current / maximum * 100) if maximum else 0
             st.html(f'<div class="progress-label"><span>{label}</span><span>{current:,.0f} / {maximum:,.0f} {unit}</span></div>'
@@ -723,14 +723,17 @@ def home(data, catalog, day, info, transition, sequence, root, account, navigate
     with location_slot:
         location_card(selected_photo, root, account, navigate)
     nutrition_guide(data, catalog, day, total, evaluation)
-    for col, (target_page, spec) in zip(st.columns(4), FOLDER_SPECS.items()):
-        number = spec["number"]
-        color = spec["color"]
-        with col.container(key=f"kartu_folder_{number}", height="stretch"):
-            st.markdown(
-                f'<div class="folder-number" style="color:{color};font-weight:750;">{escape(spec["code"])}</div>'
-                f'<div class="folder-title">{escape(spec["title"])}</div>'
-                f'<p class="muted">{escape(spec["description"])}</p>',
-                unsafe_allow_html=True,
-            )
-            st.button("Buka folder →", key=f"btn_buka_folder_{number}", on_click=navigate, args=(target_page,), width="stretch")
+    with st.container(key="home_folder_row"):
+        for col, (target_page, spec) in zip(st.columns(4), FOLDER_SPECS.items()):
+            number = spec["number"]
+            color = spec["color"]
+            with col.container(key=f"kartu_folder_{number}", height="stretch"):
+                st.markdown(
+                    f'<div class="folder-card-copy">'
+                    f'<div class="folder-number" style="color:{color};font-weight:750;">{escape(spec["code"])}</div>'
+                    f'<div class="folder-title">{escape(spec["title"])}</div>'
+                    f'<p class="muted folder-desc">{escape(spec["description"])}</p>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+                st.button("Buka folder →", key=f"btn_buka_folder_{number}", on_click=navigate, args=(target_page,), width="stretch")

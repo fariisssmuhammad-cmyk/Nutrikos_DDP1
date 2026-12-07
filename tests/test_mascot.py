@@ -18,12 +18,12 @@ class TestContextMascot(unittest.TestCase):
 
     def test_priority_and_keywords(self):
         for word in ("GEPREK", "sambal", "seblak", "pedas", "balado", "mercon", "rica", "cabe", "cabai"):
-            self.assertEqual(self.mood([word, "kopi"], 0, 1200, pillars=5), "kepedasan")
-        self.assertEqual(self.mood(["kopi"], 0, 1151, pillars=5), "kekenyangan")
+            self.assertEqual(self.mood([word, "kopi"], 0, 1200, pillars=4), "kepedasan")
+        self.assertEqual(self.mood(["kopi"], 0, 1151, pillars=4), "kekenyangan")
         for word in ("KOPI", "coffee", "americano", "latte", "espresso", "matcha"):
-            self.assertEqual(self.mood([word], 0, 1150, pillars=5), "kafein")
-        self.assertEqual(self.mood(["nasi"], 2, pillars=5), "haus")
-        self.assertEqual(self.mood(["nasi"], 3, pillars=5), "sehat_komplit")
+            self.assertEqual(self.mood([word], 0, 1150, pillars=4), "kafein")
+        self.assertEqual(self.mood(["nasi"], 2, pillars=4), "haus")
+        self.assertEqual(self.mood(["nasi"], 3, pillars=4), "sehat_komplit")
         self.assertEqual(self.mood(["nasi"], 3, 1150), "idle")
         self.assertEqual(self.mood([], 0), "idle")
         for target in (None, 0):
@@ -50,10 +50,10 @@ class TestContextMascot(unittest.TestCase):
         self.assertIn("max-width: 245px", _CSS_MASKOT)
 
     def test_accessories_independent_and_svg_single_line(self):
-        chef = render_svg_ceplok("idle", pillars=5)
+        chef = render_svg_ceplok("idle", pillars=4)
         study = render_svg_ceplok("kafein")
         streak = render_svg_ceplok("idle", streak_days=3)
-        combined = render_svg_ceplok("kafein", pillars=5, streak_days=3)
+        combined = render_svg_ceplok("kafein", pillars=4, streak_days=3)
         for svg in (chef, study, streak, combined):
             ElementTree.fromstring(svg)
             self.assertFalse(any(line.startswith("    ") for line in svg.splitlines()))

@@ -109,6 +109,8 @@ def buat_entri(makanan: dict[str, Any], porsi: float) -> dict[str, Any]:
         entri["serat_gram"] = angka(float(makanan["serat_gram"]) * jumlah, "serat_gram")
     if "komponen_4s5s" in makanan:
         entri["komponen_4s5s"] = list(makanan["komponen_4s5s"])
+    if "komponen_isi_piringku" in makanan:
+        entri["komponen_isi_piringku"] = list(makanan["komponen_isi_piringku"])
     if "tag_pola" in makanan:
         entri["tag_pola"] = list(makanan["tag_pola"])
     return entri

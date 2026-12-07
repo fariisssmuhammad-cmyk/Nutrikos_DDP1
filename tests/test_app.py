@@ -197,6 +197,25 @@ class TestApp(unittest.TestCase):
         self.tombol("Coba profil contoh").click().run()
         self.assertEqual(len(self.at.exception), 0)
 
+    def test_meal_builder_saves_to_active_date(self):
+        from nutrikos import accounts
+        from nutrikos.storage import muat_pengguna
+        self.contoh()
+        self.at.sidebar.button(key="nav_2").click().run()
+        self.at.sidebar.date_input[0].set_value(date(2024, 3, 12)).run()
+        next(w for w in self.at.multiselect if w.label == "Pilih bahan penyusun").set_value(["BHN-001"]).run()
+        next(w for w in self.at.text_input if w.label == "Nama hidangan").set_value("Nasi uji")
+        self.at.number_input(key="berat_BHN-001").set_value(150.0).run()
+        self.tombol("Simpan hidangan ke catatan").click().run()
+        self.assertFalse(self.at.exception)
+        account_folder = accounts.account_dir(Path(self.tmp.name), self.at.session_state["account"])
+        saved, _ = muat_pengguna(account_folder / "nutrition.json")
+        entry, = saved["riwayat_log"]["2024-03-12"]
+        self.assertEqual(entry["kalori_kkal"], 270)
+        self.assertEqual(entry["komponen_isi_piringku"], ["Makanan Pokok"])
+        self.assertEqual(entry["bahan_per_porsi"][0]["gram"], 150)
+        self.assertFalse(self.at.session_state["dirty"])
+
     def test_profil_log_edit_hapus_dan_grafik(self) -> None:
         """Menguji porsi, rerun tanpa duplikasi, identitas entri, serta halaman grafik."""
         self.contoh()
@@ -350,7 +369,7 @@ class TestApp(unittest.TestCase):
         expected_tabs = (
             ("nav_1", "profil", "#2A9D8F", "FOLDER 01 · Profil &amp; Target Gizi"),
             ("nav_2", "catatan", "#E76F51", "FOLDER 02 · Catatan Makanan"),
-            ("nav_3", "mingguan", "#8AB17D", "FOLDER 03 · Penyeimbang 4S5S"),
+            ("nav_3", "mingguan", "#8AB17D", "FOLDER 03 · Penyeimbang Gizi"),
             ("nav_4", "analisis", "#F4A261", "FOLDER 04 · Analisis &amp; Riwayat"),
         )
         for nav_key, slug, color, escaped_label in expected_tabs:

@@ -25,13 +25,14 @@ if getattr(account_ui, "DEMO_IDENTITY_VERSION", None) != 1:
 # Streamlit dapat mengganti sys.modules saat hot reload sementara atribut paket
 # masih menunjuk modul lama. Ambil modul tema langsung dari cache modul aktif.
 sanctuary = import_module("nutrikos.sanctuary")
-if getattr(sanctuary, "JOURNAL_GUIDE_VERSION", None) != 9:
+if getattr(sanctuary, "JOURNAL_GUIDE_VERSION", None) != 10:
     sanctuary = reload(sanctuary)
 
 from nutrikos.balance import (
     analisis_mingguan,
     buat_contoh_mingguan,
     evaluasi_4s5s_harian,
+    komponen_entri,
     peta_katalog,
     rentang_mingguan,
     sapaan_waktu_wib,
@@ -53,6 +54,7 @@ from nutrikos.core import (
     total_asupan,
     ubah_porsi,
 )
+from nutrikos.ingredients import build_meal, ingredient_totals, load_ingredients
 from nutrikos.mascot import tampilkan_maskot_ceplok
 from nutrikos.storage import (
     KesalahanData,
@@ -62,7 +64,7 @@ from nutrikos.storage import (
     muat_pengguna,
     simpan_pengguna,
 )
-from nutrikos.validation import AKTIVITAS, KOMPONEN_4S5S, TUJUAN
+from nutrikos.validation import AKTIVITAS, KOMPONEN_ISI_PIRINGKU, TUJUAN
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("NUTRIKOS_DATA_DIR", str(ROOT / "data")))
@@ -71,7 +73,7 @@ DAFTAR_HALAMAN: tuple[str, ...] = (
     "Beranda",
     "Profil",
     "Catatan Makanan",
-    "Penyeimbang Mingguan & 4S5S",
+    "Penyeimbang Gizi",
     "Analisis & Riwayat",
 )
 
@@ -79,7 +81,7 @@ LABEL_NAVIGASI: dict[str, str] = {
     "Beranda": "🏠  Beranda Dapur",
     "Profil": "👤  Profil & Target Gizi",
     "Catatan Makanan": "🍱  Catatan Makanan",
-    "Penyeimbang Mingguan & 4S5S": "🥗  Penyeimbang 4S5S",
+    "Penyeimbang Gizi": "🥗  Penyeimbang Gizi",
     "Analisis & Riwayat": "📊  Analisis & Riwayat",
 }
 
@@ -90,10 +92,9 @@ SLUG_FOLDER: dict[str, tuple[str, str]] = {
 
 IKON_4S5S: dict[str, str] = {
     "Makanan Pokok": ":material/rice_bowl:",
-    "Lauk Pauk": ":material/egg_alt:",
-    "Sayur-mayur": ":material/eco:",
+    "Lauk-Pauk": ":material/egg_alt:",
+    "Sayuran": ":material/eco:",
     "Buah-buahan": ":material/nutrition:",
-    "Susu": ":material/local_drink:",
 }
 
 def pasang_tema_cozy_kitchen() -> None:
@@ -171,10 +172,10 @@ def halaman_beranda(
 
 
 def panel_status_4s5s(eval_4s5s: dict[str, Any]) -> None:
-    """Menampilkan kartu status kelengkapan lima pilar 4 Sehat 5 Sempurna dan serat harian."""
-    st.subheader("Keseimbangan 4 Sehat 5 Sempurna hari ini")
-    kolom = st.columns(5)
-    for indeks, komp in enumerate(KOMPONEN_4S5S):
+    """Menampilkan kartu status kelengkapan empat komponen Isi Piringku dan serat harian."""
+    st.subheader("Keseimbangan Isi Piringku hari ini")
+    kolom = st.columns(len(KOMPONEN_ISI_PIRINGKU))
+    for indeks, komp in enumerate(KOMPONEN_ISI_PIRINGKU):
         terpenuhi = eval_4s5s["status_komponen"][komp]
         porsi = eval_4s5s["porsi_komponen"][komp]
         ikon = IKON_4S5S.get(komp, ":material/check_circle:")
@@ -190,7 +191,7 @@ def panel_status_4s5s(eval_4s5s: dict[str, Any]) -> None:
         rasio_serat,
         text=(
             f"Serat harian: {eval_4s5s['total_serat_gram']:.1f} g / {TARGET_SERAT_HARIAN:.0f} g "
-            f"({eval_4s5s['persen_serat']:.0f}%) · Kelengkapan 4S5S: {eval_4s5s['jumlah_terpenuhi']}/5 komponen"
+            f"({eval_4s5s['persen_serat']:.0f}%) · Kelengkapan Isi Piringku: {eval_4s5s['jumlah_terpenuhi']}/4 komponen"
         ),
     )
 
@@ -213,8 +214,8 @@ def ringkasan(
     )
     eval_4s5s = evaluasi_4s5s_harian(entri, katalog)
     d.metric(
-        "Skor 4S5S & serat",
-        f"{eval_4s5s['jumlah_terpenuhi']}/5 komponen",
+        "Skor Isi Piringku & serat",
+        f"{eval_4s5s['jumlah_terpenuhi']}/4 komponen",
         f"{eval_4s5s['total_serat_gram']:.1f} g serat",
         border=True,
     )
@@ -240,7 +241,7 @@ def ringkasan(
         st.info("Protein tercatat belum mencapai 75% target model. " + saran, icon=":material/egg_alt:")
     if eval_4s5s["belum_terpenuhi"]:
         st.warning(
-            "Komponen 4 Sehat 5 Sempurna yang masih kosong hari ini: **"
+            "Komponen Isi Piringku yang masih kosong hari ini: **"
             + ", ".join(eval_4s5s["belum_terpenuhi"])
             + "**.",
             icon=":material/eco:",
@@ -332,7 +333,7 @@ def galeri_menu_interaktif(
     kiri, kanan = st.columns([2, 1], vertical_alignment="bottom")
     kategori_filter = kiri.segmented_control(
         "Filter komponen menu",
-        options=["Rekomendasi Penyeimbang", "Semua", "Sayur-mayur", "Buah-buahan", "Lauk Pauk", "Makanan Pokok", "Susu"],
+        options=["Rekomendasi Penyeimbang", "Semua", "Sayuran", "Buah-buahan", "Lauk-Pauk", "Makanan Pokok"],
         default="Rekomendasi Penyeimbang" if mingguan["mode_wajib_serat_besok"] else "Semua",
         key="filter_menu_interaktif",
     )
@@ -345,7 +346,7 @@ def galeri_menu_interaktif(
     if kunci_serat:
         st.info(
             "Mode Penyeimbang Serat aktif: menu tinggi minyak/gorengan, mie instan, dan minuman manis dikunci "
-            "sementara pada pilihan cepat agar asupan kembali seimbang sesuai 4 Sehat 5 Sempurna.",
+            "sementara pada pilihan cepat agar asupan kembali seimbang sesuai Isi Piringku.",
             icon=":material/eco:",
         )
 
@@ -354,7 +355,7 @@ def galeri_menu_interaktif(
 
     daftar_tampil: list[dict[str, Any]] = []
     for item in katalog:
-        komp = item.get("komponen_4s5s", [])
+        komp = komponen_entri(item)
         if kategori_filter == "Rekomendasi Penyeimbang":
             if item["id_makanan"] not in id_rekomendasi:
                 continue
@@ -371,7 +372,7 @@ def galeri_menu_interaktif(
         for item in daftar_tampil[:9]:
             dibatasi = kunci_serat and item["id_makanan"] in id_dibatasi
             direkomendasikan = item["id_makanan"] in id_rekomendasi
-            komp_teks = ", ".join(item.get("komponen_4s5s", [])) or "Minuman / Pelengkap"
+            komp_teks = ", ".join(komponen_entri(item)) or "Minuman / Pelengkap"
             serat = float(item.get("serat_gram", 0.0))
             with st.container(border=True):
                 st.markdown(f"**{item['nama_makanan']}**")
@@ -396,9 +397,44 @@ def galeri_menu_interaktif(
                     st.rerun()
 
 
-def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: str) -> None:
-    """Menangani tambah, ubah porsi, hapus entri, dan pemantauan 4 Sehat 5 Sempurna harian."""
-    st.header("Catatan makanan & 4 Sehat 5 Sempurna")
+@st.cache_data
+def katalog_bahan():
+    return load_ingredients()
+
+
+def meal_builder(data, tanggal, user_file):
+    catalog = katalog_bahan()
+    selected = st.multiselect("Pilih bahan penyusun", options=list(catalog),
+                              format_func=lambda key: catalog[key]["nama"])
+    if not selected:
+        st.caption("Pilih bahan untuk menghitung gizi hidangan berdasarkan beratnya.")
+        return
+    name = st.text_input("Nama hidangan", max_chars=200, placeholder="Misalnya nasi, tempe, dan bayam")
+    weights = {}
+    for key in selected:
+        weights[key] = st.number_input(f"Berat {catalog[key]['nama']} (g)", min_value=0.1,
+                                       value=100.0, step=5.0, key=f"berat_{key}")
+    total = ingredient_totals(catalog, weights)
+    st.write(f"**{total['kalori_kkal']:.1f} kkal** · Protein {total['protein_gram']:.1f} g · "
+             f"Karbohidrat {total['karbo_gram']:.1f} g · Lemak {total['lemak_gram']:.1f} g · "
+             f"Serat {total['serat_gram']:.1f} g")
+    if st.button("Simpan hidangan ke catatan", type="primary", disabled=not name.strip()):
+        entry = build_meal(name, catalog, weights)
+        updated = deepcopy(data)
+        updated["riwayat_log"].setdefault(tanggal, []).append(entry)
+        try:
+            version = simpan_pengguna(updated, user_file, st.session_state["versi"])
+        except (ValueError, KesalahanData) as exc:
+            st.error(str(exc))
+        else:
+            st.session_state.update(data=updated, versi=version, dirty=False)
+            st.toast("Hidangan tersimpan.")
+            st.rerun()
+
+
+def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: str, user_file: Path) -> None:
+    """Menangani tambah, ubah porsi, hapus entri, dan pemantauan Isi Piringku harian."""
+    st.header("Catatan makanan & Isi Piringku")
     st.caption(f"Tanggal catatan: {tanggal} · 1 porsi mengacu pada keterangan contoh dalam katalog.")
 
     target = data["profil"]["target_harian"]
@@ -414,26 +450,30 @@ def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: st
 
     panel_status_4s5s(eval_4s5s)
 
-    with st.form("tambah_katalog"):
-        pilihan = {
-            (
-                f'{m["id_makanan"]} · {m["nama_makanan"]} — {m["kategori"]} '
-                f'({m.get("serat_gram", 0.0):.1f} g serat)'
-            ): m
-            for m in katalog
-        }
-        label = st.selectbox("Pilih makanan dari katalog", list(pilihan))
-        porsi = st.number_input("Jumlah porsi", min_value=0.1, max_value=100.0, value=1.0, step=0.25)
-        ditambah = st.form_submit_button("Tambahkan makanan", type="primary")
-    if ditambah:
-        data["riwayat_log"].setdefault(tanggal, []).append(buat_entri(pilihan[label], porsi))
-        tandai_perubahan()
-        st.rerun()
+    builder, cepat, manual = st.tabs(["Racik dari Bahan", "Katalog Menu Cepat", "Input Manual"])
+    with builder:
+        meal_builder(data, tanggal, user_file)
+    with cepat:
+        with st.form("tambah_katalog"):
+            pilihan = {
+                (
+                    f'{m["id_makanan"]} · {m["nama_makanan"]} — {m["kategori"]} '
+                    f'({m.get("serat_gram", 0.0):.1f} g serat)'
+                ): m
+                for m in katalog
+            }
+            label = st.selectbox("Pilih makanan dari katalog", list(pilihan))
+            porsi = st.number_input("Jumlah porsi", min_value=0.1, max_value=100.0, value=1.0, step=0.25)
+            ditambah = st.form_submit_button("Tambahkan makanan", type="primary")
+        if ditambah:
+            data["riwayat_log"].setdefault(tanggal, []).append(buat_entri(pilihan[label], porsi))
+            tandai_perubahan()
+            st.rerun()
 
-    with st.expander("Pilih cepat dari kartu menu & mode penyeimbang"):
-        galeri_menu_interaktif(data, katalog, tanggal, mingguan)
+        with st.expander("Pilih cepat dari kartu menu & mode penyeimbang"):
+            galeri_menu_interaktif(data, katalog, tanggal, mingguan)
 
-    with st.expander("Makanan tidak ditemukan? Tambah manual"):
+    with manual:
         st.caption("Masukkan gizi per SATU porsi yang kamu definisikan. Gunakan label produk atau sumber yang jelas.")
         with st.form("manual"):
             nama = st.text_input("Nama makanan dan ukuran porsi", max_chars=200)
@@ -445,8 +485,8 @@ def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: st
             serat = k1.number_input("Serat per porsi (g)", 0.0, 200.0, 0.0, step=0.5)
             jumlah = k2.number_input("Porsi makanan manual", 0.1, 100.0, 1.0, step=0.25)
             komponen_manual = st.multiselect(
-                "Termasuk komponen 4 Sehat 5 Sempurna (opsional)",
-                options=list(KOMPONEN_4S5S),
+                "Termasuk komponen Isi Piringku (opsional)",
+                options=list(KOMPONEN_ISI_PIRINGKU),
             )
             manual_submit = st.form_submit_button("Tambahkan manual")
         if manual_submit:
@@ -459,7 +499,7 @@ def halaman_log(data: dict[str, Any], katalog: list[dict[str, Any]], tanggal: st
                 "karbo_gram": karbo,
                 "lemak_gram": lemak,
                 "serat_gram": serat,
-                "komponen_4s5s": komponen_manual,
+                "komponen_isi_piringku": komponen_manual,
             }
             try:
                 entri_baru = buat_entri(makanan, jumlah)
@@ -523,7 +563,7 @@ def halaman_penyeimbang_mingguan(
         with kiri_aksi:
             katalog_map = peta_katalog(katalog)
             opsi_menu = {
-                f'{m["nama_makanan"]} ({", ".join(m.get("komponen_4s5s", [])) or "Minuman"})': m["id_makanan"]
+                f'{m["nama_makanan"]} ({", ".join(komponen_entri(m)) or "Minuman"})': m["id_makanan"]
                 for m in katalog
             }
             pilihan_mingguan = st.multiselect(
@@ -590,7 +630,7 @@ def halaman_penyeimbang_mingguan(
         )
 
     g1, g2 = st.columns(2)
-    grafik_bertema(g1, grafik_4s5s_mingguan(mingguan["hari_4s5s"], mingguan["hari_aktif"]), "Grafik keterpenuhan 5 komponen 4 Sehat 5 Sempurna dalam 7 hari terakhir")
+    grafik_bertema(g1, grafik_4s5s_mingguan(mingguan["hari_4s5s"], mingguan["hari_aktif"]), "Grafik keterpenuhan 4 komponen Isi Piringku dalam 7 hari terakhir")
     grafik_bertema(g2, grafik_serat_mingguan(data["riwayat_log"], mingguan["daftar_tanggal"], katalog), "Grafik asupan serat harian selama 7 hari terakhir")
 
     kiri_rekap, kanan_kurangi = st.columns([3, 2])
@@ -603,7 +643,7 @@ def halaman_penyeimbang_mingguan(
                 "Hari makan": f'{item["jumlah_hari"]} hari',
                 "Total kalori (kkal)": round(item["total_kalori"], 1),
                 "Total serat (g)": round(item["total_serat"], 1),
-                "4 Sehat 5 Sempurna": ", ".join(item["komponen_4s5s"]) or "Pelengkap",
+                "Isi Piringku": ", ".join(item["komponen_4s5s"]) or "Pelengkap",
             }
             for item in mingguan["frekuensi_makanan"]
         ]
@@ -634,7 +674,7 @@ def halaman_penyeimbang_mingguan(
     )
     with st.grid(3):
         for rekom in mingguan["menu_penyeimbang_besok"][:6]:
-            komp_rekom = ", ".join(rekom.get("komponen_4s5s", []))
+            komp_rekom = ", ".join(komponen_entri(rekom))
             with st.container(border=True):
                 st.markdown(f"**{rekom['nama_makanan']}**")
                 st.badge(
@@ -701,7 +741,7 @@ def halaman_analisis(
         rekap.append({
             "Tanggal": hari,
             "Jumlah entri": len(catatan),
-            "Komponen 4S5S": f"{eval_hari['jumlah_terpenuhi']}/5",
+            "Komponen Isi Piringku": f"{eval_hari['jumlah_terpenuhi']}/4",
             **total_asupan(catatan),
         })
     if rekap:
@@ -726,7 +766,7 @@ def info_maskot_awal(jam_wib: int) -> dict[str, Any]:
         "daftar_tips": [
             pesan,
             "Klik 'Coba profil contoh' di sidebar kiri untuk langsung mencoba simulasi NutriKos!",
-            "Buka salah satu Folder di bawah untuk mencatat makan harian dan cek 4 Sehat 5 Sempurna!",
+            "Buka salah satu Folder di bawah untuk mencatat makan harian dan cek Isi Piringku!",
             "NutriKos membantumu menyeimbangkan porsi kalori, protein, serat, dan menu mingguan anak kos.",
         ],
     }
@@ -933,8 +973,8 @@ def main() -> None:
                             icon=":material/person_add:",
                         )
                     elif halaman == "Catatan Makanan":
-                        halaman_log(data, katalog, tanggal)
-                    elif halaman == "Penyeimbang Mingguan & 4S5S":
+                        halaman_log(data, katalog, tanggal, user_file)
+                    elif halaman == "Penyeimbang Gizi":
                         halaman_penyeimbang_mingguan(data, katalog, tanggal)
                     else:
                         halaman_analisis(data, tanggal, katalog)

@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 
 from nutrikos.balance import evaluasi_4s5s_harian
 from nutrikos.core import TARGET_SERAT_HARIAN, energi_makro
-from nutrikos.validation import KOMPONEN_4S5S
+from nutrikos.validation import KOMPONEN_ISI_PIRINGKU
 
 
 def grafik_makro(total: dict[str, float]) -> go.Figure:
@@ -55,9 +55,9 @@ def grafik_target(total: dict[str, float], target: dict[str, float]) -> go.Figur
 
 
 def grafik_4s5s_mingguan(hari_4s5s: dict[str, int], hari_aktif: int) -> go.Figure:
-    """Membuat grafik batang horizontal cakupan 5 komponen 4 Sehat 5 Sempurna selama 7 hari."""
+    """Membuat grafik batang horizontal cakupan 4 komponen Isi Piringku selama 7 hari."""
     batas_acuan = max(hari_aktif, 1)
-    komponen = list(KOMPONEN_4S5S)
+    komponen = list(KOMPONEN_ISI_PIRINGKU)
     nilai = [hari_4s5s.get(k, 0) for k in komponen]
     warna = [
         "#8AB17D" if hari_4s5s.get(k, 0) >= max(1, (batas_acuan + 1) // 2) else "#E76F51"
@@ -73,7 +73,7 @@ def grafik_4s5s_mingguan(hari_4s5s: dict[str, int], hari_aktif: int) -> go.Figur
         hovertemplate="%{y}: %{x} hari tercatat<extra></extra>",
     ))
     gambar.update_layout(
-        title="Keterpenuhan komponen 4 Sehat 5 Sempurna (7 hari terakhir)",
+        title="Keterpenuhan komponen Isi Piringku (7 hari terakhir)",
         xaxis=dict(title="Jumlah hari terpenuhi", range=[0, max(7, batas_acuan)]),
         height=340,
         margin=dict(t=55, b=30, l=20, r=20),

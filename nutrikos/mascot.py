@@ -17,9 +17,14 @@ def contextual_mascot_info(info, meals, glasses, calories=0, target=None, pillar
                            streak_days: int = 0, current_hour: int | None = None,
                            current_minute: int | None = None):
     """Ekspresi karakter dari catatan; tidak mengubah perhitungan atau menilai tubuh."""
-    names = " ".join(str(item.get("nama_makanan", "")) if isinstance(item, dict) else str(item)
-                     for item in meals).casefold()
-    words = set(re.findall(r"[^\W\d_]+", names))
+    names = []
+    for meal in meals:
+        if isinstance(meal, dict):
+            names.append(str(meal.get("nama_makanan", "")))
+            names.extend(item["nama"] for item in meal.get("bahan_per_porsi", []))
+        else:
+            names.append(str(meal))
+    words = set(re.findall(r"[^\W\d_]+", " ".join(names).casefold()))
     mood = None
     if words.intersection({"geprek", "sambal", "seblak", "pedas", "balado", "mercon", "rica", "cabe", "cabai"}):
         mood, label, message = "kepedasan", "Wah, menu pedas!", "Huu… menu pedas terdeteksi! Nikmati perlahan dan ambil jeda kalau terasa kurang nyaman."
@@ -29,8 +34,8 @@ def contextual_mascot_info(info, meals, glasses, calories=0, target=None, pillar
         mood, label, message = "kafein", "Teman Nugas", "Ada kopi atau matcha di catatanmu. Sempatkan istirahat di sela tugas; kafein bukan pengganti tidur."
     elif meals and glasses <= 2:
         mood, label, message = "haus", "Jeda Minum", "Sudah sempat minum? Sediakan air di dekatmu dan catat jika ada yang belum masuk jurnal."
-    elif pillars == 5:
-        mood, label, message = "sehat_komplit", "Ragam Menu Tercatat", "Lima pilar sudah tercatat. Senangnya melihat cerita menu yang beragam!"
+    elif pillars == 4:
+        mood, label, message = "sehat_komplit", "Ragam Menu Tercatat", "Empat komponen Isi Piringku sudah tercatat. Senangnya melihat cerita menu yang beragam!"
     result = dict(info)
     if mood:
         result.update(state=mood, label_status=label, pesan_utama=message, daftar_tips=[message])
@@ -335,7 +340,7 @@ def render_svg_ceplok(nama_sprite: str = "idle", ukuran_px: int = 128,
             decoration = '<path class="ceplok-effect" d="M5 8h1v2h2v1H6v2H5v-2H3v-1h2z M26 14h1v2h2v1h-2v2h-1v-2h-2v-1h2z" fill="#E9C46A"/>'
     steam = '<g class="ceplok-steam-pixel" fill="none" stroke="#FCFBF7" stroke-width=".7"><path d="M12 7V5h1V3"/><path class="steam-second" d="M19 7V5h1V3"/></g>'
     accessories = ""
-    if pillars == 5:
+    if pillars == 4:
         accessories += '<g id="acc-chef-hat" shape-rendering="crispEdges"><path d="M9 5V1h2v-2h3v-2h5v2h3v2h2v4z" fill="#FFFDF7" stroke="#264653" stroke-width=".8"/><path d="M10 4h13v2H10z" fill="#E9C46A"/></g>'
     if nama_sprite == "kafein":
         accessories += '<g id="acc-study-glasses" fill="none" stroke="#264653" stroke-width=".8"><path d="M10 14h5v4h-5z M17 14h5v4h-5z M15 15h2 M9 15H7 M22 15h2"/></g>'
@@ -343,7 +348,7 @@ def render_svg_ceplok(nama_sprite: str = "idle", ukuran_px: int = 128,
         accessories += '<g id="acc-streak-pin" shape-rendering="crispEdges"><path d="M27 19h2v2h2v2h-2v2h-2v-2h-2v-2h2z" fill="#E9C46A" stroke="#264653" stroke-width=".6"/></g>'
     isi = "".join(elemen_rect) + '<g class="ceplok-eyes">' + "".join(eyes) + '</g>' + decoration + steam + accessories
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-5 if pillars == 5 else 0} 32 {37 if pillars == 5 else 32}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-5 if pillars == 4 else 0} 32 {37 if pillars == 4 else 32}" '
         f'width="{ukuran_px}" height="{ukuran_px}" shape-rendering="crispEdges" '
         f'style="image-rendering: pixelated; display: block;" role="img" '
         f'aria-label="Maskot Telur Ceplok ({nama_sprite})">{isi}</svg>'

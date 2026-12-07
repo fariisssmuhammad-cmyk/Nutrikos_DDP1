@@ -9,7 +9,7 @@ class TestCalendar(unittest.TestCase):
         expected = {
             "Profil": ("#2A9D8F", "folder01", "FOLDER 01 · Profil & Target Gizi"),
             "Catatan Makanan": ("#E76F51", "folder02", "FOLDER 02 · Catatan Makanan"),
-            "Penyeimbang Mingguan & 4S5S": ("#8AB17D", "folder03", "FOLDER 03 · Penyeimbang 4S5S"),
+            "Penyeimbang Gizi": ("#8AB17D", "folder03", "FOLDER 03 · Penyeimbang Gizi"),
             "Analisis & Riwayat": ("#F4A261", "folder04", "FOLDER 04 · Analisis & Riwayat"),
         }
         for page, (color, stage, label) in expected.items():
@@ -30,6 +30,16 @@ class TestCalendar(unittest.TestCase):
         ):
             self.assertIn(token, css)
         self.assertNotIn(".st-key-folder_header_profil", css)
+
+    def test_home_folder_cards_bottom_aligned_buttons(self):
+        css = (Path(__file__).resolve().parents[1] / "assets" / "sanctuary.css").read_text(encoding="utf-8")
+        for token in (
+            ".st-key-home_folder_row",
+            "justify-content:space-between!important",
+            "min-height:2.8em;line-height:1.4",
+            "margin-top:auto!important;padding-top:12px!important",
+        ):
+            self.assertIn(token, css)
 
     def test_sidebar_expand_button_remains_visible_and_clickable(self):
         import re
