@@ -28,7 +28,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan. Nama katalog lebih spesifik; referensi nasi umum."
     },
     "nama_referensi": "Nasi",
-    "halaman_pdf_sumber": 17
+    "halaman_pdf_sumber": 17,
+    "gizi_per_100g": {
+      "kalori_kkal": 180.0,
+      "protein_gram": 3.0,
+      "lemak_gram": 0.3,
+      "karbo_gram": 39.8,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 AP001 (Nasi putih)"
   },
   {
     "id": "BHN-002",
@@ -51,7 +60,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171474",
     "ndb_number": "5057",
-    "nama_referensi": "Chicken, broilers or fryers, breast, meat and skin, raw"
+    "nama_referensi": "Chicken, broilers or fryers, breast, meat and skin, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 172.0,
+      "protein_gram": 20.9,
+      "lemak_gram": 9.3,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171474 (Dada ayam mentah dengan kulit)"
   },
   {
     "id": "BHN-003",
@@ -72,7 +90,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Tempe kedelai murni, mentah",
-    "halaman_pdf_sumber": 32
+    "halaman_pdf_sumber": 32,
+    "gizi_per_100g": {
+      "kalori_kkal": 201.0,
+      "protein_gram": 20.8,
+      "lemak_gram": 8.8,
+      "karbo_gram": 13.5,
+      "serat_gram": 1.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP077 (Tempe kedelai murni mentah)"
   },
   {
     "id": "BHN-004",
@@ -95,7 +122,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "173944",
     "ndb_number": "9040",
-    "nama_referensi": "Bananas, raw"
+    "nama_referensi": "Bananas, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 89.0,
+      "protein_gram": 1.1,
+      "lemak_gram": 0.3,
+      "karbo_gram": 22.8,
+      "serat_gram": 2.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 173944 (Pisang segar)"
   },
   {
     "id": "BHN-005",
@@ -117,7 +153,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Tahu, mentah",
-    "halaman_pdf_sumber": 32
+    "halaman_pdf_sumber": 32,
+    "gizi_per_100g": {
+      "kalori_kkal": 80.0,
+      "protein_gram": 10.9,
+      "lemak_gram": 4.7,
+      "karbo_gram": 0.8,
+      "serat_gram": 0.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP061 (Tahu mentah)"
   },
   {
     "id": "BHN-006",
@@ -147,7 +192,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Alpukat, segar",
-    "halaman_pdf_sumber": 44
+    "halaman_pdf_sumber": 44,
+    "gizi_per_100g": {
+      "kalori_kkal": 85.0,
+      "protein_gram": 0.9,
+      "lemak_gram": 6.5,
+      "karbo_gram": 7.7,
+      "serat_gram": 1.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER001 (Alpukat segar)"
   },
   {
     "id": "BHN-007",
@@ -171,7 +225,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "174832",
     "ndb_number": "14091",
-    "nama_referensi": "Beverages, almond milk, unsweetened, shelf stable"
+    "nama_referensi": "Beverages, almond milk, unsweetened, shelf stable",
+    "gizi_per_100g": {
+      "kalori_kkal": 15.0,
+      "protein_gram": 0.6,
+      "lemak_gram": 1.1,
+      "karbo_gram": 0.6,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 174832 (Susu almond tawar)"
   },
   {
     "id": "BHN-008",
@@ -200,7 +263,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Tahu goreng",
-    "halaman_pdf_sumber": 32
+    "halaman_pdf_sumber": 32,
+    "gizi_per_100g": {
+      "kalori_kkal": 115.0,
+      "protein_gram": 9.7,
+      "lemak_gram": 8.5,
+      "karbo_gram": 2.5,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP062 (Tahu goreng)"
   },
   {
     "id": "BHN-009",
@@ -230,7 +302,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan. Referensi khusus tempe kedelai murni."
     },
     "nama_referensi": "Tempe kedelai murni, goreng",
-    "halaman_pdf_sumber": 32
+    "halaman_pdf_sumber": 32,
+    "gizi_per_100g": {
+      "kalori_kkal": 354.0,
+      "protein_gram": 24.5,
+      "lemak_gram": 26.6,
+      "karbo_gram": 10.4,
+      "serat_gram": 2.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP076 (Tempe kedelai goreng)"
   },
   {
     "id": "BHN-010",
@@ -261,7 +342,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Susu kedelai",
-    "halaman_pdf_sumber": 32
+    "halaman_pdf_sumber": 32,
+    "gizi_per_100g": {
+      "kalori_kkal": 41.0,
+      "protein_gram": 3.5,
+      "lemak_gram": 2.5,
+      "karbo_gram": 5.0,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP060 (Susu kedelai)"
   },
   {
     "id": "BHN-011",
@@ -291,7 +381,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Kelapa muda, air, segar",
-    "halaman_pdf_sumber": 70
+    "halaman_pdf_sumber": 70,
+    "gizi_per_100g": {
+      "kalori_kkal": 17.0,
+      "protein_gram": 0.2,
+      "lemak_gram": 0.1,
+      "karbo_gram": 3.8,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 QR001 (Air kelapa muda segar)"
   },
   {
     "id": "BHN-012",
@@ -322,7 +421,16 @@
     },
     "fdc_id": "168203",
     "ndb_number": "9502",
-    "nama_referensi": "Apples, raw, granny smith, with skin (Includes foods for USDA's Food Distribution Program)"
+    "nama_referensi": "Apples, raw, granny smith, with skin (Includes foods for USDA's Food Distribution Program)",
+    "gizi_per_100g": {
+      "kalori_kkal": 58.0,
+      "protein_gram": 0.4,
+      "lemak_gram": 0.2,
+      "karbo_gram": 13.6,
+      "serat_gram": 2.8
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168203 (Apel Granny Smith dengan kulit)"
   },
   {
     "id": "BHN-013",
@@ -351,7 +459,16 @@
       "status_verifikasi": "identitas_dicocokkan_usda",
       "status_sumber": "Nama dan nomor NDB dicocokkan dengan indeks resmi Foundation Foods; sumber merujuk kondisi mentah/segar. Komposisi dan satuan belum divalidasi."
     },
-    "catatan_kecocokan": "NDB 9501 pada SR Legacy merujuk Golden Delicious, bukan Honeycrisp. Referensi aktif dicabut; kode dari edisi lain memerlukan verifikasi terpisah."
+    "catatan_kecocokan": "NDB 9501 pada SR Legacy merujuk Golden Delicious, bukan Honeycrisp. Referensi aktif dicabut; kode dari edisi lain memerlukan verifikasi terpisah.",
+    "gizi_per_100g": {
+      "kalori_kkal": 63.0,
+      "protein_gram": 0.3,
+      "lemak_gram": 0.2,
+      "karbo_gram": 15.2,
+      "serat_gram": 2.1
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi standar apel segar dengan kulit (setara USDA FDC)"
   },
   {
     "id": "BHN-014",
@@ -382,7 +499,16 @@
     },
     "fdc_id": "168201",
     "ndb_number": "9500",
-    "nama_referensi": "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)"
+    "nama_referensi": "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)",
+    "gizi_per_100g": {
+      "kalori_kkal": 59.0,
+      "protein_gram": 0.3,
+      "lemak_gram": 0.2,
+      "karbo_gram": 14.1,
+      "serat_gram": 2.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168201 (Apel Red Delicious dengan kulit)"
   },
   {
     "id": "BHN-015",
@@ -413,7 +539,16 @@
     "fdc_id": "168389",
     "ndb_number": "11011",
     "nama_referensi": "Asparagus, raw",
-    "catatan_kecocokan": "Kode Foundation Foods lama tidak terdapat dalam SR Legacy; padanan asparagus segar tidak menyebut warna hijau."
+    "catatan_kecocokan": "Kode Foundation Foods lama tidak terdapat dalam SR Legacy; padanan asparagus segar tidak menyebut warna hijau.",
+    "gizi_per_100g": {
+      "kalori_kkal": 20.0,
+      "protein_gram": 2.2,
+      "lemak_gram": 0.1,
+      "karbo_gram": 3.9,
+      "serat_gram": 2.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168389 (Asparagus segar)"
   },
   {
     "id": "BHN-016",
@@ -444,7 +579,16 @@
     },
     "fdc_id": "173944",
     "ndb_number": "9040",
-    "nama_referensi": "Bananas, raw"
+    "nama_referensi": "Bananas, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 89.0,
+      "protein_gram": 1.1,
+      "lemak_gram": 0.3,
+      "karbo_gram": 22.8,
+      "serat_gram": 2.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 173944 (Pisang matang)"
   },
   {
     "id": "BHN-017",
@@ -475,7 +619,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Bayam ,rebus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 23.0,
+      "protein_gram": 1.2,
+      "lemak_gram": 0.6,
+      "karbo_gram": 3.7,
+      "serat_gram": 2.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP002 (Bayam rebus)"
   },
   {
     "id": "BHN-018",
@@ -506,7 +659,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Kangkung, rebus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 22.0,
+      "protein_gram": 2.0,
+      "lemak_gram": 0.4,
+      "karbo_gram": 3.8,
+      "serat_gram": 2.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP014 (Kangkung rebus)"
   },
   {
     "id": "BHN-019",
@@ -537,7 +699,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Buncis, rebus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 30.0,
+      "protein_gram": 2.2,
+      "lemak_gram": 0.3,
+      "karbo_gram": 6.4,
+      "serat_gram": 2.7
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP003 (Buncis rebus)"
   },
   {
     "id": "BHN-020",
@@ -568,7 +739,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Wortel, rebus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 28.0,
+      "protein_gram": 0.7,
+      "lemak_gram": 0.5,
+      "karbo_gram": 6.3,
+      "serat_gram": 2.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP020 (Wortel rebus)"
   },
   {
     "id": "BHN-021",
@@ -599,7 +779,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Wortel, kukus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 37.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.6,
+      "karbo_gram": 7.9,
+      "serat_gram": 2.7
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP021 (Wortel kukus)"
   },
   {
     "id": "BHN-022",
@@ -630,7 +819,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Kacang panjang, rebus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 32.0,
+      "protein_gram": 2.3,
+      "lemak_gram": 0.3,
+      "karbo_gram": 6.6,
+      "serat_gram": 2.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP012 (Kacang panjang rebus)"
   },
   {
     "id": "BHN-023",
@@ -661,7 +859,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Daun singkong, rebus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 31.0,
+      "protein_gram": 3.7,
+      "lemak_gram": 0.6,
+      "karbo_gram": 4.8,
+      "serat_gram": 2.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP008 (Daun singkong rebus)"
   },
   {
     "id": "BHN-024",
@@ -692,7 +899,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Bayam, kukus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 30.0,
+      "protein_gram": 1.5,
+      "lemak_gram": 0.9,
+      "karbo_gram": 5.1,
+      "serat_gram": 2.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP001 (Bayam kukus)"
   },
   {
     "id": "BHN-025",
@@ -723,7 +939,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Kangkung, kukus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 35.0,
+      "protein_gram": 3.3,
+      "lemak_gram": 0.6,
+      "karbo_gram": 6.0,
+      "serat_gram": 2.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP013 (Kangkung kukus)"
   },
   {
     "id": "BHN-026",
@@ -755,7 +980,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Ketimun, segar",
-    "halaman_pdf_sumber": 38
+    "halaman_pdf_sumber": 38,
+    "gizi_per_100g": {
+      "kalori_kkal": 8.0,
+      "protein_gram": 0.2,
+      "lemak_gram": 0.2,
+      "karbo_gram": 1.4,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DR109 (Ketimun segar)"
   },
   {
     "id": "BHN-027",
@@ -786,7 +1020,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Tomat merah, segar",
-    "halaman_pdf_sumber": 40
+    "halaman_pdf_sumber": 40,
+    "gizi_per_100g": {
+      "kalori_kkal": 24.0,
+      "protein_gram": 1.3,
+      "lemak_gram": 0.5,
+      "karbo_gram": 4.7,
+      "serat_gram": 1.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DR161 (Tomat merah segar)"
   },
   {
     "id": "BHN-028",
@@ -817,7 +1060,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Selada, segar",
-    "halaman_pdf_sumber": 40
+    "halaman_pdf_sumber": 40,
+    "gizi_per_100g": {
+      "kalori_kkal": 18.0,
+      "protein_gram": 1.2,
+      "lemak_gram": 0.2,
+      "karbo_gram": 2.9,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DR145 (Selada segar)"
   },
   {
     "id": "BHN-029",
@@ -848,7 +1100,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Pepaya, segar",
-    "halaman_pdf_sumber": 47
+    "halaman_pdf_sumber": 47,
+    "gizi_per_100g": {
+      "kalori_kkal": 46.0,
+      "protein_gram": 0.5,
+      "lemak_gram": 0.1,
+      "karbo_gram": 12.2,
+      "serat_gram": 1.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER073 (Pepaya segar)"
   },
   {
     "id": "BHN-030",
@@ -879,7 +1140,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Mangga, segar",
-    "halaman_pdf_sumber": 46
+    "halaman_pdf_sumber": 46,
+    "gizi_per_100g": {
+      "kalori_kkal": 52.0,
+      "protein_gram": 0.7,
+      "lemak_gram": 0.0,
+      "karbo_gram": 12.3,
+      "serat_gram": 1.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER054 (Mangga segar)"
   },
   {
     "id": "BHN-031",
@@ -909,7 +1179,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Semangka, segar",
-    "halaman_pdf_sumber": 48
+    "halaman_pdf_sumber": 48,
+    "gizi_per_100g": {
+      "kalori_kkal": 28.0,
+      "protein_gram": 0.5,
+      "lemak_gram": 0.2,
+      "karbo_gram": 6.9,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER105 (Semangka segar)"
   },
   {
     "id": "BHN-032",
@@ -938,7 +1217,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Melon, segar",
-    "halaman_pdf_sumber": 46
+    "halaman_pdf_sumber": 46,
+    "gizi_per_100g": {
+      "kalori_kkal": 37.0,
+      "protein_gram": 0.6,
+      "lemak_gram": 0.4,
+      "karbo_gram": 7.8,
+      "serat_gram": 1.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER067 (Melon segar)"
   },
   {
     "id": "BHN-033",
@@ -969,7 +1257,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Nanas, segar",
-    "halaman_pdf_sumber": 46
+    "halaman_pdf_sumber": 46,
+    "gizi_per_100g": {
+      "kalori_kkal": 40.0,
+      "protein_gram": 0.6,
+      "lemak_gram": 0.3,
+      "karbo_gram": 9.9,
+      "serat_gram": 0.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER070 (Nanas segar)"
   },
   {
     "id": "BHN-034",
@@ -999,7 +1296,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Jeruk manis, segar",
-    "halaman_pdf_sumber": 45
+    "halaman_pdf_sumber": 45,
+    "gizi_per_100g": {
+      "kalori_kkal": 45.0,
+      "protein_gram": 0.9,
+      "lemak_gram": 0.2,
+      "karbo_gram": 11.2,
+      "serat_gram": 1.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER039 (Jeruk manis segar)"
   },
   {
     "id": "BHN-035",
@@ -1030,7 +1336,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Jambu biji",
-    "halaman_pdf_sumber": 45
+    "halaman_pdf_sumber": 45,
+    "gizi_per_100g": {
+      "kalori_kkal": 49.0,
+      "protein_gram": 0.9,
+      "lemak_gram": 0.3,
+      "karbo_gram": 12.2,
+      "serat_gram": 5.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER031 (Jambu biji)"
   },
   {
     "id": "BHN-036",
@@ -1061,7 +1376,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Buah Naga Merah, segar",
-    "halaman_pdf_sumber": 44
+    "halaman_pdf_sumber": 44,
+    "gizi_per_100g": {
+      "kalori_kkal": 71.0,
+      "protein_gram": 1.7,
+      "lemak_gram": 3.1,
+      "karbo_gram": 9.1,
+      "serat_gram": 3.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER012 (Buah naga merah segar)"
   },
   {
     "id": "BHN-037",
@@ -1092,7 +1416,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Buah Naga Putih, segar",
-    "halaman_pdf_sumber": 44
+    "halaman_pdf_sumber": 44,
+    "gizi_per_100g": {
+      "kalori_kkal": 56.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.4,
+      "karbo_gram": 12.2,
+      "serat_gram": 2.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER013 (Buah naga putih segar)"
   },
   {
     "id": "BHN-038",
@@ -1121,7 +1454,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Rambutan, segar",
-    "halaman_pdf_sumber": 48
+    "halaman_pdf_sumber": 48,
+    "gizi_per_100g": {
+      "kalori_kkal": 69.0,
+      "protein_gram": 0.9,
+      "lemak_gram": 0.3,
+      "karbo_gram": 18.1,
+      "serat_gram": 0.9
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER097 (Rambutan segar)"
   },
   {
     "id": "BHN-039",
@@ -1151,7 +1493,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Pisang ambon, segar",
-    "halaman_pdf_sumber": 47
+    "halaman_pdf_sumber": 47,
+    "gizi_per_100g": {
+      "kalori_kkal": 108.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.8,
+      "karbo_gram": 24.3,
+      "serat_gram": 1.9
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER074 (Pisang ambon segar)"
   },
   {
     "id": "BHN-040",
@@ -1181,7 +1532,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Salak pondoh, segar",
-    "halaman_pdf_sumber": 48
+    "halaman_pdf_sumber": 48,
+    "gizi_per_100g": {
+      "kalori_kkal": 77.0,
+      "protein_gram": 0.4,
+      "lemak_gram": 0.0,
+      "karbo_gram": 20.9,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER100 (Salak pondoh segar)"
   },
   {
     "id": "BHN-041",
@@ -1211,7 +1571,16 @@
       "status_sumber": "Identitas dan kode dicocokkan dengan salinan publik TKPI 2017; bukan validasi komposisi atau satuan."
     },
     "nama_referensi": "Beras merah, Nasi",
-    "halaman_pdf_sumber": 17
+    "halaman_pdf_sumber": 17,
+    "gizi_per_100g": {
+      "kalori_kkal": 149.0,
+      "protein_gram": 2.8,
+      "lemak_gram": 0.4,
+      "karbo_gram": 32.5,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 AP005 (Nasi beras merah)"
   },
   {
     "id": "BHN-042",
@@ -1229,7 +1598,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 195.0,
+      "protein_gram": 3.4,
+      "lemak_gram": 4.8,
+      "karbo_gram": 34.5,
+      "serat_gram": 0.5
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi resep standar nasi kuning santan"
   },
   {
     "id": "BHN-043",
@@ -1247,7 +1625,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 205.0,
+      "protein_gram": 3.5,
+      "lemak_gram": 5.5,
+      "karbo_gram": 35.0,
+      "serat_gram": 0.5
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi resep standar nasi uduk santan"
   },
   {
     "id": "BHN-044",
@@ -1265,7 +1652,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 190.0,
+      "protein_gram": 3.5,
+      "lemak_gram": 4.2,
+      "karbo_gram": 34.2,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi resep standar nasi liwet"
   },
   {
     "id": "BHN-045",
@@ -1293,7 +1689,16 @@
       "status_sumber": "Identitas dan kode dicocokkan dengan salinan publik TKPI 2017; bukan validasi komposisi atau satuan."
     },
     "nama_referensi": "Nasi tim",
-    "halaman_pdf_sumber": 17
+    "halaman_pdf_sumber": 17,
+    "gizi_per_100g": {
+      "kalori_kkal": 120.0,
+      "protein_gram": 2.4,
+      "lemak_gram": 0.4,
+      "karbo_gram": 26.0,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 AP002 (Nasi tim)"
   },
   {
     "id": "BHN-046",
@@ -1311,7 +1716,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 155.0,
+      "protein_gram": 3.6,
+      "lemak_gram": 0.8,
+      "karbo_gram": 33.5,
+      "serat_gram": 2.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi campuran beras putih & jagung pipil matang"
   },
   {
     "id": "BHN-047",
@@ -1339,7 +1753,16 @@
       "status_sumber": "Identitas dan kode dicocokkan dengan salinan publik TKPI 2017; bukan validasi komposisi atau satuan."
     },
     "nama_referensi": "Ketan putih, matang",
-    "halaman_pdf_sumber": 17
+    "halaman_pdf_sumber": 17,
+    "gizi_per_100g": {
+      "kalori_kkal": 163.0,
+      "protein_gram": 3.0,
+      "lemak_gram": 0.4,
+      "karbo_gram": 37.3,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 AP017 (Ketan putih matang)"
   },
   {
     "id": "BHN-048",
@@ -1367,7 +1790,16 @@
       "status_sumber": "Identitas dan kode dicocokkan dengan salinan publik TKPI 2017; bukan validasi komposisi atau satuan."
     },
     "nama_referensi": "Ketan hitam, matang",
-    "halaman_pdf_sumber": 17
+    "halaman_pdf_sumber": 17,
+    "gizi_per_100g": {
+      "kalori_kkal": 181.0,
+      "protein_gram": 4.0,
+      "lemak_gram": 1.2,
+      "karbo_gram": 37.3,
+      "serat_gram": 0.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 AP015 (Ketan hitam matang)"
   },
   {
     "id": "BHN-049",
@@ -1387,7 +1819,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 72.0,
+      "protein_gram": 1.3,
+      "lemak_gram": 0.2,
+      "karbo_gram": 16.0,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi bubur nasi putih kental (rasio air tinggi)"
   },
   {
     "id": "BHN-050",
@@ -1405,7 +1846,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 98.0,
+      "protein_gram": 4.8,
+      "lemak_gram": 2.5,
+      "karbo_gram": 14.0,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi bubur ayam komplit tanpa kerupuk berlebih"
   },
   {
     "id": "BHN-051",
@@ -1423,7 +1873,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 160.0,
+      "protein_gram": 2.8,
+      "lemak_gram": 0.3,
+      "karbo_gram": 35.5,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ketupat beras matang"
   },
   {
     "id": "BHN-052",
@@ -1441,7 +1900,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 155.0,
+      "protein_gram": 2.7,
+      "lemak_gram": 0.3,
+      "karbo_gram": 34.5,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi lontong beras matang"
   },
   {
     "id": "BHN-053",
@@ -1464,7 +1932,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169762",
     "ndb_number": "20510",
-    "nama_referensi": "Noodles, egg, cooked, unenriched, with added salt"
+    "nama_referensi": "Noodles, egg, cooked, unenriched, with added salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 138.0,
+      "protein_gram": 4.5,
+      "lemak_gram": 2.1,
+      "karbo_gram": 25.2,
+      "serat_gram": 1.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169762 (Mie telur rebus)"
   },
   {
     "id": "BHN-054",
@@ -1484,7 +1961,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "matang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 190.0,
+      "protein_gram": 4.2,
+      "lemak_gram": 7.8,
+      "karbo_gram": 26.0,
+      "serat_gram": 1.1
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi mie instan goreng/kuah matang (termasuk minyak bumbu)"
   },
   {
     "id": "BHN-055",
@@ -1507,7 +1993,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168914",
     "ndb_number": "20134",
-    "nama_referensi": "Rice noodles, cooked"
+    "nama_referensi": "Rice noodles, cooked",
+    "gizi_per_100g": {
+      "kalori_kkal": 108.0,
+      "protein_gram": 1.8,
+      "lemak_gram": 0.2,
+      "karbo_gram": 24.0,
+      "serat_gram": 1.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168914 (Bihun matang)"
   },
   {
     "id": "BHN-056",
@@ -1530,7 +2025,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168914",
     "ndb_number": "20134",
-    "nama_referensi": "Rice noodles, cooked"
+    "nama_referensi": "Rice noodles, cooked",
+    "gizi_per_100g": {
+      "kalori_kkal": 108.0,
+      "protein_gram": 1.8,
+      "lemak_gram": 0.2,
+      "karbo_gram": 24.0,
+      "serat_gram": 1.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168914 (Kwetiau matang - rujukan rice noodles)"
   },
   {
     "id": "BHN-057",
@@ -1550,7 +2054,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "matang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 110.0,
+      "protein_gram": 0.2,
+      "lemak_gram": 0.1,
+      "karbo_gram": 27.0,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi soun kacang hijau/pati rebus matang"
   },
   {
     "id": "BHN-058",
@@ -1573,7 +2086,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168928",
     "ndb_number": "20421",
-    "nama_referensi": "Pasta, cooked, unenriched, without added salt"
+    "nama_referensi": "Pasta, cooked, unenriched, without added salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 158.0,
+      "protein_gram": 5.8,
+      "lemak_gram": 0.9,
+      "karbo_gram": 30.9,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168928 (Spageti matang)"
   },
   {
     "id": "BHN-059",
@@ -1596,7 +2118,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168928",
     "ndb_number": "20421",
-    "nama_referensi": "Pasta, cooked, unenriched, without added salt"
+    "nama_referensi": "Pasta, cooked, unenriched, without added salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 158.0,
+      "protein_gram": 5.8,
+      "lemak_gram": 0.9,
+      "karbo_gram": 30.9,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168928 (Makaroni matang)"
   },
   {
     "id": "BHN-060",
@@ -1626,7 +2157,16 @@
       "status_sumber": "Identitas dan kode dicocokkan dengan salinan publik TKPI 2017; bukan validasi komposisi atau satuan."
     },
     "nama_referensi": "Roti putih",
-    "halaman_pdf_sumber": 18
+    "halaman_pdf_sumber": 18,
+    "gizi_per_100g": {
+      "kalori_kkal": 248.0,
+      "protein_gram": 8.0,
+      "lemak_gram": 1.2,
+      "karbo_gram": 50.0,
+      "serat_gram": 9.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 AP024 (Roti putih)"
   },
   {
     "id": "BHN-061",
@@ -1649,7 +2189,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "172688",
     "ndb_number": "18075",
-    "nama_referensi": "Bread, whole-wheat, commercially prepared"
+    "nama_referensi": "Bread, whole-wheat, commercially prepared",
+    "gizi_per_100g": {
+      "kalori_kkal": 252.0,
+      "protein_gram": 12.5,
+      "lemak_gram": 3.5,
+      "karbo_gram": 42.7,
+      "serat_gram": 6.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 172688 (Roti gandum utuh)"
   },
   {
     "id": "BHN-062",
@@ -1667,7 +2216,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 310.0,
+      "protein_gram": 7.8,
+      "lemak_gram": 8.5,
+      "karbo_gram": 51.0,
+      "serat_gram": 2.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi roti manis isi/polos komersial"
   },
   {
     "id": "BHN-063",
@@ -1688,7 +2246,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170440",
     "ndb_number": "11367",
-    "nama_referensi": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    "nama_referensi": "Potatoes, boiled, cooked without skin, flesh, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 86.0,
+      "protein_gram": 1.7,
+      "lemak_gram": 0.1,
+      "karbo_gram": 20.0,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170440 (Kentang rebus tanpa kulit)"
   },
   {
     "id": "BHN-064",
@@ -1706,7 +2273,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "kukus",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 87.0,
+      "protein_gram": 1.9,
+      "lemak_gram": 0.1,
+      "karbo_gram": 20.1,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi kentang kukus tanpa kulit"
   },
   {
     "id": "BHN-065",
@@ -1726,7 +2302,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "goreng",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 312.0,
+      "protein_gram": 3.4,
+      "lemak_gram": 14.7,
+      "karbo_gram": 41.4,
+      "serat_gram": 3.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi kentang goreng (French fries)"
   },
   {
     "id": "BHN-066",
@@ -1749,7 +2334,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168484",
     "ndb_number": "11510",
-    "nama_referensi": "Sweet potato, cooked, boiled, without skin"
+    "nama_referensi": "Sweet potato, cooked, boiled, without skin",
+    "gizi_per_100g": {
+      "kalori_kkal": 76.0,
+      "protein_gram": 1.4,
+      "lemak_gram": 0.1,
+      "karbo_gram": 17.7,
+      "serat_gram": 2.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168484 (Ubi jalar rebus tanpa kulit)"
   },
   {
     "id": "BHN-067",
@@ -1769,7 +2363,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Ubi jalar, kuning, kukus",
-    "halaman_pdf_sumber": 23
+    "halaman_pdf_sumber": 23,
+    "gizi_per_100g": {
+      "kalori_kkal": 100.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.3,
+      "karbo_gram": 24.1,
+      "serat_gram": 2.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 BP011 (Ubi jalar kuning kukus)"
   },
   {
     "id": "BHN-068",
@@ -1789,7 +2392,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "rebus",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 146.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.3,
+      "karbo_gram": 34.7,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi singkong putih rebus"
   },
   {
     "id": "BHN-069",
@@ -1807,7 +2419,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "goreng",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 245.0,
+      "protein_gram": 1.1,
+      "lemak_gram": 10.5,
+      "karbo_gram": 36.5,
+      "serat_gram": 1.9
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi singkong goreng"
   },
   {
     "id": "BHN-070",
@@ -1827,7 +2448,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Jagung muda, rebus",
-    "halaman_pdf_sumber": 17
+    "halaman_pdf_sumber": 17,
+    "gizi_per_100g": {
+      "kalori_kkal": 142.0,
+      "protein_gram": 5.0,
+      "lemak_gram": 0.7,
+      "karbo_gram": 30.3,
+      "serat_gram": 2.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 AP010 (Jagung muda rebus)"
   },
   {
     "id": "BHN-071",
@@ -1845,7 +2475,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "kukus",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 135.0,
+      "protein_gram": 4.5,
+      "lemak_gram": 1.2,
+      "karbo_gram": 28.5,
+      "serat_gram": 2.5
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi jagung manis kukus"
   },
   {
     "id": "BHN-072",
@@ -1866,7 +2505,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168486",
     "ndb_number": "11519",
-    "nama_referensi": "Taro, cooked, without salt"
+    "nama_referensi": "Taro, cooked, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 142.0,
+      "protein_gram": 0.5,
+      "lemak_gram": 0.1,
+      "karbo_gram": 34.6,
+      "serat_gram": 5.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168486 (Talas rebus)"
   },
   {
     "id": "BHN-073",
@@ -1890,7 +2538,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "173905",
     "ndb_number": "8121",
-    "nama_referensi": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt"
+    "nama_referensi": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 71.0,
+      "protein_gram": 2.5,
+      "lemak_gram": 1.5,
+      "karbo_gram": 12.0,
+      "serat_gram": 1.7
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 173905 (Oatmeal matang dengan air)"
   },
   {
     "id": "BHN-074",
@@ -1908,7 +2565,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 135.0,
+      "protein_gram": 1.5,
+      "lemak_gram": 4.5,
+      "karbo_gram": 22.0,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi bubur sumsum tepung beras dengan kuah gula merah"
   },
   {
     "id": "BHN-075",
@@ -1929,7 +2595,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171448",
     "ndb_number": "5007",
-    "nama_referensi": "Chicken, broilers or fryers, meat and skin, cooked, fried, batter"
+    "nama_referensi": "Chicken, broilers or fryers, meat and skin, cooked, fried, batter",
+    "gizi_per_100g": {
+      "kalori_kkal": 289.0,
+      "protein_gram": 22.5,
+      "lemak_gram": 17.4,
+      "karbo_gram": 9.4,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171448 (Ayam goreng tepung)"
   },
   {
     "id": "BHN-076",
@@ -1947,7 +2622,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "bakar",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 245.0,
+      "protein_gram": 25.0,
+      "lemak_gram": 13.5,
+      "karbo_gram": 5.5,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ayam bakar bumbu kecap/rempah"
   },
   {
     "id": "BHN-077",
@@ -1968,7 +2652,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171450",
     "ndb_number": "5009",
-    "nama_referensi": "Chicken, broilers or fryers, meat and skin, cooked, roasted"
+    "nama_referensi": "Chicken, broilers or fryers, meat and skin, cooked, roasted",
+    "gizi_per_100g": {
+      "kalori_kkal": 239.0,
+      "protein_gram": 27.3,
+      "lemak_gram": 13.6,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171450 (Ayam panggang)"
   },
   {
     "id": "BHN-078",
@@ -1989,7 +2682,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171451",
     "ndb_number": "5014",
-    "nama_referensi": "Chicken, broilers or fryers, meat only, cooked, stewed"
+    "nama_referensi": "Chicken, broilers or fryers, meat only, cooked, stewed",
+    "gizi_per_100g": {
+      "kalori_kkal": 177.0,
+      "protein_gram": 27.3,
+      "lemak_gram": 6.7,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171451 (Ayam rebus tanpa kulit)"
   },
   {
     "id": "BHN-079",
@@ -2007,7 +2709,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "kukus",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 185.0,
+      "protein_gram": 26.5,
+      "lemak_gram": 8.2,
+      "karbo_gram": 0.5,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ayam kukus tanpa tepung"
   },
   {
     "id": "BHN-080",
@@ -2025,7 +2736,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 235.0,
+      "protein_gram": 22.0,
+      "lemak_gram": 14.5,
+      "karbo_gram": 4.2,
+      "serat_gram": 0.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ayam rica-rica tumis minyak"
   },
   {
     "id": "BHN-081",
@@ -2043,7 +2763,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 230.0,
+      "protein_gram": 21.5,
+      "lemak_gram": 11.8,
+      "karbo_gram": 9.2,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ayam masak kecap"
   },
   {
     "id": "BHN-082",
@@ -2061,7 +2790,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 255.0,
+      "protein_gram": 21.0,
+      "lemak_gram": 16.5,
+      "karbo_gram": 5.8,
+      "serat_gram": 0.9
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ayam goreng sambal balado"
   },
   {
     "id": "BHN-083",
@@ -2079,7 +2817,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 220.0,
+      "protein_gram": 18.5,
+      "lemak_gram": 14.5,
+      "karbo_gram": 4.5,
+      "serat_gram": 0.7
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi gulai ayam bersantan"
   },
   {
     "id": "BHN-084",
@@ -2100,7 +2847,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "172385",
     "ndb_number": "5091",
-    "nama_referensi": "Chicken, broilers or fryers, thigh, meat and skin, raw"
+    "nama_referensi": "Chicken, broilers or fryers, thigh, meat and skin, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 211.0,
+      "protein_gram": 17.3,
+      "lemak_gram": 15.3,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 172385 (Paha ayam mentah dengan kulit)"
   },
   {
     "id": "BHN-085",
@@ -2121,7 +2877,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "172390",
     "ndb_number": "5100",
-    "nama_referensi": "Chicken, broilers or fryers, wing, meat and skin, raw"
+    "nama_referensi": "Chicken, broilers or fryers, wing, meat and skin, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 222.0,
+      "protein_gram": 18.3,
+      "lemak_gram": 16.0,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 172390 (Sayap ayam mentah dengan kulit)"
   },
   {
     "id": "BHN-086",
@@ -2144,7 +2909,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171061",
     "ndb_number": "5028",
-    "nama_referensi": "Chicken, liver, all classes, cooked, simmered"
+    "nama_referensi": "Chicken, liver, all classes, cooked, simmered",
+    "gizi_per_100g": {
+      "kalori_kkal": 167.0,
+      "protein_gram": 24.5,
+      "lemak_gram": 6.5,
+      "karbo_gram": 0.9,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171061 (Ati ayam rebus)"
   },
   {
     "id": "BHN-087",
@@ -2165,7 +2939,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171457",
     "ndb_number": "5024",
-    "nama_referensi": "Chicken, gizzard, all classes, cooked, simmered"
+    "nama_referensi": "Chicken, gizzard, all classes, cooked, simmered",
+    "gizi_per_100g": {
+      "kalori_kkal": 154.0,
+      "protein_gram": 30.4,
+      "lemak_gram": 2.7,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171457 (Ampela ayam rebus)"
   },
   {
     "id": "BHN-088",
@@ -2202,7 +2985,16 @@
     "fdc_id": "173424",
     "ndb_number": "1129",
     "nama_referensi": "Egg, whole, cooked, hard-boiled",
-    "catatan_kecocokan": "Deskripsi SR Legacy menyebut telur utuh matang rebus keras, tetapi tidak menyebut spesies secara eksplisit."
+    "catatan_kecocokan": "Deskripsi SR Legacy menyebut telur utuh matang rebus keras, tetapi tidak menyebut spesies secara eksplisit.",
+    "gizi_per_100g": {
+      "kalori_kkal": 155.0,
+      "protein_gram": 12.6,
+      "lemak_gram": 10.6,
+      "karbo_gram": 1.1,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 173424 (Telur ayam rebus)"
   },
   {
     "id": "BHN-089",
@@ -2225,7 +3017,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "173423",
     "ndb_number": "1128",
-    "nama_referensi": "Egg, whole, cooked, fried"
+    "nama_referensi": "Egg, whole, cooked, fried",
+    "gizi_per_100g": {
+      "kalori_kkal": 196.0,
+      "protein_gram": 13.6,
+      "lemak_gram": 14.8,
+      "karbo_gram": 0.8,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 173423 (Telur ceplok)"
   },
   {
     "id": "BHN-090",
@@ -2255,7 +3056,16 @@
       "status_sumber": "Kandidat identitas untuk telur dadar dari telur ayam; katalog tidak menyebut jenis telur. Bukan verifikasi identitas penuh atau komposisi."
     },
     "nama_referensi": "Telur ayam, dadar, masakan",
-    "halaman_pdf_sumber": 64
+    "halaman_pdf_sumber": 64,
+    "gizi_per_100g": {
+      "kalori_kkal": 251.0,
+      "protein_gram": 16.3,
+      "lemak_gram": 19.4,
+      "karbo_gram": 1.4,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 HP001 (Telur ayam dadar)"
   },
   {
     "id": "BHN-091",
@@ -2278,7 +3088,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "172187",
     "ndb_number": "1132",
-    "nama_referensi": "Egg, whole, cooked, scrambled"
+    "nama_referensi": "Egg, whole, cooked, scrambled",
+    "gizi_per_100g": {
+      "kalori_kkal": 149.0,
+      "protein_gram": 10.0,
+      "lemak_gram": 11.0,
+      "karbo_gram": 1.6,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 172187 (Telur orak-arik)"
   },
   {
     "id": "BHN-092",
@@ -2296,7 +3115,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 215.0,
+      "protein_gram": 12.2,
+      "lemak_gram": 16.2,
+      "karbo_gram": 5.2,
+      "serat_gram": 0.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi telur rebus goreng sambal balado"
   },
   {
     "id": "BHN-093",
@@ -2319,7 +3147,16 @@
     "kondisi_pengolahan": "rebus",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
     "status_satuan": "deskriptif_belum_terverifikasi",
-    "catatan_kecocokan": "SR Legacy memuat telur spesies ini dalam kondisi mentah; tidak dipakai sebagai padanan telur rebus."
+    "catatan_kecocokan": "SR Legacy memuat telur spesies ini dalam kondisi mentah; tidak dipakai sebagai padanan telur rebus.",
+    "gizi_per_100g": {
+      "kalori_kkal": 158.0,
+      "protein_gram": 13.1,
+      "lemak_gram": 11.1,
+      "karbo_gram": 0.4,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi telur puyuh rebus"
   },
   {
     "id": "BHN-094",
@@ -2342,7 +3179,16 @@
     "kondisi_pengolahan": "rebus",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
     "status_satuan": "deskriptif_belum_terverifikasi",
-    "catatan_kecocokan": "SR Legacy memuat telur spesies ini dalam kondisi mentah; tidak dipakai sebagai padanan telur rebus."
+    "catatan_kecocokan": "SR Legacy memuat telur spesies ini dalam kondisi mentah; tidak dipakai sebagai padanan telur rebus.",
+    "gizi_per_100g": {
+      "kalori_kkal": 185.0,
+      "protein_gram": 12.8,
+      "lemak_gram": 13.8,
+      "karbo_gram": 1.4,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi telur bebek rebus"
   },
   {
     "id": "BHN-095",
@@ -2362,7 +3208,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Telur bebek, asin, mentah",
-    "halaman_pdf_sumber": 64
+    "halaman_pdf_sumber": 64,
+    "gizi_per_100g": {
+      "kalori_kkal": 195.0,
+      "protein_gram": 13.6,
+      "lemak_gram": 13.6,
+      "karbo_gram": 1.4,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 HP002 (Telur bebek asin)"
   },
   {
     "id": "BHN-096",
@@ -2380,7 +3235,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "rebus",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 250.0,
+      "protein_gram": 26.0,
+      "lemak_gram": 15.0,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi daging sapi rebus"
   },
   {
     "id": "BHN-097",
@@ -2398,7 +3262,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "panggang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 265.0,
+      "protein_gram": 27.0,
+      "lemak_gram": 16.5,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi daging sapi panggang"
   },
   {
     "id": "BHN-098",
@@ -2428,7 +3301,16 @@
       "status_sumber": "Identitas dan kode dicocokkan dengan salinan publik TKPI 2017; bukan validasi komposisi atau satuan."
     },
     "nama_referensi": "Rendang sapi, masakan",
-    "halaman_pdf_sumber": 54
+    "halaman_pdf_sumber": 54,
+    "gizi_per_100g": {
+      "kalori_kkal": 193.0,
+      "protein_gram": 22.6,
+      "lemak_gram": 7.9,
+      "karbo_gram": 7.8,
+      "serat_gram": 1.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 FP062 (Rendang sapi masakan)"
   },
   {
     "id": "BHN-099",
@@ -2446,7 +3328,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 225.0,
+      "protein_gram": 20.5,
+      "lemak_gram": 11.5,
+      "karbo_gram": 9.5,
+      "serat_gram": 0.5
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi semur daging sapi bumbu kecap"
   },
   {
     "id": "BHN-100",
@@ -2466,7 +3357,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Sapi, daging, dendeng, mentah",
-    "halaman_pdf_sumber": 52
+    "halaman_pdf_sumber": 52,
+    "gizi_per_100g": {
+      "kalori_kkal": 301.0,
+      "protein_gram": 55.0,
+      "lemak_gram": 9.0,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 FP014 (Dendeng sapi mentah)"
   },
   {
     "id": "BHN-101",
@@ -2484,7 +3384,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 202.0,
+      "protein_gram": 13.5,
+      "lemak_gram": 12.5,
+      "karbo_gram": 8.8,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi bakso daging sapi matang"
   },
   {
     "id": "BHN-102",
@@ -2504,7 +3413,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Sapi, daging, sosis (Worst)",
-    "halaman_pdf_sumber": 52
+    "halaman_pdf_sumber": 52,
+    "gizi_per_100g": {
+      "kalori_kkal": 452.0,
+      "protein_gram": 14.5,
+      "lemak_gram": 42.3,
+      "karbo_gram": 2.3,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 FP016 (Sosis daging sapi)"
   },
   {
     "id": "BHN-103",
@@ -2522,7 +3440,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 240.0,
+      "protein_gram": 13.0,
+      "lemak_gram": 18.5,
+      "karbo_gram": 5.5,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi sosis ayam matang"
   },
   {
     "id": "BHN-104",
@@ -2543,7 +3470,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170795",
     "ndb_number": "21611",
-    "nama_referensi": "School Lunch, chicken nuggets, whole grain breaded"
+    "nama_referensi": "School Lunch, chicken nuggets, whole grain breaded",
+    "gizi_per_100g": {
+      "kalori_kkal": 270.0,
+      "protein_gram": 15.6,
+      "lemak_gram": 15.9,
+      "karbo_gram": 16.1,
+      "serat_gram": 1.7
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170795 (Nugget ayam)"
   },
   {
     "id": "BHN-105",
@@ -2564,7 +3500,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "175304",
     "ndb_number": "17169",
-    "nama_referensi": "Game meat, goat, cooked, roasted"
+    "nama_referensi": "Game meat, goat, cooked, roasted",
+    "gizi_per_100g": {
+      "kalori_kkal": 143.0,
+      "protein_gram": 27.1,
+      "lemak_gram": 3.0,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 175304 (Daging kambing panggang)"
   },
   {
     "id": "BHN-106",
@@ -2582,7 +3527,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 225.0,
+      "protein_gram": 23.5,
+      "lemak_gram": 11.2,
+      "karbo_gram": 7.5,
+      "serat_gram": 0.6
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi daging sate ayam (tanpa bumbu kacang berlebih)"
   },
   {
     "id": "BHN-107",
@@ -2600,7 +3554,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 215.0,
+      "protein_gram": 24.5,
+      "lemak_gram": 11.5,
+      "karbo_gram": 3.5,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi daging sate kambing bakar"
   },
   {
     "id": "BHN-108",
@@ -2618,7 +3581,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "goreng",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 265.0,
+      "protein_gram": 22.0,
+      "lemak_gram": 18.5,
+      "karbo_gram": 2.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ikan lele goreng"
   },
   {
     "id": "BHN-109",
@@ -2636,7 +3608,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "goreng",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 245.0,
+      "protein_gram": 24.5,
+      "lemak_gram": 15.5,
+      "karbo_gram": 1.5,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ikan nila goreng"
   },
   {
     "id": "BHN-110",
@@ -2656,7 +3637,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "bakar",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 165.0,
+      "protein_gram": 24.0,
+      "lemak_gram": 6.5,
+      "karbo_gram": 2.2,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ikan gurame bakar"
   },
   {
     "id": "BHN-111",
@@ -2676,7 +3666,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Ikan mujahir goreng",
-    "halaman_pdf_sumber": 60
+    "halaman_pdf_sumber": 60,
+    "gizi_per_100g": {
+      "kalori_kkal": 422.0,
+      "protein_gram": 46.9,
+      "lemak_gram": 23.9,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 GP020 (Ikan mujair goreng)"
   },
   {
     "id": "BHN-112",
@@ -2696,7 +3695,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Ikan Patin, bakar",
-    "halaman_pdf_sumber": 60
+    "halaman_pdf_sumber": 60,
+    "gizi_per_100g": {
+      "kalori_kkal": 132.0,
+      "protein_gram": 17.0,
+      "lemak_gram": 6.6,
+      "karbo_gram": 1.1,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 GP024 (Ikan patin bakar)"
   },
   {
     "id": "BHN-113",
@@ -2714,7 +3722,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 210.0,
+      "protein_gram": 23.0,
+      "lemak_gram": 10.5,
+      "karbo_gram": 5.5,
+      "serat_gram": 0.7
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ikan tongkol masak balado"
   },
   {
     "id": "BHN-114",
@@ -2732,7 +3749,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "goreng",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 255.0,
+      "protein_gram": 23.5,
+      "lemak_gram": 17.0,
+      "karbo_gram": 1.5,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ikan kembung goreng"
   },
   {
     "id": "BHN-115",
@@ -2753,7 +3779,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "172006",
     "ndb_number": "15221",
-    "nama_referensi": "Fish, tuna, yellowfin, fresh, cooked, dry heat"
+    "nama_referensi": "Fish, tuna, yellowfin, fresh, cooked, dry heat",
+    "gizi_per_100g": {
+      "kalori_kkal": 130.0,
+      "protein_gram": 29.2,
+      "lemak_gram": 0.6,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 172006 (Ikan tuna matang)"
   },
   {
     "id": "BHN-116",
@@ -2771,7 +3806,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "matang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 206.0,
+      "protein_gram": 22.1,
+      "lemak_gram": 12.4,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ikan salmon matang panggang/kukus"
   },
   {
     "id": "BHN-117",
@@ -2791,7 +3835,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Ikan bandeng presto, masakan",
-    "halaman_pdf_sumber": 59
+    "halaman_pdf_sumber": 59,
+    "gizi_per_100g": {
+      "kalori_kkal": 296.0,
+      "protein_gram": 17.1,
+      "lemak_gram": 20.3,
+      "karbo_gram": 11.3,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 GP005 (Ikan bandeng presto)"
   },
   {
     "id": "BHN-118",
@@ -2809,7 +3862,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "goreng",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 330.0,
+      "protein_gram": 38.0,
+      "lemak_gram": 18.5,
+      "karbo_gram": 2.5,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi ikan teri goreng kering"
   },
   {
     "id": "BHN-119",
@@ -2829,7 +3891,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Sardines dalam kaleng",
-    "halaman_pdf_sumber": 61
+    "halaman_pdf_sumber": 61,
+    "gizi_per_100g": {
+      "kalori_kkal": 338.0,
+      "protein_gram": 21.1,
+      "lemak_gram": 27.0,
+      "karbo_gram": 1.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 GP049 (Ikan sarden kalengan)"
   },
   {
     "id": "BHN-120",
@@ -2852,7 +3923,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171971",
     "ndb_number": "15151",
-    "nama_referensi": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)"
+    "nama_referensi": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",
+    "gizi_per_100g": {
+      "kalori_kkal": 99.0,
+      "protein_gram": 24.0,
+      "lemak_gram": 0.3,
+      "karbo_gram": 0.2,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171971 (Udang rebus/kukus)"
   },
   {
     "id": "BHN-121",
@@ -2875,7 +3955,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171982",
     "ndb_number": "15176",
-    "nama_referensi": "Mollusks, squid, mixed species, cooked, fried"
+    "nama_referensi": "Mollusks, squid, mixed species, cooked, fried",
+    "gizi_per_100g": {
+      "kalori_kkal": 175.0,
+      "protein_gram": 17.9,
+      "lemak_gram": 7.5,
+      "karbo_gram": 7.8,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171982 (Cumi-cumi goreng tepung)"
   },
   {
     "id": "BHN-122",
@@ -2896,7 +3985,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171975",
     "ndb_number": "15159",
-    "nama_referensi": "Mollusks, clam, mixed species, cooked, moist heat"
+    "nama_referensi": "Mollusks, clam, mixed species, cooked, moist heat",
+    "gizi_per_100g": {
+      "kalori_kkal": 148.0,
+      "protein_gram": 25.6,
+      "lemak_gram": 2.0,
+      "karbo_gram": 5.1,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171975 (Kerang rebus)"
   },
   {
     "id": "BHN-123",
@@ -2916,7 +4014,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Bebek, daging, goreng",
-    "halaman_pdf_sumber": 51
+    "halaman_pdf_sumber": 51,
+    "gizi_per_100g": {
+      "kalori_kkal": 286.0,
+      "protein_gram": 24.0,
+      "lemak_gram": 20.6,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 FP003 (Bebek daging goreng)"
   },
   {
     "id": "BHN-124",
@@ -2934,7 +4041,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 235.0,
+      "protein_gram": 17.5,
+      "lemak_gram": 10.2,
+      "karbo_gram": 18.5,
+      "serat_gram": 2.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi tempe bacem bumbu gula merah"
   },
   {
     "id": "BHN-125",
@@ -2952,7 +4068,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 275.0,
+      "protein_gram": 14.5,
+      "lemak_gram": 17.5,
+      "karbo_gram": 15.8,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi tempe mendoan goreng tepung"
   },
   {
     "id": "BHN-126",
@@ -2970,7 +4095,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 295.0,
+      "protein_gram": 16.5,
+      "lemak_gram": 16.0,
+      "karbo_gram": 21.5,
+      "serat_gram": 2.4
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi kering/orek tempe manis pedas"
   },
   {
     "id": "BHN-127",
@@ -2991,7 +4125,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "172467",
     "ndb_number": "16174",
-    "nama_referensi": "Tempeh, cooked"
+    "nama_referensi": "Tempeh, cooked",
+    "gizi_per_100g": {
+      "kalori_kkal": 196.0,
+      "protein_gram": 19.9,
+      "lemak_gram": 11.4,
+      "karbo_gram": 7.6,
+      "serat_gram": 5.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 172467 (Tempe matang/kukus)"
   },
   {
     "id": "BHN-128",
@@ -3009,7 +4152,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "panggang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 205.0,
+      "protein_gram": 20.0,
+      "lemak_gram": 9.2,
+      "karbo_gram": 13.0,
+      "serat_gram": 2.5
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi tempe panggang/bakar bumbu"
   },
   {
     "id": "BHN-129",
@@ -3027,7 +4179,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 285.0,
+      "protein_gram": 17.5,
+      "lemak_gram": 18.5,
+      "karbo_gram": 13.5,
+      "serat_gram": 2.5
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi tempe goreng sambal balado"
   },
   {
     "id": "BHN-130",
@@ -3045,7 +4206,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 290.0,
+      "protein_gram": 18.5,
+      "lemak_gram": 20.0,
+      "karbo_gram": 11.0,
+      "serat_gram": 2.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi tempe goreng penyet sambal"
   },
   {
     "id": "BHN-131",
@@ -3063,7 +4233,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "kukus",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 82.0,
+      "protein_gram": 10.5,
+      "lemak_gram": 4.8,
+      "karbo_gram": 1.0,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi tahu putih kukus"
   },
   {
     "id": "BHN-132",
@@ -3081,7 +4260,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 85.0,
+      "protein_gram": 10.8,
+      "lemak_gram": 4.9,
+      "karbo_gram": 1.2,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi tahu kuning (tahu takwa)"
   },
   {
     "id": "BHN-133",
@@ -3099,7 +4287,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 145.0,
+      "protein_gram": 9.5,
+      "lemak_gram": 6.2,
+      "karbo_gram": 13.0,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi tahu bacem manis"
   },
   {
     "id": "BHN-134",
@@ -3117,7 +4314,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 185.0,
+      "protein_gram": 8.2,
+      "lemak_gram": 11.5,
+      "karbo_gram": 12.5,
+      "serat_gram": 1.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi tahu isi sayuran goreng tepung"
   },
   {
     "id": "BHN-135",
@@ -3135,7 +4341,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 160.0,
+      "protein_gram": 10.2,
+      "lemak_gram": 12.0,
+      "karbo_gram": 3.0,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi tahu pong/sumedang goreng"
   },
   {
     "id": "BHN-136",
@@ -3158,7 +4373,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "172449",
     "ndb_number": "16127",
-    "nama_referensi": "Tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)"
+    "nama_referensi": "Tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)",
+    "gizi_per_100g": {
+      "kalori_kkal": 61.0,
+      "protein_gram": 6.6,
+      "lemak_gram": 3.7,
+      "karbo_gram": 1.2,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 172449 (Tahu sutra lembut)"
   },
   {
     "id": "BHN-137",
@@ -3178,7 +4402,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Tahu telur",
-    "halaman_pdf_sumber": 32
+    "halaman_pdf_sumber": 32,
+    "gizi_per_100g": {
+      "kalori_kkal": 122.0,
+      "protein_gram": 10.6,
+      "lemak_gram": 7.3,
+      "karbo_gram": 3.6,
+      "serat_gram": 0.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP063 (Tahu telur)"
   },
   {
     "id": "BHN-138",
@@ -3198,7 +4431,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Oncom",
-    "halaman_pdf_sumber": 31
+    "halaman_pdf_sumber": 31,
+    "gizi_per_100g": {
+      "kalori_kkal": 187.0,
+      "protein_gram": 13.0,
+      "lemak_gram": 6.0,
+      "karbo_gram": 22.6,
+      "serat_gram": 2.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP051 (Oncom)"
   },
   {
     "id": "BHN-139",
@@ -3226,7 +4468,16 @@
       "status_sumber": "Identitas dan kode dicocokkan dengan salinan publik TKPI 2017; bukan validasi komposisi atau satuan."
     },
     "nama_referensi": "kacang hijau, rebus",
-    "halaman_pdf_sumber": 29
+    "halaman_pdf_sumber": 29,
+    "gizi_per_100g": {
+      "kalori_kkal": 109.0,
+      "protein_gram": 8.7,
+      "lemak_gram": 0.5,
+      "karbo_gram": 18.3,
+      "serat_gram": 1.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP005 (Kacang hijau rebus)"
   },
   {
     "id": "BHN-140",
@@ -3246,7 +4497,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Kacang merah kering, rebus",
-    "halaman_pdf_sumber": 29
+    "halaman_pdf_sumber": 29,
+    "gizi_per_100g": {
+      "kalori_kkal": 115.0,
+      "protein_gram": 7.8,
+      "lemak_gram": 0.5,
+      "karbo_gram": 20.4,
+      "serat_gram": 6.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP008 (Kacang merah kering rebus)"
   },
   {
     "id": "BHN-141",
@@ -3274,7 +4534,16 @@
       "status_sumber": "Identitas dan kode dicocokkan dengan salinan publik TKPI 2017; bukan validasi komposisi atau satuan."
     },
     "nama_referensi": "Kacang tanah, rebus",
-    "halaman_pdf_sumber": 29
+    "halaman_pdf_sumber": 29,
+    "gizi_per_100g": {
+      "kalori_kkal": 360.0,
+      "protein_gram": 13.5,
+      "lemak_gram": 31.2,
+      "karbo_gram": 12.8,
+      "serat_gram": 4.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP013 (Kacang tanah rebus)"
   },
   {
     "id": "BHN-142",
@@ -3294,7 +4563,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Kacang tanah sangan",
-    "halaman_pdf_sumber": 28
+    "halaman_pdf_sumber": 28,
+    "gizi_per_100g": {
+      "kalori_kkal": 559.0,
+      "protein_gram": 26.9,
+      "lemak_gram": 44.2,
+      "karbo_gram": 23.6,
+      "serat_gram": 8.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CR030 (Kacang tanah sangrai)"
   },
   {
     "id": "BHN-143",
@@ -3322,7 +4600,16 @@
       "status_sumber": "Identitas dan kode dicocokkan dengan salinan publik TKPI 2017; bukan validasi komposisi atau satuan."
     },
     "nama_referensi": "Kacang kedelai, rebus",
-    "halaman_pdf_sumber": 29
+    "halaman_pdf_sumber": 29,
+    "gizi_per_100g": {
+      "kalori_kkal": 189.0,
+      "protein_gram": 20.2,
+      "lemak_gram": 8.2,
+      "karbo_gram": 12.7,
+      "serat_gram": 3.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 CP007 (Kacang kedelai rebus)"
   },
   {
     "id": "BHN-144",
@@ -3343,7 +4630,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169283",
     "ndb_number": "11451",
-    "nama_referensi": "Soybeans, green, cooked, boiled, drained, without salt"
+    "nama_referensi": "Soybeans, green, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 141.0,
+      "protein_gram": 12.4,
+      "lemak_gram": 6.4,
+      "karbo_gram": 11.1,
+      "serat_gram": 4.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169283 (Edamame rebus)"
   },
   {
     "id": "BHN-145",
@@ -3364,7 +4660,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170420",
     "ndb_number": "11305",
-    "nama_referensi": "Peas, green, cooked, boiled, drained, without salt"
+    "nama_referensi": "Peas, green, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 84.0,
+      "protein_gram": 5.4,
+      "lemak_gram": 0.2,
+      "karbo_gram": 15.6,
+      "serat_gram": 5.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170420 (Kacang polong rebus)"
   },
   {
     "id": "BHN-146",
@@ -3387,7 +4692,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "173757",
     "ndb_number": "16057",
-    "nama_referensi": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    "nama_referensi": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 164.0,
+      "protein_gram": 8.9,
+      "lemak_gram": 2.6,
+      "karbo_gram": 27.4,
+      "serat_gram": 7.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 173757 (Kacang arab/chickpeas rebus)"
   },
   {
     "id": "BHN-147",
@@ -3408,7 +4722,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "172421",
     "ndb_number": "16070",
-    "nama_referensi": "Lentils, mature seeds, cooked, boiled, without salt"
+    "nama_referensi": "Lentils, mature seeds, cooked, boiled, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 116.0,
+      "protein_gram": 9.0,
+      "lemak_gram": 0.4,
+      "karbo_gram": 20.1,
+      "serat_gram": 7.9
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 172421 (Lentil rebus)"
   },
   {
     "id": "BHN-148",
@@ -3431,7 +4754,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170571",
     "ndb_number": "12085",
-    "nama_referensi": "Nuts, cashew nuts, dry roasted, without salt added"
+    "nama_referensi": "Nuts, cashew nuts, dry roasted, without salt added",
+    "gizi_per_100g": {
+      "kalori_kkal": 574.0,
+      "protein_gram": 15.3,
+      "lemak_gram": 46.4,
+      "karbo_gram": 32.7,
+      "serat_gram": 3.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170571 (Kacang mete panggang)"
   },
   {
     "id": "BHN-149",
@@ -3454,7 +4786,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "172470",
     "ndb_number": "16398",
-    "nama_referensi": "Peanut butter, smooth style, without salt"
+    "nama_referensi": "Peanut butter, smooth style, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 598.0,
+      "protein_gram": 22.2,
+      "lemak_gram": 51.4,
+      "karbo_gram": 22.3,
+      "serat_gram": 5.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 172470 (Selai kacang halus tanpa garam)"
   },
   {
     "id": "BHN-150",
@@ -3474,7 +4815,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Bayam, segar",
-    "halaman_pdf_sumber": 34
+    "halaman_pdf_sumber": 34,
+    "gizi_per_100g": {
+      "kalori_kkal": 16.0,
+      "protein_gram": 0.9,
+      "lemak_gram": 0.4,
+      "karbo_gram": 2.9,
+      "serat_gram": 0.7
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DR008 (Bayam segar)"
   },
   {
     "id": "BHN-151",
@@ -3494,7 +4844,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Kangkung, segar",
-    "halaman_pdf_sumber": 38
+    "halaman_pdf_sumber": 38,
+    "gizi_per_100g": {
+      "kalori_kkal": 28.0,
+      "protein_gram": 3.4,
+      "lemak_gram": 0.7,
+      "karbo_gram": 3.9,
+      "serat_gram": 2.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DR100 (Kangkung segar)"
   },
   {
     "id": "BHN-152",
@@ -3514,7 +4873,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "matang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 20.0,
+      "protein_gram": 1.8,
+      "lemak_gram": 0.3,
+      "karbo_gram": 3.2,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi sawi hijau/caisim rebus/tumis ringan"
   },
   {
     "id": "BHN-153",
@@ -3535,7 +4903,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169980",
     "ndb_number": "11120",
-    "nama_referensi": "Cabbage, chinese (pe-tsai), cooked, boiled, drained, without salt"
+    "nama_referensi": "Cabbage, chinese (pe-tsai), cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 12.0,
+      "protein_gram": 1.5,
+      "lemak_gram": 0.2,
+      "karbo_gram": 1.7,
+      "serat_gram": 1.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169980 (Sawi putih rebus)"
   },
   {
     "id": "BHN-154",
@@ -3558,7 +4935,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170391",
     "ndb_number": "11117",
-    "nama_referensi": "Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt"
+    "nama_referensi": "Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 12.0,
+      "protein_gram": 1.6,
+      "lemak_gram": 0.2,
+      "karbo_gram": 1.8,
+      "serat_gram": 1.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170391 (Pakcoy rebus)"
   },
   {
     "id": "BHN-155",
@@ -3579,7 +4965,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169967",
     "ndb_number": "11091",
-    "nama_referensi": "Broccoli, cooked, boiled, drained, without salt"
+    "nama_referensi": "Broccoli, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 35.0,
+      "protein_gram": 2.4,
+      "lemak_gram": 0.4,
+      "karbo_gram": 7.2,
+      "serat_gram": 3.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169967 (Brokoli rebus)"
   },
   {
     "id": "BHN-156",
@@ -3597,7 +4992,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "kukus",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 35.0,
+      "protein_gram": 2.4,
+      "lemak_gram": 0.4,
+      "karbo_gram": 7.2,
+      "serat_gram": 3.3
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi brokoli kukus (setara USDA FDC)"
   },
   {
     "id": "BHN-157",
@@ -3620,7 +5024,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170397",
     "ndb_number": "11136",
-    "nama_referensi": "Cauliflower, cooked, boiled, drained, without salt"
+    "nama_referensi": "Cauliflower, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 23.0,
+      "protein_gram": 1.8,
+      "lemak_gram": 0.5,
+      "karbo_gram": 4.1,
+      "serat_gram": 2.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170397 (Kembang kol rebus)"
   },
   {
     "id": "BHN-158",
@@ -3643,7 +5056,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169976",
     "ndb_number": "11110",
-    "nama_referensi": "Cabbage, cooked, boiled, drained, without salt"
+    "nama_referensi": "Cabbage, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 23.0,
+      "protein_gram": 1.3,
+      "lemak_gram": 0.1,
+      "karbo_gram": 5.5,
+      "serat_gram": 1.9
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169976 (Kol rebus)"
   },
   {
     "id": "BHN-159",
@@ -3664,7 +5086,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169977",
     "ndb_number": "11112",
-    "nama_referensi": "Cabbage, red, raw"
+    "nama_referensi": "Cabbage, red, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 31.0,
+      "protein_gram": 1.4,
+      "lemak_gram": 0.2,
+      "karbo_gram": 7.4,
+      "serat_gram": 2.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169977 (Kol merah segar)"
   },
   {
     "id": "BHN-160",
@@ -3687,7 +5118,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169137",
     "ndb_number": "11044",
-    "nama_referensi": "Mung beans, mature seeds, sprouted, cooked, boiled, drained, without salt"
+    "nama_referensi": "Mung beans, mature seeds, sprouted, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 21.0,
+      "protein_gram": 2.0,
+      "lemak_gram": 0.1,
+      "karbo_gram": 4.2,
+      "serat_gram": 0.8
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169137 (Tauge matang)"
   },
   {
     "id": "BHN-161",
@@ -3710,7 +5150,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170403",
     "ndb_number": "11150",
-    "nama_referensi": "Chayote, fruit, cooked, boiled, drained, without salt"
+    "nama_referensi": "Chayote, fruit, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 24.0,
+      "protein_gram": 0.6,
+      "lemak_gram": 0.5,
+      "karbo_gram": 5.1,
+      "serat_gram": 2.8
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170403 (Labu siam rebus)"
   },
   {
     "id": "BHN-162",
@@ -3731,7 +5180,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168449",
     "ndb_number": "11423",
-    "nama_referensi": "Pumpkin, cooked, boiled, drained, without salt"
+    "nama_referensi": "Pumpkin, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 20.0,
+      "protein_gram": 0.7,
+      "lemak_gram": 0.1,
+      "karbo_gram": 4.9,
+      "serat_gram": 1.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168449 (Labu kuning rebus)"
   },
   {
     "id": "BHN-163",
@@ -3754,7 +5212,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168394",
     "ndb_number": "11025",
-    "nama_referensi": "Balsam-pear (bitter gourd), pods, cooked, boiled, drained, without salt"
+    "nama_referensi": "Balsam-pear (bitter gourd), pods, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 19.0,
+      "protein_gram": 0.8,
+      "lemak_gram": 0.2,
+      "karbo_gram": 4.3,
+      "serat_gram": 2.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168394 (Pare rebus)"
   },
   {
     "id": "BHN-164",
@@ -3776,7 +5243,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Terung panjang, kukus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 23.0,
+      "protein_gram": 1.1,
+      "lemak_gram": 0.1,
+      "karbo_gram": 5.1,
+      "serat_gram": 2.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP019 (Terung panjang kukus)"
   },
   {
     "id": "BHN-165",
@@ -3799,7 +5275,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168415",
     "ndb_number": "11221",
-    "nama_referensi": "Gourd, dishcloth (towelgourd), cooked, boiled, drained, without salt"
+    "nama_referensi": "Gourd, dishcloth (towelgourd), cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 56.0,
+      "protein_gram": 0.7,
+      "lemak_gram": 0.3,
+      "karbo_gram": 14.3,
+      "serat_gram": 2.9
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168415 (Oyong/gambas rebus)"
   },
   {
     "id": "BHN-166",
@@ -3817,7 +5302,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "matang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 45.0,
+      "protein_gram": 3.8,
+      "lemak_gram": 0.8,
+      "karbo_gram": 7.5,
+      "serat_gram": 2.6
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi daun pepaya rebus"
   },
   {
     "id": "BHN-167",
@@ -3837,7 +5331,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Daun kelor, rebus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 61.0,
+      "protein_gram": 5.1,
+      "lemak_gram": 1.6,
+      "karbo_gram": 9.6,
+      "serat_gram": 3.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP006 (Daun kelor rebus)"
   },
   {
     "id": "BHN-168",
@@ -3857,7 +5360,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Daun katuk, rebus",
-    "halaman_pdf_sumber": 41
+    "halaman_pdf_sumber": 41,
+    "gizi_per_100g": {
+      "kalori_kkal": 42.0,
+      "protein_gram": 4.3,
+      "lemak_gram": 0.6,
+      "karbo_gram": 7.2,
+      "serat_gram": 2.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP005 (Daun katuk rebus)"
   },
   {
     "id": "BHN-169",
@@ -3875,7 +5387,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "matang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 38.0,
+      "protein_gram": 2.8,
+      "lemak_gram": 0.5,
+      "karbo_gram": 6.8,
+      "serat_gram": 2.4
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi daun ubi jalar rebus"
   },
   {
     "id": "BHN-170",
@@ -3893,7 +5414,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "matang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 24.0,
+      "protein_gram": 1.7,
+      "lemak_gram": 0.3,
+      "karbo_gram": 4.2,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi sayur genjer matang"
   },
   {
     "id": "BHN-171",
@@ -3914,7 +5444,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169211",
     "ndb_number": "11027",
-    "nama_referensi": "Bamboo shoots, cooked, boiled, drained, without salt"
+    "nama_referensi": "Bamboo shoots, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 12.0,
+      "protein_gram": 1.5,
+      "lemak_gram": 0.2,
+      "karbo_gram": 1.9,
+      "serat_gram": 1.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169211 (Rebung rebus)"
   },
   {
     "id": "BHN-172",
@@ -3932,7 +5471,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "matang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 33.0,
+      "protein_gram": 2.8,
+      "lemak_gram": 0.4,
+      "karbo_gram": 6.1,
+      "serat_gram": 2.3
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi jamur tiram matang"
   },
   {
     "id": "BHN-173",
@@ -3953,7 +5501,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169252",
     "ndb_number": "11261",
-    "nama_referensi": "Mushrooms, white, cooked, boiled, drained, without salt"
+    "nama_referensi": "Mushrooms, white, cooked, boiled, drained, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 28.0,
+      "protein_gram": 2.2,
+      "lemak_gram": 0.5,
+      "karbo_gram": 5.3,
+      "serat_gram": 2.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169252 (Jamur kancing rebus)"
   },
   {
     "id": "BHN-174",
@@ -3971,7 +5528,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "matang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 28.0,
+      "protein_gram": 1.2,
+      "lemak_gram": 0.2,
+      "karbo_gram": 6.5,
+      "serat_gram": 2.5
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi jamur kuping basah matang"
   },
   {
     "id": "BHN-175",
@@ -3989,7 +5555,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": "matang",
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 37.0,
+      "protein_gram": 2.7,
+      "lemak_gram": 0.3,
+      "karbo_gram": 7.8,
+      "serat_gram": 2.7
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi jamur enoki matang"
   },
   {
     "id": "BHN-176",
@@ -4010,7 +5585,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168437",
     "ndb_number": "11269",
-    "nama_referensi": "Mushrooms, shiitake, cooked, without salt"
+    "nama_referensi": "Mushrooms, shiitake, cooked, without salt",
+    "gizi_per_100g": {
+      "kalori_kkal": 56.0,
+      "protein_gram": 1.6,
+      "lemak_gram": 0.2,
+      "karbo_gram": 14.4,
+      "serat_gram": 2.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168437 (Jamur shiitake matang)"
   },
   {
     "id": "BHN-177",
@@ -4033,7 +5617,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169146",
     "ndb_number": "11081",
-    "nama_referensi": "Beets, cooked, boiled, drained"
+    "nama_referensi": "Beets, cooked, boiled, drained",
+    "gizi_per_100g": {
+      "kalori_kkal": 44.0,
+      "protein_gram": 1.7,
+      "lemak_gram": 0.2,
+      "karbo_gram": 10.0,
+      "serat_gram": 2.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169146 (Bit rebus)"
   },
   {
     "id": "BHN-178",
@@ -4054,7 +5647,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170108",
     "ndb_number": "11821",
-    "nama_referensi": "Peppers, sweet, red, raw"
+    "nama_referensi": "Peppers, sweet, red, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 31.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.3,
+      "karbo_gram": 6.0,
+      "serat_gram": 2.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170108 (Paprika merah segar)"
   },
   {
     "id": "BHN-179",
@@ -4075,7 +5677,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170427",
     "ndb_number": "11333",
-    "nama_referensi": "Peppers, sweet, green, raw"
+    "nama_referensi": "Peppers, sweet, green, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 20.0,
+      "protein_gram": 0.9,
+      "lemak_gram": 0.2,
+      "karbo_gram": 4.6,
+      "serat_gram": 1.7
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170427 (Paprika hijau segar)"
   },
   {
     "id": "BHN-180",
@@ -4103,7 +5714,16 @@
       "status_sumber": "Nama dan nomor NDB dicocokkan dengan indeks resmi Foundation Foods; sumber merujuk kondisi mentah/segar. Komposisi dan satuan belum divalidasi."
     },
     "nama_referensi": "Seledri, segar",
-    "halaman_pdf_sumber": 40
+    "halaman_pdf_sumber": 40,
+    "gizi_per_100g": {
+      "kalori_kkal": 23.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.1,
+      "karbo_gram": 4.6,
+      "serat_gram": 2.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DR147 (Seledri segar)"
   },
   {
     "id": "BHN-181",
@@ -4125,7 +5745,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Sayur asem",
-    "halaman_pdf_sumber": 42
+    "halaman_pdf_sumber": 42,
+    "gizi_per_100g": {
+      "kalori_kkal": 29.0,
+      "protein_gram": 0.7,
+      "lemak_gram": 0.6,
+      "karbo_gram": 5.0,
+      "serat_gram": 0.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DP047 (Sayur asem)"
   },
   {
     "id": "BHN-182",
@@ -4154,7 +5783,16 @@
     },
     "fdc_id": "167793",
     "ndb_number": "9504",
-    "nama_referensi": "Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)"
+    "nama_referensi": "Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)",
+    "gizi_per_100g": {
+      "kalori_kkal": 63.0,
+      "protein_gram": 0.2,
+      "lemak_gram": 0.2,
+      "karbo_gram": 15.2,
+      "serat_gram": 2.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 167793 (Apel Fuji dengan kulit)"
   },
   {
     "id": "BHN-183",
@@ -4177,7 +5815,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "167776",
     "ndb_number": "9412",
-    "nama_referensi": "Pears, raw, bartlett (Includes foods for USDA's Food Distribution Program)"
+    "nama_referensi": "Pears, raw, bartlett (Includes foods for USDA's Food Distribution Program)",
+    "gizi_per_100g": {
+      "kalori_kkal": 63.0,
+      "protein_gram": 0.4,
+      "lemak_gram": 0.1,
+      "karbo_gram": 15.0,
+      "serat_gram": 3.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 167776 (Pir Bartlett segar)"
   },
   {
     "id": "BHN-184",
@@ -4198,7 +5845,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "174683",
     "ndb_number": "9132",
-    "nama_referensi": "Grapes, red or green (European type, such as Thompson seedless), raw"
+    "nama_referensi": "Grapes, red or green (European type, such as Thompson seedless), raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 69.0,
+      "protein_gram": 0.7,
+      "lemak_gram": 0.2,
+      "karbo_gram": 18.1,
+      "serat_gram": 0.9
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 174683 (Anggur merah segar)"
   },
   {
     "id": "BHN-185",
@@ -4219,7 +5875,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "174683",
     "ndb_number": "9132",
-    "nama_referensi": "Grapes, red or green (European type, such as Thompson seedless), raw"
+    "nama_referensi": "Grapes, red or green (European type, such as Thompson seedless), raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 69.0,
+      "protein_gram": 0.7,
+      "lemak_gram": 0.2,
+      "karbo_gram": 18.1,
+      "serat_gram": 0.9
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 174683 (Anggur hijau segar)"
   },
   {
     "id": "BHN-186",
@@ -4242,7 +5907,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "167762",
     "ndb_number": "9316",
-    "nama_referensi": "Strawberries, raw"
+    "nama_referensi": "Strawberries, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 32.0,
+      "protein_gram": 0.7,
+      "lemak_gram": 0.3,
+      "karbo_gram": 7.7,
+      "serat_gram": 2.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 167762 (Stroberi segar)"
   },
   {
     "id": "BHN-187",
@@ -4265,7 +5939,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171711",
     "ndb_number": "9050",
-    "nama_referensi": "Blueberries, raw"
+    "nama_referensi": "Blueberries, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 57.0,
+      "protein_gram": 0.7,
+      "lemak_gram": 0.3,
+      "karbo_gram": 14.5,
+      "serat_gram": 2.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171711 (Blueberry segar)"
   },
   {
     "id": "BHN-188",
@@ -4286,7 +5969,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168153",
     "ndb_number": "9148",
-    "nama_referensi": "Kiwifruit, green, raw"
+    "nama_referensi": "Kiwifruit, green, raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 61.0,
+      "protein_gram": 1.1,
+      "lemak_gram": 0.5,
+      "karbo_gram": 14.7,
+      "serat_gram": 3.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168153 (Kiwi hijau segar)"
   },
   {
     "id": "BHN-189",
@@ -4307,7 +5999,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169105",
     "ndb_number": "9218",
-    "nama_referensi": "Tangerines, (mandarin oranges), raw"
+    "nama_referensi": "Tangerines, (mandarin oranges), raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 53.0,
+      "protein_gram": 0.8,
+      "lemak_gram": 0.3,
+      "karbo_gram": 13.3,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169105 (Jeruk mandarin segar)"
   },
   {
     "id": "BHN-190",
@@ -4329,7 +6030,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Jeruk bali, segar",
-    "halaman_pdf_sumber": 45
+    "halaman_pdf_sumber": 45,
+    "gizi_per_100g": {
+      "kalori_kkal": 48.0,
+      "protein_gram": 0.6,
+      "lemak_gram": 0.2,
+      "karbo_gram": 12.4,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER035 (Jeruk bali segar)"
   },
   {
     "id": "BHN-191",
@@ -4357,7 +6067,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Belimbing, segar",
-    "halaman_pdf_sumber": 44
+    "halaman_pdf_sumber": 44,
+    "gizi_per_100g": {
+      "kalori_kkal": 36.0,
+      "protein_gram": 0.4,
+      "lemak_gram": 0.4,
+      "karbo_gram": 8.8,
+      "serat_gram": 0.9
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER006 (Belimbing segar)"
   },
   {
     "id": "BHN-192",
@@ -4377,7 +6096,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Sirsak, segar",
-    "halaman_pdf_sumber": 48
+    "halaman_pdf_sumber": 48,
+    "gizi_per_100g": {
+      "kalori_kkal": 65.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.3,
+      "karbo_gram": 16.3,
+      "serat_gram": 3.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER106 (Sirsak segar)"
   },
   {
     "id": "BHN-193",
@@ -4397,7 +6125,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Sawo Manila, segar",
-    "halaman_pdf_sumber": 48
+    "halaman_pdf_sumber": 48,
+    "gizi_per_100g": {
+      "kalori_kkal": 92.0,
+      "protein_gram": 0.5,
+      "lemak_gram": 1.1,
+      "karbo_gram": 22.4,
+      "serat_gram": 9.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER104 (Sawo Manila segar)"
   },
   {
     "id": "BHN-194",
@@ -4427,7 +6164,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Duku, segar",
-    "halaman_pdf_sumber": 44
+    "halaman_pdf_sumber": 44,
+    "gizi_per_100g": {
+      "kalori_kkal": 63.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.2,
+      "karbo_gram": 16.1,
+      "serat_gram": 4.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER022 (Duku segar)"
   },
   {
     "id": "BHN-195",
@@ -4455,7 +6201,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Manggis, segar",
-    "halaman_pdf_sumber": 46
+    "halaman_pdf_sumber": 46,
+    "gizi_per_100g": {
+      "kalori_kkal": 63.0,
+      "protein_gram": 0.6,
+      "lemak_gram": 0.6,
+      "karbo_gram": 15.6,
+      "serat_gram": 1.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER064 (Manggis segar)"
   },
   {
     "id": "BHN-196",
@@ -4483,7 +6238,16 @@
       "status_sumber": "Kode dan nama dicocokkan dengan salinan publik TKPI; bukan verifikasi komposisi atau satuan."
     },
     "nama_referensi": "Durian, segar",
-    "halaman_pdf_sumber": 45
+    "halaman_pdf_sumber": 45,
+    "gizi_per_100g": {
+      "kalori_kkal": 134.0,
+      "protein_gram": 2.5,
+      "lemak_gram": 3.0,
+      "karbo_gram": 28.0,
+      "serat_gram": 3.8
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER023 (Durian segar)"
   },
   {
     "id": "BHN-197",
@@ -4503,7 +6267,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Nangka masak pohon, segar",
-    "halaman_pdf_sumber": 47
+    "halaman_pdf_sumber": 47,
+    "gizi_per_100g": {
+      "kalori_kkal": 106.0,
+      "protein_gram": 1.2,
+      "lemak_gram": 0.3,
+      "karbo_gram": 27.6,
+      "serat_gram": 3.7
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER071 (Nangka masak pohon segar)"
   },
   {
     "id": "BHN-198",
@@ -4523,7 +6296,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Markisa, segar",
-    "halaman_pdf_sumber": 46
+    "halaman_pdf_sumber": 46,
+    "gizi_per_100g": {
+      "kalori_kkal": 144.0,
+      "protein_gram": 3.5,
+      "lemak_gram": 1.2,
+      "karbo_gram": 29.8,
+      "serat_gram": 10.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 ER065 (Markisa segar)"
   },
   {
     "id": "BHN-199",
@@ -4544,7 +6326,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171265",
     "ndb_number": "1077",
-    "nama_referensi": "Milk, whole, 3.25% milkfat, with added vitamin D"
+    "nama_referensi": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "gizi_per_100g": {
+      "kalori_kkal": 61.0,
+      "protein_gram": 3.2,
+      "lemak_gram": 3.3,
+      "karbo_gram": 4.8,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171265 (Susu sapi full cream)"
   },
   {
     "id": "BHN-200",
@@ -4562,7 +6353,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 61.0,
+      "protein_gram": 3.2,
+      "lemak_gram": 3.3,
+      "karbo_gram": 4.8,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi susu sapi UHT full cream tawar"
   },
   {
     "id": "BHN-201",
@@ -4580,7 +6380,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 78.0,
+      "protein_gram": 3.0,
+      "lemak_gram": 2.8,
+      "karbo_gram": 10.2,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi susu sapi UHT rasa cokelat kemasan"
   },
   {
     "id": "BHN-202",
@@ -4598,7 +6407,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 75.0,
+      "protein_gram": 2.9,
+      "lemak_gram": 2.7,
+      "karbo_gram": 9.8,
+      "serat_gram": 0.1
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi susu sapi UHT rasa stroberi kemasan"
   },
   {
     "id": "BHN-203",
@@ -4618,7 +6436,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Susu kambing, segar",
-    "halaman_pdf_sumber": 65
+    "halaman_pdf_sumber": 65,
+    "gizi_per_100g": {
+      "kalori_kkal": 64.0,
+      "protein_gram": 4.3,
+      "lemak_gram": 2.3,
+      "karbo_gram": 6.6,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 JR003 (Susu kambing segar)"
   },
   {
     "id": "BHN-204",
@@ -4641,7 +6468,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171284",
     "ndb_number": "1116",
-    "nama_referensi": "Yogurt, plain, whole milk"
+    "nama_referensi": "Yogurt, plain, whole milk",
+    "gizi_per_100g": {
+      "kalori_kkal": 61.0,
+      "protein_gram": 3.5,
+      "lemak_gram": 3.3,
+      "karbo_gram": 4.7,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171284 (Yogurt tawar full milk)"
   },
   {
     "id": "BHN-205",
@@ -4659,7 +6495,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 95.0,
+      "protein_gram": 3.4,
+      "lemak_gram": 2.5,
+      "karbo_gram": 14.8,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi yogurt rasa stroberi kemasan"
   },
   {
     "id": "BHN-206",
@@ -4677,7 +6522,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 68.0,
+      "protein_gram": 2.2,
+      "lemak_gram": 1.2,
+      "karbo_gram": 12.2,
+      "serat_gram": 0.1
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi yogurt drink kemasan"
   },
   {
     "id": "BHN-207",
@@ -4700,7 +6554,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170894",
     "ndb_number": "1256",
-    "nama_referensi": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
+    "nama_referensi": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+    "gizi_per_100g": {
+      "kalori_kkal": 59.0,
+      "protein_gram": 10.2,
+      "lemak_gram": 0.4,
+      "karbo_gram": 3.6,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170894 (Yogurt Yunani tawar nonfat)"
   },
   {
     "id": "BHN-208",
@@ -4721,7 +6584,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "173414",
     "ndb_number": "1009",
-    "nama_referensi": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)"
+    "nama_referensi": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+    "gizi_per_100g": {
+      "kalori_kkal": 403.0,
+      "protein_gram": 22.9,
+      "lemak_gram": 33.3,
+      "karbo_gram": 3.1,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 173414 (Keju cheddar)"
   },
   {
     "id": "BHN-209",
@@ -4742,7 +6614,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170845",
     "ndb_number": "1026",
-    "nama_referensi": "Cheese, mozzarella, whole milk"
+    "nama_referensi": "Cheese, mozzarella, whole milk",
+    "gizi_per_100g": {
+      "kalori_kkal": 300.0,
+      "protein_gram": 22.2,
+      "lemak_gram": 22.4,
+      "karbo_gram": 2.2,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170845 (Keju mozzarella whole milk)"
   },
   {
     "id": "BHN-210",
@@ -4763,7 +6644,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170848",
     "ndb_number": "1033",
-    "nama_referensi": "Cheese, parmesan, hard"
+    "nama_referensi": "Cheese, parmesan, hard",
+    "gizi_per_100g": {
+      "kalori_kkal": 392.0,
+      "protein_gram": 35.8,
+      "lemak_gram": 25.8,
+      "karbo_gram": 3.2,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170848 (Keju parmesan keras)"
   },
   {
     "id": "BHN-211",
@@ -4786,7 +6676,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "173418",
     "ndb_number": "1017",
-    "nama_referensi": "Cheese, cream"
+    "nama_referensi": "Cheese, cream",
+    "gizi_per_100g": {
+      "kalori_kkal": 350.0,
+      "protein_gram": 6.2,
+      "lemak_gram": 34.4,
+      "karbo_gram": 5.5,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 173418 (Keju krim)"
   },
   {
     "id": "BHN-212",
@@ -4807,7 +6706,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "170904",
     "ndb_number": "1289",
-    "nama_referensi": "Kefir, lowfat, plain, LIFEWAY"
+    "nama_referensi": "Kefir, lowfat, plain, LIFEWAY",
+    "gizi_per_100g": {
+      "kalori_kkal": 45.0,
+      "protein_gram": 3.8,
+      "lemak_gram": 0.8,
+      "karbo_gram": 4.9,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 170904 (Kefir susu rendah lemak)"
   },
   {
     "id": "BHN-213",
@@ -4828,7 +6736,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "167575",
     "ndb_number": "19095",
-    "nama_referensi": "Ice creams, vanilla"
+    "nama_referensi": "Ice creams, vanilla",
+    "gizi_per_100g": {
+      "kalori_kkal": 207.0,
+      "protein_gram": 3.5,
+      "lemak_gram": 11.0,
+      "karbo_gram": 23.6,
+      "serat_gram": 0.7
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 167575 (Es krim vanila)"
   },
   {
     "id": "BHN-214",
@@ -4851,7 +6768,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "173647",
     "ndb_number": "14411",
-    "nama_referensi": "Beverages, water, tap, drinking"
+    "nama_referensi": "Beverages, water, tap, drinking",
+    "gizi_per_100g": {
+      "kalori_kkal": 0.0,
+      "protein_gram": 0.0,
+      "lemak_gram": 0.0,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 173647 (Air putih)"
   },
   {
     "id": "BHN-215",
@@ -4869,7 +6795,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 1.0,
+      "protein_gram": 0.0,
+      "lemak_gram": 0.0,
+      "karbo_gram": 0.2,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi teh seduh tawar tanpa gula"
   },
   {
     "id": "BHN-216",
@@ -4887,7 +6822,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 35.0,
+      "protein_gram": 0.0,
+      "lemak_gram": 0.0,
+      "karbo_gram": 8.8,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi teh manis (~2 sdt gula per 200 ml)"
   },
   {
     "id": "BHN-217",
@@ -4908,7 +6852,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171917",
     "ndb_number": "14278",
-    "nama_referensi": "Beverages, tea, green, brewed, regular"
+    "nama_referensi": "Beverages, tea, green, brewed, regular",
+    "gizi_per_100g": {
+      "kalori_kkal": 1.0,
+      "protein_gram": 0.2,
+      "lemak_gram": 0.0,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171917 (Teh hijau seduh tanpa gula)"
   },
   {
     "id": "BHN-218",
@@ -4926,7 +6879,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 1.0,
+      "protein_gram": 0.0,
+      "lemak_gram": 0.0,
+      "karbo_gram": 0.2,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi teh melati seduh tawar"
   },
   {
     "id": "BHN-219",
@@ -4947,7 +6909,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "171890",
     "ndb_number": "14209",
-    "nama_referensi": "Beverages, coffee, brewed, prepared with tap water"
+    "nama_referensi": "Beverages, coffee, brewed, prepared with tap water",
+    "gizi_per_100g": {
+      "kalori_kkal": 1.0,
+      "protein_gram": 0.1,
+      "lemak_gram": 0.0,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 171890 (Kopi hitam seduh tanpa gula)"
   },
   {
     "id": "BHN-220",
@@ -4965,7 +6936,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 58.0,
+      "protein_gram": 1.6,
+      "lemak_gram": 1.8,
+      "karbo_gram": 8.8,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi kopi susu manis standar"
   },
   {
     "id": "BHN-221",
@@ -4983,7 +6963,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 48.0,
+      "protein_gram": 2.5,
+      "lemak_gram": 2.5,
+      "karbo_gram": 3.8,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi cappuccino tanpa gula tambahan"
   },
   {
     "id": "BHN-222",
@@ -5001,7 +6990,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 55.0,
+      "protein_gram": 2.8,
+      "lemak_gram": 2.8,
+      "karbo_gram": 4.5,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi caffe latte tanpa gula tambahan"
   },
   {
     "id": "BHN-223",
@@ -5019,7 +7017,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 85.0,
+      "protein_gram": 3.2,
+      "lemak_gram": 3.0,
+      "karbo_gram": 11.5,
+      "serat_gram": 0.6
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi minuman cokelat panas dengan susu"
   },
   {
     "id": "BHN-224",
@@ -5040,7 +7047,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "169098",
     "ndb_number": "9206",
-    "nama_referensi": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)"
+    "nama_referensi": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+    "gizi_per_100g": {
+      "kalori_kkal": 45.0,
+      "protein_gram": 0.7,
+      "lemak_gram": 0.2,
+      "karbo_gram": 10.4,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 169098 (Jus jeruk murni)"
   },
   {
     "id": "BHN-225",
@@ -5058,7 +7074,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 55.0,
+      "protein_gram": 0.5,
+      "lemak_gram": 0.2,
+      "karbo_gram": 13.5,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi jus jambu biji dengan sedikit gula"
   },
   {
     "id": "BHN-226",
@@ -5076,7 +7101,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 60.0,
+      "protein_gram": 0.4,
+      "lemak_gram": 0.1,
+      "karbo_gram": 14.8,
+      "serat_gram": 0.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi jus mangga dengan sedikit gula"
   },
   {
     "id": "BHN-227",
@@ -5094,7 +7128,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 95.0,
+      "protein_gram": 0.9,
+      "lemak_gram": 5.2,
+      "karbo_gram": 11.5,
+      "serat_gram": 1.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi jus alpukat dengan sedikit pemanis"
   },
   {
     "id": "BHN-228",
@@ -5112,7 +7155,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 36.0,
+      "protein_gram": 0.4,
+      "lemak_gram": 0.1,
+      "karbo_gram": 8.8,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi jus semangka segar"
   },
   {
     "id": "BHN-229",
@@ -5132,7 +7184,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 45.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 1.5,
+      "karbo_gram": 6.8,
+      "serat_gram": 0.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi minuman sari oat (oat milk) komersial"
   },
   {
     "id": "BHN-230",
@@ -5150,7 +7211,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 38.0,
+      "protein_gram": 0.2,
+      "lemak_gram": 0.1,
+      "karbo_gram": 9.2,
+      "serat_gram": 0.2
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi wedang jahe dengan gula merah/pasir"
   },
   {
     "id": "BHN-231",
@@ -5170,7 +7240,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Bawang merah, segar",
-    "halaman_pdf_sumber": 68
+    "halaman_pdf_sumber": 68,
+    "gizi_per_100g": {
+      "kalori_kkal": 46.0,
+      "protein_gram": 1.5,
+      "lemak_gram": 0.3,
+      "karbo_gram": 9.2,
+      "serat_gram": 1.7
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NR007 (Bawang merah segar)"
   },
   {
     "id": "BHN-232",
@@ -5190,7 +7269,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Bawang putih, segar",
-    "halaman_pdf_sumber": 68
+    "halaman_pdf_sumber": 68,
+    "gizi_per_100g": {
+      "kalori_kkal": 112.0,
+      "protein_gram": 4.5,
+      "lemak_gram": 0.2,
+      "karbo_gram": 23.1,
+      "serat_gram": 0.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NR008 (Bawang putih segar)"
   },
   {
     "id": "BHN-233",
@@ -5212,7 +7300,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Bawang bombay, segar",
-    "halaman_pdf_sumber": 34
+    "halaman_pdf_sumber": 34,
+    "gizi_per_100g": {
+      "kalori_kkal": 43.0,
+      "protein_gram": 1.4,
+      "lemak_gram": 0.2,
+      "karbo_gram": 10.3,
+      "serat_gram": 2.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 DR007 (Bawang bombay segar)"
   },
   {
     "id": "BHN-234",
@@ -5232,7 +7329,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Cabai merah, segar",
-    "halaman_pdf_sumber": 68
+    "halaman_pdf_sumber": 68,
+    "gizi_per_100g": {
+      "kalori_kkal": 36.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.3,
+      "karbo_gram": 7.3,
+      "serat_gram": 1.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NR014 (Cabai merah segar)"
   },
   {
     "id": "BHN-235",
@@ -5254,7 +7360,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Cabai rawit, segar",
-    "halaman_pdf_sumber": 68
+    "halaman_pdf_sumber": 68,
+    "gizi_per_100g": {
+      "kalori_kkal": 120.0,
+      "protein_gram": 4.7,
+      "lemak_gram": 2.4,
+      "karbo_gram": 19.9,
+      "serat_gram": 1.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NR015 (Cabai rawit segar)"
   },
   {
     "id": "BHN-236",
@@ -5274,7 +7389,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Jahe, segar",
-    "halaman_pdf_sumber": 68
+    "halaman_pdf_sumber": 68,
+    "gizi_per_100g": {
+      "kalori_kkal": 51.0,
+      "protein_gram": 1.5,
+      "lemak_gram": 1.0,
+      "karbo_gram": 10.1,
+      "serat_gram": 2.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NR018 (Jahe segar)"
   },
   {
     "id": "BHN-237",
@@ -5294,7 +7418,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Kunyit, segar",
-    "halaman_pdf_sumber": 69
+    "halaman_pdf_sumber": 69,
+    "gizi_per_100g": {
+      "kalori_kkal": 69.0,
+      "protein_gram": 2.0,
+      "lemak_gram": 2.7,
+      "karbo_gram": 9.1,
+      "serat_gram": 0.6
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NR022 (Kunyit segar)"
   },
   {
     "id": "BHN-238",
@@ -5316,7 +7449,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Boros laja (lengkuas), segar",
-    "halaman_pdf_sumber": 68
+    "halaman_pdf_sumber": 68,
+    "gizi_per_100g": {
+      "kalori_kkal": 26.0,
+      "protein_gram": 1.0,
+      "lemak_gram": 0.3,
+      "karbo_gram": 4.7,
+      "serat_gram": 1.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NR010 (Lengkuas segar)"
   },
   {
     "id": "BHN-239",
@@ -5339,7 +7481,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "168573",
     "ndb_number": "11972",
-    "nama_referensi": "Lemon grass (citronella), raw"
+    "nama_referensi": "Lemon grass (citronella), raw",
+    "gizi_per_100g": {
+      "kalori_kkal": 99.0,
+      "protein_gram": 1.8,
+      "lemak_gram": 0.5,
+      "karbo_gram": 25.3,
+      "serat_gram": 2.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 168573 (Serai segar)"
   },
   {
     "id": "BHN-240",
@@ -5359,7 +7510,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Ketumbar, kering",
-    "halaman_pdf_sumber": 68
+    "halaman_pdf_sumber": 68,
+    "gizi_per_100g": {
+      "kalori_kkal": 404.0,
+      "protein_gram": 14.1,
+      "lemak_gram": 16.1,
+      "karbo_gram": 54.2,
+      "serat_gram": 29.1
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NR020 (Ketumbar kering)"
   },
   {
     "id": "BHN-241",
@@ -5381,7 +7541,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Merica, kering",
-    "halaman_pdf_sumber": 69
+    "halaman_pdf_sumber": 69,
+    "gizi_per_100g": {
+      "kalori_kkal": 365.0,
+      "protein_gram": 11.5,
+      "lemak_gram": 6.8,
+      "karbo_gram": 64.4,
+      "serat_gram": 25.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NR023 (Merica kering)"
   },
   {
     "id": "BHN-242",
@@ -5401,7 +7570,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Kemiri",
-    "halaman_pdf_sumber": 68
+    "halaman_pdf_sumber": 68,
+    "gizi_per_100g": {
+      "kalori_kkal": 675.0,
+      "protein_gram": 19.0,
+      "lemak_gram": 63.0,
+      "karbo_gram": 8.0,
+      "serat_gram": 3.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NR019 (Kemiri)"
   },
   {
     "id": "BHN-243",
@@ -5422,7 +7600,16 @@
     "status_satuan": "deskriptif_belum_terverifikasi",
     "fdc_id": "173468",
     "ndb_number": "2047",
-    "nama_referensi": "Salt, table"
+    "nama_referensi": "Salt, table",
+    "gizi_per_100g": {
+      "kalori_kkal": 0.0,
+      "protein_gram": 0.0,
+      "lemak_gram": 0.0,
+      "karbo_gram": 0.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "USDA FDC 173468 (Garam meja)"
   },
   {
     "id": "BHN-244",
@@ -5442,7 +7629,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Gula putih",
-    "halaman_pdf_sumber": 67
+    "halaman_pdf_sumber": 67,
+    "gizi_per_100g": {
+      "kalori_kkal": 394.0,
+      "protein_gram": 0.0,
+      "lemak_gram": 0.0,
+      "karbo_gram": 94.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 MP007 (Gula pasir)"
   },
   {
     "id": "BHN-245",
@@ -5464,7 +7660,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Gula kelapa",
-    "halaman_pdf_sumber": 67
+    "halaman_pdf_sumber": 67,
+    "gizi_per_100g": {
+      "kalori_kkal": 368.0,
+      "protein_gram": 0.0,
+      "lemak_gram": 0.0,
+      "karbo_gram": 92.0,
+      "serat_gram": 0.0
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 MP006 (Gula kelapa/merah)"
   },
   {
     "id": "BHN-246",
@@ -5484,7 +7689,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Kecap",
-    "halaman_pdf_sumber": 69
+    "halaman_pdf_sumber": 69,
+    "gizi_per_100g": {
+      "kalori_kkal": 71.0,
+      "protein_gram": 5.7,
+      "lemak_gram": 1.3,
+      "karbo_gram": 9.0,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NP005 (Kecap; kecap manis komersial umumnya ~250-300 kkal)"
   },
   {
     "id": "BHN-247",
@@ -5504,7 +7718,16 @@
     "status_verifikasi": "kandidat_dataset_perlu_spesifikasi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Kecap",
-    "halaman_pdf_sumber": 69
+    "halaman_pdf_sumber": 69,
+    "gizi_per_100g": {
+      "kalori_kkal": 71.0,
+      "protein_gram": 5.7,
+      "lemak_gram": 1.3,
+      "karbo_gram": 9.0,
+      "serat_gram": 0.4
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NP005 (Kecap)"
   },
   {
     "id": "BHN-248",
@@ -5522,7 +7745,16 @@
     "versi_skema": 2,
     "kondisi_pengolahan": null,
     "status_verifikasi": "belum_ditemukan_padanan_pasti",
-    "status_satuan": "deskriptif_belum_terverifikasi"
+    "status_satuan": "deskriptif_belum_terverifikasi",
+    "gizi_per_100g": {
+      "kalori_kkal": 125.0,
+      "protein_gram": 3.2,
+      "lemak_gram": 7.8,
+      "karbo_gram": 11.2,
+      "serat_gram": 1.8
+    },
+    "status_gizi": "estimasi_umum_belum_terverifikasi",
+    "catatan_gizi": "Estimasi sambal terasi goreng/ulek berminyak"
   },
   {
     "id": "BHN-249",
@@ -5542,7 +7774,16 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Saos tomat",
-    "halaman_pdf_sumber": 69
+    "halaman_pdf_sumber": 69,
+    "gizi_per_100g": {
+      "kalori_kkal": 110.0,
+      "protein_gram": 2.0,
+      "lemak_gram": 0.4,
+      "karbo_gram": 24.5,
+      "serat_gram": 1.5
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 NP009 (Saus tomat)"
   },
   {
     "id": "BHN-250",
@@ -5562,6 +7803,15 @@
     "status_verifikasi": "identitas_dicocokkan_dataset_tkpi",
     "status_satuan": "deskriptif_belum_terverifikasi",
     "nama_referensi": "Kerupuk udang goreng",
-    "halaman_pdf_sumber": 25
+    "halaman_pdf_sumber": 25,
+    "gizi_per_100g": {
+      "kalori_kkal": 476.0,
+      "protein_gram": 17.2,
+      "lemak_gram": 20.0,
+      "karbo_gram": 56.8,
+      "serat_gram": 0.3
+    },
+    "status_gizi": "diisi_manual_dari_sumber",
+    "catatan_gizi": "TKPI 2017 BP045 (Kerupuk udang goreng)"
   }
 ]
