@@ -1,5 +1,7 @@
 # NutriKos
 
+> **Video Demonstrasi (YouTube):** *[Tautan akan segera diperbarui]*
+
 ## Deploy ke Streamlit Community Cloud
 
 Repositori ini memakai `app.py` sebagai entrypoint, `requirements.txt` untuk dependensi Python, dan `.streamlit/config.toml` untuk tema. `assets/cozy_kitchen_bg.jpg`, CSS, dan katalog makanan sudah disertakan di Git. Tidak diperlukan `packages.txt` atau secrets untuk menjalankan demo.
