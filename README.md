@@ -2,6 +2,11 @@
 
 > **Video Demonstrasi (YouTube):** https://youtu.be/syWqJOgbmGQ?si=r4OkzAHe7oKiGxHm
 
+### Kelompok 6
+* **Muhammad Nabil Syazi** - 2606806673
+* **Faris Muhammad Firhan Putra Indriya** - 2606859162 
+* **Falisha Rheinandra Ayudhiamirza** - 2606859156 
+
 ## Deploy ke Streamlit Community Cloud
 
 Repositori ini memakai `app.py` sebagai entrypoint, `requirements.txt` untuk dependensi Python, dan `.streamlit/config.toml` untuk tema. `assets/cozy_kitchen_bg.jpg`, CSS, dan katalog makanan sudah disertakan di Git. Tidak diperlukan `packages.txt` atau secrets untuk menjalankan demo.
