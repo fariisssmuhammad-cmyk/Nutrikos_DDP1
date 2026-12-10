@@ -7,11 +7,11 @@ Proyek Akhir Mata Kuliah **Dasar-Dasar Pemrograman 1 (DDP 1)** — Fakultas Ilmu
 
 ## 👥 Identitas Kelompok — Kelompok 6
 
-| No | Nama Lengkap | NPM |
-| :-: | :--- | :---: |
-| 1 | **Muhammad Nabil Syazi** | `2606806673` |
-| 2 | **Faris Muhammad Firhan Putra Indriya** | `2606859162` |
-| 3 | **Falisha Rheinandra Ayudhiamirza** | `2606859156` |
+| No | Nama Lengkap | NPM | Peran & Tanggung Jawab Utama |
+| :-: | :--- | :---: | :--- |
+| 1 | **Muhammad Nabil Syazi** | `2606806673` | Mesin Sains Gizi (BMR/TDEE/Makro), Validasi & Penyimpanan Atomik, serta *Meal Builder* (250 Bahan Pangan) |
+| 2 | **Faris Muhammad Firhan Putra Indriya** | `2606859162` | Arsitektur UI/UX *Cozy Kitchen Sanctuary*, Navigasi Folder, Kalender & Mini-Map Kuliner, serta Sistem Akun & Sesi |
+| 3 | **Falisha Rheinandra Ayudhiamirza** | `2606859156` | Algoritma *Isi Piringku* & Penyeimbang Gizi Mingguan, Visualisasi Grafik Plotly, Katalog Menu, serta Maskot Pixel *Si Ceplok* |
 
 ---
 
