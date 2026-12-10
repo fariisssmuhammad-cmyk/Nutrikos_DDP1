@@ -1,6 +1,6 @@
 # NutriKos
 
-> **Video Demonstrasi (YouTube):** *[Tautan akan segera diperbarui]*
+> **Video Demonstrasi (YouTube):** https://youtu.be/syWqJOgbmGQ?si=r4OkzAHe7oKiGxHm
 
 ## Deploy ke Streamlit Community Cloud
 
