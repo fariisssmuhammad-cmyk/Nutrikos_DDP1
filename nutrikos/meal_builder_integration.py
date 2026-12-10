@@ -31,7 +31,12 @@ def gabungkan(riwayat_log, katalog, jurnal):
     for hari, entri in riwayat_log.items():
         for item in entri:
             ident = str(item.get("id_makanan", ""))
-            sumber = "Manual" if ident.startswith("MANUAL-") else "Katalog"
+            if ident.startswith("RESEP-"):
+                sumber = "Racik dari Bahan"
+            elif ident.startswith("MANUAL-"):
+                sumber = "Manual"
+            else:
+                sumber = "Katalog"
             tambah(hari, item["nama_makanan"], komponen_entri(item, peta), sumber)
     for catatan in jurnal:
         for b in catatan["komponen"]:

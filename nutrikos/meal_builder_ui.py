@@ -34,7 +34,13 @@ def susun_riwayat(entri, katalog, catatan, tanggal):
     for index, item in enumerate(entri):
         hasil.append({
             "index_lama": index,
-            "asal": "Manual" if item.get("id_makanan", "").startswith("MANUAL-") else "Katalog",
+           "asal": (
+                    "Racik dari Bahan"
+                    if item.get("id_makanan", "").startswith("RESEP-")
+                    else "Manual"
+                    if item.get("id_makanan", "").startswith("MANUAL-")
+                    else "Katalog"
+                ),
             "waktu": "Waktu makan tidak dicatat",
             "id_jurnal": None,
             "komponen": [{
@@ -203,7 +209,7 @@ def tampilkan_catatan_gabungan(entri, katalog, tanggal, hapus_entri_lama=None):
             escape(b["nama"] + (" · " + b["takaran"] if b["takaran"] else ""))
             for b in r["komponen"]
         )
-        sumber = "builder" if r["id_jurnal"] else "legacy"
+        sumber = "builder" if r["asal"] in ("Meal Builder", "Racik dari Bahan") else "legacy"
         teks = (
             '<div class="mb-history-meta"><span>' + escape(r["waktu"]) + '</span>'
             + '<span class="mb-source mb-source-' + sumber + '">'

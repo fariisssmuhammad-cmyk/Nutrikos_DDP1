@@ -3,6 +3,8 @@
 **Web Interaktif Perencana Kalori, Pemantau *Isi Piringku*, Peracik Bahan Makanan, & Penyeimbang Gizi Mingguan Anak Kos**  
 Proyek Akhir Mata Kuliah **Dasar-Dasar Pemrograman 1 (DDP 1)** — Fakultas Ilmu Komputer, Universitas Indonesia.
 
+> 🎬 **Video Demonstrasi (YouTube):** https://youtu.be/syWqJOgbmGQ?si=r4OkzAHe7oKiGxHm
+
 ---
 
 ## 👥 Identitas Kelompok — Kelompok 6
@@ -147,26 +149,26 @@ Nutrikos_DDP1/
 
 ---
 
-## 🤝 Pembagian Tugas Anggota Kelompok 6
+## 🤝 Pembagian Tugas 3 Anggota Kelompok 6
 
-Seluruh anggota **Kelompok 6** berkolaborasi dalam perancangan konsep produk, pengujian kualitas perangkat lunak, dan penyusunan dokumentasi akhir, dengan pembagian tanggung jawab teknis utama sebagai berikut:
+Kelompok 6 terdiri dari **3 anggota** yang berkolaborasi dalam perancangan konsep produk, penjaminan kualitas perangkat lunak, dan penyusunan dokumentasi akhir, dengan pembagian *job desk* teknis masing-masing anggota sebagai berikut:
 
 ### 1. Muhammad Nabil Syazi (`2606806673`)
-**Fokus: Mesin Sains Gizi, Validasi & Penyimpanan Atomik, serta Fitur Peracik Bahan (*Meal Builder*)**
+**Job Desk: Mesin Sains Gizi, Validasi & Penyimpanan Atomik, serta Peracik Bahan (*Meal Builder*)**
 - Mengimplementasikan perhitungan **BMR** (*Mifflin–St Jeor*), faktor aktivitas **TDEE**, penyesuaian target kalori (`Pertahankan BB`, `Turun BB`, `Naik BB` dengan batas bawah BMR), konversi makronutrisi (50/20/30), evaluasi kalori/protein, serta *snapshot* porsi di `nutrikos/core.py`.
 - Membangun validasi tipe data, batas rentang fisiologis, normalisasi komponen *Isi Piringku*, dan pemeriksaan skema JSON di `nutrikos/validation.py`, serta mekanisme penulisan JSON atomik (`tempfile` + `os.replace`), deteksi konflik sesi SHA-256, dan ekspor CSV/JSON aman di `nutrikos/storage.py`.
 - Mengembangkan modul peracik hidangan dari **250 bahan pangan** beserta mesin pencarian token/alias dan integrasi jurnal pangan gabungan (`nutrikos/ingredients.py`, `nutrikos/meal_builder.py`, `nutrikos/meal_builder_storage.py`, `nutrikos/meal_builder_ui.py`, `nutrikos/meal_builder_integration.py`, `data/ingredients.json`, `data/katalog_bahan.json`).
 - Menyusun pengujian unit pada `tests/test_core.py`, `tests/test_storage.py`, dan `tests/test_ingredients.py`.
 
 ### 2. Faris Muhammad Firhan Putra Indriya (`2606859162`)
-**Fokus: Arsitektur Antarmuka *Cozy Kitchen Sanctuary*, Sistem Akun & Sesi, serta Integrasi Aplikasi Utama**
+**Job Desk: Arsitektur Antarmuka *Cozy Kitchen Sanctuary*, Sistem Akun & Sesi, serta Integrasi Aplikasi Utama**
 - Merancang arsitektur aplikasi utama di `app.py`, sistem navigasi **Physical Folder Sheet** 4 warna tanpa celah, tata letak Bento Grid asimetris Beranda, desain responsif & *micro-interactions* CSS di `assets/sanctuary.css`, serta konfigurasi tema `.streamlit/config.toml`.
 - Mengembangkan komponen interaktif di `nutrikos/sanctuary.py`: Kalender Kesehatan bulanan (`st.components.v2`), Kartu *Jejak Kuliner* (ilustrasi Mini-Map Cozy SVG & integrasi pencarian Google Maps), galeri jurnal foto *scroll* horizontal, panduan gizi *multi-toggle*, pelacak hidrasi, serta *Kartu Warga Kos* & statistik perjalanan gizi.
 - Membangun sistem manajemen akun lokal multi-pengguna (`PBKDF2-HMAC-SHA256` 600.000 iterasi + *salt* acak), pemulihan sesi login via token URL (`active_sessions.json`), akun demo publik `NUTLOR`, serta pengelolaan media foto profil & jurnal cerita makan di `nutrikos/accounts.py` dan `nutrikos/account_ui.py`.
 - Menyusun pengujian integrasi antarmuka dan keamanan akun pada `tests/test_app.py`, `tests/test_accounts.py`, dan `tests/test_sanctuary.py`.
 
 ### 3. Falisha Rheinandra Ayudhiamirza (`2606859156`)
-**Fokus: Algoritma Keseimbangan *Isi Piringku* & Penyeimbang Mingguan, Visualisasi Plotly, Katalog Menu, serta Maskot Pixel *Si Ceplok***
+**Job Desk: Algoritma Keseimbangan *Isi Piringku* & Penyeimbang Mingguan, Visualisasi Plotly, Katalog Menu, serta Maskot Pixel *Si Ceplok***
 - Merancang algoritma evaluasi harian 4 komponen **Isi Piringku** (*Makanan Pokok*, *Lauk-Pauk*, *Sayuran*, *Buah-buahan*), perhitungan skor keseimbangan 7 hari terakhir, deteksi kelompok makanan yang perlu dikurangi (gorengan/lemak berlebih, mie instan, minuman manis), serta sistem rekomendasi **Menu Penyeimbang Kaya Serat Besok** di `nutrikos/balance.py`.
 - Mengembangkan asisten maskot pixel-art 32×32 **Si Ceplok** menggunakan generator Inline SVG (`shape-rendering="crispEdges"`) dan `st.components.v2`, lengkap dengan transisi ekspresi kontekstual, aksesoris progres/streak, animasi melayang antar-halaman, dan balon dialog tips nutrisi anak kos di `nutrikos/mascot.py`.
 - Membangun modul visualisasi grafik interaktif **Plotly** di `nutrikos/charts.py` (diagram donat energi makro 4/4/9, grafik batang target makronutrisi, grafik cakupan *Isi Piringku* mingguan, dan grafik tren serat harian) serta menyusun kurasi dataset 28 menu contoh anak kos di `data/katalog_makanan.json` & `data/README.md`.
